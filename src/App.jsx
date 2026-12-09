@@ -116,8 +116,8 @@ export default function App() {
   };
 
   const isDarkScreen = DARK_SCREEN_INDICES.has(currentScreen);
-  // Screen 10 (Story, index 9) has dark bougainvillea top-right over bright arch top-left
-  const isRightDark = isDarkScreen || currentScreen === 9;
+  // Screen 10 (Story, index 9) has dark bougainvillea on mobile full-bleed, but cream spread on md+
+  const isMobileStory = currentScreen === 9;
 
   // Simultaneous smooth slide + fade transitions (no empty flash between screens)
   const screenVariants = {
@@ -179,7 +179,7 @@ export default function App() {
 
   return (
     <div
-      className="relative w-screen h-[100dvh] flex items-center justify-center overflow-hidden"
+      className="fixed inset-0 w-screen h-[100dvh] flex items-center justify-center overflow-clip"
       style={{
         background: 'linear-gradient(145deg, #e6d6cd 0%, #dcc9c0 100%)',
       }}
@@ -194,20 +194,26 @@ export default function App() {
         className="hidden md:block absolute -bottom-24 -right-24 w-[460px] h-[460px] rounded-full bg-[#5a0f1e]/12 blur-3xl pointer-events-none"
       />
 
-      {/* Mobile-first Phone-Width Frame (390x844 baseline, max-width 430px on desktop) */}
+      {/* Responsive Frame: Edge-to-edge Mobile -> Tablet Folio (740px) -> Desktop Spread (1080px) */}
       <main
         onWheel={handleWheel}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className={`relative w-full h-full md:w-[min(100vw,430px)] md:max-w-[430px] md:h-[min(94dvh,860px)] md:rounded-[36px] overflow-hidden shadow-none md:shadow-[0_20px_50px_rgba(90,40,40,0.18)] transition-colors duration-300 ${
+        className={`relative w-full h-full md:w-[min(92vw,740px)] lg:w-[min(92vw,1080px)] md:h-[min(90dvh,780px)] lg:h-[min(88dvh,740px)] md:rounded-[36px] overflow-hidden shadow-none md:shadow-[0_24px_70px_rgba(65,18,24,0.2)] transition-all duration-300 ${
           isDarkScreen ? 'bg-[#3F0B16]' : 'bg-[#efe2d6]'
         }`}
       >
         <HeaderBar
           isDark={isDarkScreen}
-          rightDark={isRightDark}
+          rightDark={isDarkScreen}
+          mobileRightDark={isMobileStory}
           hideLogo={currentScreen === 0}
-          frostedCircle={!isDarkScreen && !isRightDark}
+          frostedCircle={!isDarkScreen && !isMobileStory}
+          frostedCircleMd={!isDarkScreen}
+          currentScreen={currentScreen}
+          onNavigate={goToScreen}
+          musicEnabled={musicEnabled}
+          onToggleMusic={handleToggleMusic}
           onOpenMenu={() => setMenuOpen(true)}
         />
 
@@ -233,8 +239,10 @@ export default function App() {
 
         <PaginationDots
           screenIndex={currentScreen}
+          totalScreens={TOTAL_SCREENS}
           onNavigate={goToScreen}
-          isDark={isDarkScreen || currentScreen === 9}
+          isDark={isDarkScreen}
+          mobileDark={isMobileStory}
         />
 
         <DrawerMenu

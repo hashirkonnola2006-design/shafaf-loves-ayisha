@@ -21,7 +21,7 @@ function MughalCuspedArch({ prefersReducedMotion }) {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
-      className="absolute inset-x-0 top-[52px] w-full h-[80%] z-[4] pointer-events-none"
+      className="absolute inset-x-0 mx-auto top-[52px] md:top-[30px] lg:top-[66px] w-full max-w-[440px] md:max-w-[580px] lg:max-w-[620px] h-[80%] md:h-[89%] lg:h-[83%] z-[4] pointer-events-none"
     >
       <defs>
         <linearGradient id="mughalArchFade" x1="0" y1="0" x2="0" y2="1">
@@ -151,22 +151,22 @@ export function Names() {
       <MughalCuspedArch prefersReducedMotion={prefersReducedMotion} />
 
       {/* Centered Staggered Invitation Typography inside Arch */}
-      <div className="relative z-10 flex flex-col items-center text-center -mt-14 w-full">
+      <div className="relative z-10 flex flex-col items-center text-center -mt-14 md:-mt-6 w-full">
         <motion.p
           initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          className="font-caps text-[12px] sm:text-[13px] font-normal leading-[1.9] tracking-[0.26em] text-[#5a0f1e] uppercase whitespace-pre-line max-w-[290px]"
+          className="font-caps text-[12px] sm:text-[13px] md:text-[12.5px] font-normal leading-[1.9] tracking-[0.24em] text-[#5a0f1e] uppercase whitespace-pre-line max-w-[290px] md:max-w-[280px]"
         >
           {screens.names.eyebrow}
         </motion.p>
 
-        <div className="mt-9 flex flex-col items-center">
+        <div className="mt-9 md:mt-7 flex flex-col items-center">
           <motion.h2
             initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="font-serif-display text-[clamp(44px,12.8vw,56px)] font-medium tracking-[0.2em] pl-[0.2em] text-[#5a0f1e] leading-none"
+            className="font-serif-display text-[clamp(44px,12.8vw,56px)] md:text-[54px] lg:text-[56px] font-medium tracking-[0.2em] pl-[0.2em] text-[#5a0f1e] leading-none"
           >
             {couple.groomName}
           </motion.h2>
@@ -175,7 +175,7 @@ export function Names() {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.52, ease: [0.22, 1, 0.36, 1] }}
-            className="font-serif-display italic text-[46px] text-[#5a0f1e] my-5 leading-none"
+            className="font-serif-display italic text-[46px] md:text-[46px] text-[#5a0f1e] my-5 md:my-3.5 leading-none"
           >
             {couple.connector}
           </motion.span>
@@ -184,7 +184,7 @@ export function Names() {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="font-serif-display text-[clamp(44px,12.8vw,56px)] font-medium tracking-[0.2em] pl-[0.2em] text-[#5a0f1e] leading-none"
+            className="font-serif-display text-[clamp(44px,12.8vw,56px)] md:text-[54px] lg:text-[56px] font-medium tracking-[0.2em] pl-[0.2em] text-[#5a0f1e] leading-none"
           >
             {couple.brideName}
           </motion.h2>
@@ -258,7 +258,7 @@ export function Names() {
           src="/assets/gypsophila-corner-800.webp"
           decoding="async"
           alt=""
-          className="absolute bottom-[118px] -right-[14px] w-[128px] h-[128px] object-contain rotate-[-24deg] opacity-95 sepia-[0.18] brightness-[1.02] pointer-events-none z-[7]"
+          className="absolute bottom-[118px] md:bottom-[104px] lg:bottom-[150px] -right-[14px] md:-right-[18px] lg:right-[14px] w-[128px] h-[128px] md:w-[132px] md:h-[132px] lg:w-[155px] lg:h-[155px] object-contain rotate-[-24deg] opacity-95 sepia-[0.18] brightness-[1.02] pointer-events-none z-[7]"
         />
 
         {/* Lush Burgundy Hydrangea Cluster with olive-green leaves bleeding off right & bottom */}
@@ -266,7 +266,7 @@ export function Names() {
           src="/assets/hydrangea-burgundy-800.webp"
           decoding="async"
           alt=""
-          className="absolute -bottom-[98px] -right-[224px] w-[460px] h-[460px] object-contain rotate-[118deg] pointer-events-none z-[6] drop-shadow-[0_12px_24px_rgba(50,15,20,0.22)]"
+          className="absolute -bottom-[98px] -right-[224px] md:-bottom-[136px] md:-right-[234px] lg:-bottom-[110px] lg:-right-[185px] w-[460px] h-[460px] md:w-[460px] md:h-[460px] lg:w-[515px] lg:h-[515px] object-contain rotate-[118deg] pointer-events-none z-[6] drop-shadow-[0_12px_24px_rgba(50,15,20,0.22)]"
         />
       </motion.div>
     </section>

@@ -192,7 +192,7 @@ export function Envelope({ onNext }) {
             : { opacity: 1, y: 0, scale: 1 }
         }
         transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 flex flex-col items-center w-full mt-5"
+        className="relative z-10 flex flex-col items-center w-full mt-5 md:mt-10"
       >
         {/* Subtle ±3px 6s idle floating container */}
         <motion.div
@@ -202,7 +202,7 @@ export function Envelope({ onNext }) {
               : { y: [-3, 3, -3] }
           }
           transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-          className="relative w-[78%] max-w-[335px] aspect-[320/220]"
+          className="relative w-[78%] max-w-[335px] md:max-w-[365px] aspect-[320/220]"
         >
           {/* Upper-Left Baby's-Breath Sprig overlapping envelope edge & velvet */}
           <motion.img
@@ -471,11 +471,11 @@ export function Envelope({ onNext }) {
         </motion.div>
 
         {/* "Opening..." & Synchronized 240px x 3px Progress Bar */}
-        <div className="mt-11 flex flex-col items-center">
-          <p className="font-serif-display text-[24px] sm:text-[26px] tracking-[0.06em] text-[#F3E7D6] leading-none">
+        <div className="mt-11 md:mt-10 flex flex-col items-center">
+          <p className="font-serif-display text-[24px] sm:text-[26px] md:text-[28px] tracking-[0.06em] text-[#F3E7D6] leading-none">
             {screens.envelope.openingLabel}
           </p>
-          <div className="w-[240px] h-[3px] rounded-full bg-white/[0.18] overflow-hidden mt-4">
+          <div className="w-[240px] md:w-[280px] h-[3px] rounded-full bg-white/[0.18] overflow-hidden mt-4">
             <motion.div
               initial={{ width: '0%' }}
               animate={{ width: '100%' }}

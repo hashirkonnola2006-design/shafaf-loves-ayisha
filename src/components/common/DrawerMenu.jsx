@@ -24,9 +24,9 @@ export function DrawerMenu({
       {isOpen && (
         <motion.nav
           aria-label="Invitation sections"
-          initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: '100%' }}
+          initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: 48 }}
           animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, x: 0 }}
-          exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: '100%' }}
+          exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: 48 }}
           transition={{ duration: prefersReducedMotion ? 0.15 : 0.36, ease: [0.22, 1, 0.36, 1] }}
           onClick={(e) => e.stopPropagation()}
           className="absolute inset-0 z-50 w-full h-full bg-cream-paper-fallback text-[#4E0E1A] flex flex-col justify-between overflow-hidden select-none"
@@ -50,7 +50,7 @@ export function DrawerMenu({
           />
 
           {/* Top Header */}
-          <div className="relative z-10 px-8 safe-top pt-8">
+          <div className="relative z-10 px-8 md:px-14 md:w-full md:max-w-[540px] md:mx-auto safe-top pt-8 md:pt-10">
             <div className="flex items-start justify-between">
               <div>
                 <span className="font-serif-display text-[22px] tracking-[0.14em] text-[#4E0E1A] block leading-none">
@@ -128,7 +128,7 @@ export function DrawerMenu({
           </div>
 
           {/* Footer Controls */}
-          <div className="relative z-10 px-8 safe-bottom pb-8">
+          <div className="relative z-10 px-8 md:px-14 md:w-full md:max-w-[540px] md:mx-auto safe-bottom pb-8 md:pb-10">
             <div className="h-[1px] w-full bg-[#5A1220]/45 mb-5" />
 
             <button

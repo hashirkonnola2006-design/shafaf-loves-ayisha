@@ -17,7 +17,7 @@ function formatNikahDateParts(isoString) {
 }
 
 /**
- * Crisp calendar outline SVG with 3x2 date dots matching the reference Nikah screen.
+ * Crisp calendar outline SVG with 4x2 date dots matching the reference Nikah screen.
  */
 function NikahCalendarIcon({ className = 'w-[34px] h-[34px]' }) {
   return (
@@ -43,7 +43,6 @@ function NikahCalendarIcon({ className = 'w-[34px] h-[34px]' }) {
         strokeWidth="1.9"
         strokeLinecap="round"
       />
-      {/* 4x2 subtle date grid squares */}
       <rect x="9.5" y="17.8" width="2.5" height="2.3" rx="0.5" fill="currentColor" />
       <rect x="14.5" y="17.8" width="2.5" height="2.3" rx="0.5" fill="currentColor" />
       <rect x="19.5" y="17.8" width="2.5" height="2.3" rx="0.5" fill="currentColor" />
@@ -56,7 +55,9 @@ function NikahCalendarIcon({ className = 'w-[34px] h-[34px]' }) {
 }
 
 /**
- * Screen 6: Nikah date, venue, Google Maps pill button, and bottom Moorish arch crest & tree.
+ * Screen 6: Nikah date, venue, Google Maps pill button.
+ * Mobile: vertical with masked bottom Moorish arch.
+ * Tablet & Desktop (md+): two-column editorial spread with arched architectural frame on the right.
  */
 export function Nikah() {
   const prefersReducedMotion = useReducedMotion();
@@ -64,7 +65,7 @@ export function Nikah() {
   const { weekday, day, month, year } = formatNikahDateParts(eventDateISO);
 
   return (
-    <section className="relative w-full h-full flex flex-col items-center justify-start pt-[74px] bg-cream-paper-fallback overflow-hidden select-none">
+    <section className="relative w-full h-full flex flex-col md:justify-center items-center justify-start pt-[74px] md:pt-8 bg-cream-paper-fallback overflow-hidden select-none">
       {/* Cream Cotton Paper Background */}
       <img
         src="/assets/cream-paper-texture-800.webp"
@@ -74,10 +75,10 @@ export function Nikah() {
         className="absolute inset-0 w-full h-full object-cover pointer-events-none"
       />
 
-      {/* Bottom White Moorish Arch Crest & Tree pushed lower so only upper carved arch & foliage peek in */}
+      {/* Mobile-only Bottom White Moorish Arch Crest & Tree */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-[5] pointer-events-none overflow-hidden"
+        className="md:hidden absolute inset-0 z-[5] pointer-events-none overflow-hidden"
         style={{
           maskImage:
             'linear-gradient(to bottom, transparent 58%, rgba(0,0,0,0.45) 68%, rgba(0,0,0,0.95) 78%, black 100%)',
@@ -93,64 +94,82 @@ export function Nikah() {
         />
       </div>
 
-      {/* Details Content */}
-      <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 flex flex-col items-center text-center px-6 w-full"
-      >
-        <NikahCalendarIcon className="w-[34px] h-[34px] text-[#4E0E1A]" />
-
-        <h2 className="font-serif-display italic font-medium text-[26px] text-[#4E0E1A] mt-3 leading-none">
-          {screens.nikah.title}
-        </h2>
-
-        {/* SAT | 28 | FEB 2026 */}
-        <div className="mt-4 flex items-center justify-center gap-5">
-          <span className="font-caps text-[13.5px] tracking-[0.18em] text-[#4E0E1A] font-medium">
-            {weekday}
-          </span>
-          <span
-            className="w-[1px] h-11 bg-[#5A1220]/55"
-            aria-hidden="true"
-          />
-          <span className="font-serif-display text-[56px] leading-none font-normal text-[#4E0E1A] -mt-1">
-            {day}
-          </span>
-          <span
-            className="w-[1px] h-11 bg-[#5A1220]/55"
-            aria-hidden="true"
-          />
-          <div className="font-caps text-[12.5px] leading-[1.3] tracking-[0.16em] text-[#4E0E1A] font-medium text-left">
-            <div>{month}</div>
-            <div>{year}</div>
-          </div>
-        </div>
-
-        <div className="w-28 h-[1px] bg-[#5A1220]/55 my-5" />
-
-        <MapPin className="w-[21px] h-[21px] text-[#4E0E1A] fill-[#4E0E1A]" />
-
-        <p className="mt-2.5 font-serif-display text-[21px] leading-[1.28] text-[#4E0E1A] font-medium whitespace-pre-line">
-          {venue.name}
-        </p>
-
-        <p className="mt-0.5 font-serif-display text-[20px] leading-[1.28] text-[#4E0E1A] font-medium">
-          {venue.location}
-        </p>
-
-        <a
-          href={venue.mapUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={(e) => e.stopPropagation()}
-          className="mt-5 px-7 py-2 rounded-full border border-[#4E0E1A]/80 bg-[#FAF4EF]/70 text-[#4E0E1A] font-serif-display font-medium text-[15px] inline-flex items-center gap-2.5 hover:bg-[#5A1220]/10 active:scale-[0.98] transition-all"
+      {/* Responsive Container: Single column on Mobile -> 2-column Spread on Tablet/Desktop */}
+      <div className="relative z-10 w-full max-w-[920px] md:px-10 lg:px-12 md:grid md:grid-cols-[1.05fr_0.95fr] md:items-center md:gap-10">
+        {/* Details Content */}
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col items-center text-center px-6 md:px-0 w-full"
         >
-          <span>{venue.mapButtonLabel}</span>
-          <ExternalLink className="w-4 h-4 stroke-[1.6]" />
-        </a>
-      </motion.div>
+          <NikahCalendarIcon className="w-[34px] h-[34px] md:w-[38px] md:h-[38px] text-[#4E0E1A]" />
+
+          <h2 className="font-serif-display italic font-medium text-[26px] md:text-[32px] text-[#4E0E1A] mt-3 leading-none">
+            {screens.nikah.title}
+          </h2>
+
+          {/* SAT | 28 | FEB 2026 */}
+          <div className="mt-4 md:mt-5 flex items-center justify-center gap-5 md:gap-6">
+            <span className="font-caps text-[13.5px] md:text-[15px] tracking-[0.18em] text-[#4E0E1A] font-medium">
+              {weekday}
+            </span>
+            <span
+              className="w-[1px] h-11 md:h-14 bg-[#5A1220]/55"
+              aria-hidden="true"
+            />
+            <span className="font-serif-display text-[56px] md:text-[66px] leading-none font-normal text-[#4E0E1A] -mt-1">
+              {day}
+            </span>
+            <span
+              className="w-[1px] h-11 md:h-14 bg-[#5A1220]/55"
+              aria-hidden="true"
+            />
+            <div className="font-caps text-[12.5px] md:text-[14px] leading-[1.3] tracking-[0.16em] text-[#4E0E1A] font-medium text-left">
+              <div>{month}</div>
+              <div>{year}</div>
+            </div>
+          </div>
+
+          <div className="w-28 md:w-36 h-[1px] bg-[#5A1220]/55 my-5 md:my-6" />
+
+          <MapPin className="w-[21px] h-[21px] text-[#4E0E1A] fill-[#4E0E1A]" />
+
+          <p className="mt-2.5 font-serif-display text-[21px] md:text-[24px] leading-[1.28] text-[#4E0E1A] font-medium whitespace-pre-line">
+            {venue.name}
+          </p>
+
+          <p className="mt-0.5 font-serif-display text-[20px] md:text-[21px] leading-[1.28] text-[#4E0E1A] font-medium">
+            {venue.location}
+          </p>
+
+          <a
+            href={venue.mapUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="mt-5 md:mt-6 px-7 py-2 rounded-full border border-[#4E0E1A]/80 bg-[#FAF4EF]/70 text-[#4E0E1A] font-serif-display font-medium text-[15px] md:text-[16px] inline-flex items-center gap-2.5 hover:bg-[#5A1220]/10 active:scale-[0.98] transition-all"
+          >
+            <span>{venue.mapButtonLabel}</span>
+            <ExternalLink className="w-4 h-4 stroke-[1.6]" />
+          </a>
+        </motion.div>
+
+        {/* Tablet/Desktop Arched Venue Photo Frame */}
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.97 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          className="hidden md:block relative h-[410px] lg:h-[465px] w-full rounded-t-[220px] rounded-b-[20px] overflow-hidden shadow-[0_18px_45px_rgba(65,18,24,0.16)] border border-[#C9A97E]/35"
+        >
+          <img
+            src="/assets/arch-building-800.webp"
+            decoding="async"
+            alt="White Moorish arched venue facade with tree"
+            className="w-full h-full object-cover object-bottom"
+          />
+        </motion.div>
+      </div>
     </section>
   );
 }

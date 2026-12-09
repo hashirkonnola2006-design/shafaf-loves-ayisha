@@ -15,19 +15,18 @@ export function Story() {
   const [modalOpen, setModalOpen] = useState(false);
   const [imgLoaded, setImgLoaded] = useState(false);
   const [videoError, setVideoError] = useState(false);
-  const { screens } = INVITATION_CONFIG;
+  const { couple, screens } = INVITATION_CONFIG;
 
   return (
-    <section className="relative w-full h-full flex flex-col items-center justify-center bg-[#EAE0D5] overflow-hidden select-none">
-      {/* Instant 0ms LQIP blurred backdrop while crisp WebP decodes */}
+    <section className="relative w-full h-full flex flex-col items-center justify-center bg-[#EAE0D5] md:bg-cream-paper-fallback overflow-hidden select-none">
+      {/* Mobile-only (< md): Instant 0ms LQIP & Full-bleed Moorish Arch with Bougainvillea & Lantern */}
       <img
         src={STORY_LQIP}
         alt=""
         aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover object-center scale-105 blur-md pointer-events-none"
+        className="md:hidden absolute inset-0 w-full h-full object-cover object-center scale-105 blur-md pointer-events-none"
       />
 
-      {/* Full-bleed Moorish Arch with Bougainvillea & Lantern */}
       <img
         src="/assets/arch-bougainvillea-lantern-800.webp"
         decoding="async"
@@ -40,23 +39,22 @@ export function Story() {
           }
         }}
         alt="White carved Moorish archway with cascading magenta bougainvillea and hanging lantern"
-        className={`absolute inset-0 w-full h-full object-cover object-center pointer-events-none transition-opacity duration-300 ${
+        className={`md:hidden absolute inset-0 w-full h-full object-cover object-center pointer-events-none transition-opacity duration-300 ${
           imgLoaded ? 'opacity-100' : 'opacity-0'
         }`}
       />
 
-      {/* Subtle warm atmospheric darkening inside lower arch for play button & label contrast */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-black/5 via-black/10 to-black/45 pointer-events-none"
+        className="md:hidden absolute inset-0 bg-gradient-to-b from-black/5 via-black/10 to-black/45 pointer-events-none"
       />
 
-      {/* Centered Glass Play Button & "Our Story" Label */}
+      {/* Mobile Centered Glass Play Button & "Our Story" Label */}
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.94 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 flex flex-col items-center mt-40"
+        className="relative z-10 flex md:hidden flex-col items-center mt-40"
       >
         <button
           type="button"
@@ -75,6 +73,99 @@ export function Story() {
         </span>
       </motion.div>
 
+      {/* Tablet & Desktop (md+): Cream Cotton Paper Background + Two-Column Editorial Spread */}
+      <img
+        src="/assets/cream-paper-texture-800.webp"
+        decoding="async"
+        alt=""
+        aria-hidden="true"
+        className="hidden md:block absolute inset-0 w-full h-full object-cover pointer-events-none"
+      />
+
+      <img
+        src="/assets/gypsophila-corner-800.webp"
+        decoding="async"
+        alt=""
+        aria-hidden="true"
+        className="hidden md:block absolute -bottom-8 -left-8 w-[240px] h-[240px] object-contain opacity-65 sepia-[0.42] brightness-[0.94] contrast-[1.06] pointer-events-none"
+      />
+
+      <motion.div
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        className="hidden md:grid md:grid-cols-[0.95fr_1.05fr] items-center gap-10 lg:gap-14 w-full max-w-[900px] px-10 lg:px-12 relative z-10"
+      >
+        {/* Left Editorial Column */}
+        <div className="flex flex-col items-start text-left">
+          <span className="font-caps text-[11px] tracking-[0.26em] text-[#6B1626]/80 uppercase">
+            {screens.cover.subtitle}
+          </span>
+
+          <h2 className="mt-4 font-serif-display italic text-[46px] lg:text-[52px] font-normal text-[#5A1220] leading-[1.08]">
+            {screens.story.title}
+          </h2>
+
+          <div className="w-12 h-[1px] bg-[#6B1626]/40 mt-5" />
+
+          <p className="mt-5 font-serif-display text-[22px] tracking-[0.22em] text-[#5A1220]/90">
+            {couple.groomName} <span className="italic font-normal tracking-normal">&amp;</span> {couple.brideName}
+          </p>
+
+          <button
+            type="button"
+            onClick={() => {
+              setVideoError(false);
+              setModalOpen(true);
+            }}
+            className="mt-8 px-7 py-3 rounded-full bg-[#5A1220] hover:bg-[#6B1626] text-[#F3E9E0] font-serif-display text-[17.5px] tracking-[0.04em] inline-flex items-center gap-3 shadow-[0_8px_20px_rgba(63,11,22,0.22)] active:scale-[0.98] transition-all"
+          >
+            <Play className="w-4 h-4 fill-[#F3E9E0] text-[#F3E9E0]" />
+            <span>Watch Video</span>
+          </button>
+        </div>
+
+        {/* Right Arched Story Portal Frame */}
+        <div className="relative w-full max-w-[310px] lg:max-w-[350px] h-[400px] lg:h-[450px] mx-auto rounded-t-[220px] rounded-b-[18px] overflow-hidden shadow-[0_22px_50px_rgba(65,18,24,0.22)] border border-[#6B1626]/20 bg-[#EAE0D5]">
+          <img
+            src={STORY_LQIP}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover object-center scale-105 blur-md pointer-events-none"
+          />
+          <img
+            src="/assets/arch-bougainvillea-lantern-800.webp"
+            decoding="async"
+            onLoad={() => setImgLoaded(true)}
+            onError={(e) => {
+              if (!e.currentTarget.dataset.fallback) {
+                e.currentTarget.dataset.fallback = '1';
+                e.currentTarget.src = '/assets/arch-bougainvillea-lantern.webp';
+              }
+            }}
+            alt="White carved Moorish archway with cascading magenta bougainvillea and hanging lantern"
+            className={`absolute inset-0 w-full h-full object-cover object-center pointer-events-none transition-opacity duration-300 ${
+              imgLoaded ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-b from-black/5 via-transparent to-black/40 pointer-events-none"
+          />
+          <button
+            type="button"
+            onClick={() => {
+              setVideoError(false);
+              setModalOpen(true);
+            }}
+            aria-label="Play Our Story video"
+            className="absolute bottom-14 left-1/2 -translate-x-1/2 w-[58px] h-[58px] rounded-full bg-white/22 backdrop-blur-md border border-[#F3E9E0]/85 flex items-center justify-center text-[#F3E9E0] shadow-[0_8px_24px_rgba(0,0,0,0.3)] hover:scale-105 hover:bg-white/30 active:scale-95 transition-all"
+          >
+            <Play className="w-5 h-5 fill-[#F3E9E0] text-[#F3E9E0] ml-0.5" />
+          </button>
+        </div>
+      </motion.div>
+
       {/* Video Modal */}
       <AnimatePresence>
         {modalOpen && (
@@ -91,7 +182,7 @@ export function Story() {
               exit={prefersReducedMotion ? { opacity: 0 } : { scale: 0.94, opacity: 0 }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full rounded-[16px] overflow-hidden bg-[#26070E] border border-[#C9A97E]/30 shadow-2xl"
+              className="relative w-full md:max-w-[660px] rounded-[16px] overflow-hidden bg-[#26070E] border border-[#C9A97E]/30 shadow-2xl"
             >
               <button
                 type="button"
