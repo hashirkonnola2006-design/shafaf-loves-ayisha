@@ -1,6 +1,14 @@
 const SCREEN_ASSETS = {
   0: ['/assets/cover-velvet-florals-800.webp'],
-  1: ['/assets/cream-paper-texture-800.webp', '/assets/wax-seal.svg'],
+  1: [
+    '/assets/velvet-burgundy-1-800.webp',
+    '/assets/cream-paper-texture-800.webp',
+    '/assets/wax-seal.svg',
+    '/assets/gypsophila-sprig-velvet.webp',
+    '/assets/blossom-1.webp',
+    '/assets/blossom-2.webp',
+    '/assets/blossom-3.webp',
+  ],
   2: ['/assets/cream-paper-texture-800.webp', '/assets/gypsophila-corner-800.webp'],
   3: [
     '/assets/hydrangea-burgundy-800.webp',
