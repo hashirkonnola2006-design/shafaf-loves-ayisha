@@ -13,15 +13,15 @@ export function PaginationDots({ screenIndex, onNavigate, isDark = false }) {
 
   return (
     <div
-      className="absolute bottom-5 left-0 right-0 z-30 flex items-center justify-center gap-2 safe-bottom pointer-events-auto"
+      className="absolute bottom-5 left-0 right-0 z-30 flex items-center justify-center gap-2.5 safe-bottom pointer-events-auto"
       aria-label="Section progress"
     >
       {[0, 1, 2].map((dotIdx) => {
         const isActive = dotIdx === activeDot;
-        const activeColor = isDark ? 'bg-[#F3E9E0]' : 'bg-[#5A1220]';
+        const activeColor = isDark ? 'bg-[#F3E9E0]' : 'bg-[#5a0f1e]';
         const inactiveColor = isDark
           ? 'bg-[#F3E9E0]/35 hover:bg-[#F3E9E0]/60'
-          : 'bg-[#5A1220]/30 hover:bg-[#5A1220]/55';
+          : 'bg-[#c9b3ad] hover:bg-[#9c827b]';
 
         return (
           <button
@@ -32,7 +32,7 @@ export function PaginationDots({ screenIndex, onNavigate, isDark = false }) {
               e.stopPropagation();
               onNavigate?.(targets[dotIdx]);
             }}
-            className={`w-[5.5px] h-[5.5px] rounded-full transition-all duration-300 ${
+            className={`w-[7px] h-[7px] rounded-full transition-all duration-300 ${
               isActive ? `${activeColor} scale-110` : inactiveColor
             }`}
           />

@@ -178,23 +178,20 @@ export default function App() {
   };
 
   return (
-    <div className="relative w-screen h-[100dvh] flex items-center justify-center overflow-hidden bg-[#D9C8BA]">
-      {/* Desktop Soft Blurred Beige Backdrop */}
+    <div
+      className="relative w-screen h-[100dvh] flex items-center justify-center overflow-hidden"
+      style={{
+        background: 'linear-gradient(145deg, #e6d6cd 0%, #dcc9c0 100%)',
+      }}
+    >
+      {/* Desktop Soft Blurred Blush-Taupe Backdrop */}
       <div
         aria-hidden="true"
-        className="hidden md:block absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(circle at 22% 24%, #EFE3D8 0%, #D9C8BA 48%, #C7B2A3 100%)',
-        }}
+        className="hidden md:block absolute -top-24 -left-24 w-[460px] h-[460px] rounded-full bg-[#f3e9e0]/65 blur-3xl pointer-events-none"
       />
       <div
         aria-hidden="true"
-        className="hidden md:block absolute -top-24 -left-24 w-[460px] h-[460px] rounded-full bg-[#F3E9E0]/60 blur-3xl pointer-events-none"
-      />
-      <div
-        aria-hidden="true"
-        className="hidden md:block absolute -bottom-24 -right-24 w-[460px] h-[460px] rounded-full bg-[#5A1220]/15 blur-3xl pointer-events-none"
+        className="hidden md:block absolute -bottom-24 -right-24 w-[460px] h-[460px] rounded-full bg-[#5a0f1e]/12 blur-3xl pointer-events-none"
       />
 
       {/* Mobile-first Phone-Width Frame (390x844 baseline, max-width 430px on desktop) */}
@@ -202,12 +199,13 @@ export default function App() {
         onWheel={handleWheel}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className="relative w-full h-full md:w-[min(100vw,430px)] md:max-w-[430px] md:h-[min(94dvh,860px)] md:rounded-[28px] overflow-hidden shadow-none md:shadow-[0_28px_80px_rgba(45,10,16,0.28)] md:ring-1 md:ring-[#5A1220]/10 bg-[#3F0B16]"
+        className="relative w-full h-full md:w-[min(100vw,430px)] md:max-w-[430px] md:h-[min(94dvh,860px)] md:rounded-[36px] overflow-hidden shadow-none md:shadow-[0_20px_50px_rgba(90,40,40,0.18)] md:ring-1 md:ring-[#5a0f1e]/10 bg-[#3F0B16]"
       >
         <HeaderBar
           isDark={isDarkScreen}
           rightDark={isRightDark}
           hideLogo={currentScreen === 0}
+          frostedCircle={!isDarkScreen && !isRightDark}
           onOpenMenu={() => setMenuOpen(true)}
         />
 

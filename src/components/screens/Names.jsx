@@ -1,151 +1,274 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { INVITATION_CONFIG } from '../../config';
 
 /**
- * Subtle letterpress-embossed pointed Moorish arch frame matching the reference design.
+ * Tactile letterpress-embossed Mughal/Islamic cusped ogee arch (~85% width, ~80% height)
+ * with shoulder cusps and soft top-left highlight / recessed inner-outer shadow.
  */
-function EmbossedArchFrame() {
-  const outerArch =
-    'M 34 540 L 34 195 C 34 134, 82 108, 126 80 C 160 58, 184 36, 195 16 C 206 36, 230 58, 264 80 C 308 108, 356 134, 356 195 L 356 540';
-  const innerArch =
-    'M 40 540 L 40 197 C 40 140, 86 114, 130 86 C 163 65, 186 44, 195 25 C 204 44, 227 65, 260 86 C 304 114, 350 140, 350 197 L 350 540';
+function MughalCuspedArch({ prefersReducedMotion }) {
+  // Ogee point at top (195, 16), sweeping shoulders with crisp Mughal cusp notches at y~128,
+  // vertical flanks at x=29 and x=361 (85.1% of 390 viewBox), fading cleanly near bottom.
+  const archPath =
+    'M 29 660 L 29 224 C 29 178, 44 150, 74 134 C 72 110, 96 86, 134 66 C 165 50, 185 33, 195 14 C 205 33, 225 50, 256 66 C 294 86, 318 110, 316 134 C 346 150, 361 178, 361 224 L 361 660';
 
   return (
-    <svg
-      viewBox="0 0 390 620"
+    <motion.svg
+      initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.985 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+      viewBox="0 0 390 680"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
-      className="absolute inset-x-0 top-[56px] w-full h-[73%] z-[4] pointer-events-none"
+      className="absolute inset-x-0 top-[52px] w-full h-[80%] z-[4] pointer-events-none"
     >
       <defs>
-        <linearGradient id="archFade" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id="mughalArchFade" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="white" stopOpacity="1" />
-          <stop offset="68%" stopColor="white" stopOpacity="0.92" />
+          <stop offset="62%" stopColor="white" stopOpacity="0.92" />
+          <stop offset="86%" stopColor="white" stopOpacity="0.32" />
           <stop offset="100%" stopColor="white" stopOpacity="0" />
         </linearGradient>
-        <mask id="archMask">
-          <rect x="0" y="0" width="390" height="620" fill="url(#archFade)" />
+        <mask id="mughalArchMask">
+          <rect x="0" y="0" width="390" height="680" fill="url(#mughalArchFade)" />
         </mask>
+        <filter id="embossRelief" x="-8%" y="-8%" width="116%" height="116%">
+          <feDropShadow dx="-1" dy="-1" stdDeviation="0.9" floodColor="#FFFFFF" floodOpacity="0.72" />
+          <feDropShadow dx="1.4" dy="1.8" stdDeviation="1.4" floodColor="#785046" floodOpacity="0.16" />
+        </filter>
       </defs>
 
-      <g mask="url(#archMask)">
-        {/* Crisp light highlight shifted down-right for debossed letterpress depth */}
-        <g transform="translate(1.2, 1.2)" opacity="0.65">
-          <path d={outerArch} stroke="#FFFFFF" strokeWidth="1.25" />
-          <path d={innerArch} stroke="#FFFFFF" strokeWidth="1.15" />
-        </g>
-
-        {/* Subtle warm recessed shadow groove */}
-        <path d={outerArch} stroke="#B8A18F" strokeOpacity="0.58" strokeWidth="1.2" />
-        <path d={innerArch} stroke="#B8A18F" strokeOpacity="0.52" strokeWidth="1.1" />
+      <g mask="url(#mughalArchMask)" filter="url(#embossRelief)">
+        {/* Top-left bright paper rim highlight */}
+        <path
+          d={archPath}
+          transform="translate(-1.1, -1.1)"
+          stroke="rgba(255,255,255,0.74)"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* Recessed cream-taupe embossed groove */}
+        <path
+          d={archPath}
+          stroke="rgba(162,132,116,0.34)"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* Inner cream paper crest ridge */}
+        <path
+          d={archPath}
+          transform="translate(0.7, 0.7)"
+          stroke="#F3E9E0"
+          strokeOpacity="0.88"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </g>
-    </svg>
+    </motion.svg>
   );
 }
 
 /**
- * Screen 4: Couple Names ("SHAFAF & AYISHA") inside an embossed Moorish arch,
- * with corner burgundy hydrangea + white gypsophila accent and bottom-left florets & leaf shadow.
+ * Screen 4: Couple Names ("SHAFAF & AYISHA") hero card with Mughal cusped embossed arch,
+ * luxury stationery paper texture, staggered entrance, and interactive floral parallax.
  */
 export function Names() {
   const prefersReducedMotion = useReducedMotion();
   const { couple, screens } = INVITATION_CONFIG;
+  const [parallax, setParallax] = useState({ x: 0, y: 0 });
+
+  useEffect(() => {
+    if (prefersReducedMotion) return undefined;
+
+    const handleOrientation = (e) => {
+      if (e.gamma === null || e.beta === null) return;
+      const nx = Math.max(-1, Math.min(1, e.gamma / 30));
+      const ny = Math.max(-1, Math.min(1, (e.beta - 35) / 30));
+      setParallax({ x: nx * 5, y: ny * 5 });
+    };
+
+    window.addEventListener('deviceorientation', handleOrientation);
+    return () => window.removeEventListener('deviceorientation', handleOrientation);
+  }, [prefersReducedMotion]);
+
+  const handleMouseMove = (e) => {
+    if (prefersReducedMotion) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+    setParallax({ x: nx * 4, y: ny * 4 });
+  };
 
   return (
-    <section className="relative w-full h-full flex flex-col items-center justify-start pt-[186px] bg-cream-paper-fallback overflow-hidden select-none px-6">
-      {/* Cream Cotton Paper Background */}
+    <section
+      onMouseMove={handleMouseMove}
+      onMouseLeave={() => setParallax({ x: 0, y: 0 })}
+      className="relative w-full h-full flex flex-col items-center justify-center overflow-hidden select-none px-6"
+      style={{
+        background: 'linear-gradient(165deg, #f3e9e0 0%, #efe2d6 100%)',
+      }}
+    >
+      {/* Subtle Cotton Paper Texture */}
       <img
         src="/assets/cream-paper-texture-800.webp"
         decoding="async"
         alt=""
         aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+        className="absolute inset-0 w-full h-full object-cover opacity-80 pointer-events-none"
       />
 
-      {/* Embossed Letterpress Moorish Arch */}
-      <EmbossedArchFrame />
-
-      {/* Eyebrow & Couple Names */}
-      <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 flex flex-col items-center text-center"
-      >
-        <p className="font-caps text-[12px] font-medium leading-[2.05] tracking-[0.22em] text-[#4E0E1A] uppercase whitespace-pre-line">
-          {screens.names.eyebrow}
-        </p>
-
-        <div className="mt-10 flex flex-col items-center">
-          <h2 className="font-serif-display text-[46px] sm:text-[50px] font-medium tracking-[0.22em] pl-[0.22em] text-[#440914] leading-none">
-            {couple.groomName}
-          </h2>
-
-          <span className="font-serif-display italic text-[38px] text-[#440914] my-3.5 leading-none">
-            {couple.connector}
-          </span>
-
-          <h2 className="font-serif-display text-[46px] sm:text-[50px] font-medium tracking-[0.22em] pl-[0.22em] text-[#440914] leading-none">
-            {couple.brideName}
-          </h2>
-        </div>
-      </motion.div>
-
-      {/* Bottom-left soft dappled leaf shadow */}
+      {/* SVG Paper-Grain Noise Overlay (~5% opacity) */}
       <svg
-        viewBox="0 0 180 180"
         aria-hidden="true"
-        className="absolute -bottom-4 -left-4 w-[170px] h-[170px] opacity-[0.075] blur-[4px] pointer-events-none z-[5]"
+        className="absolute inset-0 w-full h-full opacity-[0.05] mix-blend-multiply pointer-events-none"
       >
-        <path
-          d="M-10 180 C30 140, 65 95, 115 55 C85 95, 55 140, 15 185 Z"
-          fill="#4A2A20"
-        />
-        <path
-          d="M-5 155 C20 110, 45 75, 85 35 C65 75, 40 115, 5 160 Z"
-          fill="#4A2A20"
-        />
-        <path
-          d="M25 185 C65 150, 100 120, 145 95 C115 125, 80 155, 45 190 Z"
-          fill="#4A2A20"
-        />
+        <filter id="paperGrain">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.82"
+            numOctaves="3"
+            stitchTiles="stitch"
+          />
+        </filter>
+        <rect width="100%" height="100%" filter="url(#paperGrain)" />
       </svg>
 
-      {/* Two detached burgundy hydrangea florets resting bottom-left */}
-      <img
+      {/* Soft Ambient Bottom Vignette */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse at 50% 35%, rgba(255,255,255,0.16) 0%, transparent 62%, rgba(120,80,70,0.09) 100%)',
+        }}
+      />
+
+      {/* Embossed Mughal Cusped Arch */}
+      <MughalCuspedArch prefersReducedMotion={prefersReducedMotion} />
+
+      {/* Centered Staggered Invitation Typography inside Arch */}
+      <div className="relative z-10 flex flex-col items-center text-center -mt-14 w-full">
+        <motion.p
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          className="font-caps text-[12px] sm:text-[13px] font-normal leading-[1.9] tracking-[0.26em] text-[#5a0f1e] uppercase whitespace-pre-line max-w-[290px]"
+        >
+          {screens.names.eyebrow}
+        </motion.p>
+
+        <div className="mt-9 flex flex-col items-center">
+          <motion.h2
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="font-serif-display text-[clamp(44px,12.8vw,56px)] font-medium tracking-[0.2em] pl-[0.2em] text-[#5a0f1e] leading-none"
+          >
+            {couple.groomName}
+          </motion.h2>
+
+          <motion.span
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.52, ease: [0.22, 1, 0.36, 1] }}
+            className="font-serif-display italic text-[46px] text-[#5a0f1e] my-5 leading-none"
+          >
+            {couple.connector}
+          </motion.span>
+
+          <motion.h2
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="font-serif-display text-[clamp(44px,12.8vw,56px)] font-medium tracking-[0.2em] pl-[0.2em] text-[#5a0f1e] leading-none"
+          >
+            {couple.brideName}
+          </motion.h2>
+        </div>
+      </div>
+
+      {/* Bottom-left soft diagonal window leaf shadow (~8% opacity) */}
+      <motion.svg
+        animate={{ x: parallax.x * 0.4, y: parallax.y * 0.4 }}
+        transition={{ type: 'spring', stiffness: 90, damping: 24 }}
+        viewBox="0 0 220 220"
+        aria-hidden="true"
+        className="absolute -bottom-6 -left-6 w-[205px] h-[205px] opacity-[0.08] blur-[5px] pointer-events-none z-[5]"
+      >
+        <path
+          d="M-15 220 C35 170, 75 115, 138 64 C105 114, 70 168, 22 225 Z"
+          fill="#4A251B"
+        />
+        <path
+          d="M-10 185 C25 130, 58 88, 108 38 C82 90, 48 138, 8 192 Z"
+          fill="#4A251B"
+        />
+        <path
+          d="M30 225 C80 180, 125 145, 178 112 C138 152, 95 188, 55 230 Z"
+          fill="#4A251B"
+        />
+      </motion.svg>
+
+      {/* Two larger loose burgundy hydrangea petals lower-left (~44-48px) with soft contact shadows */}
+      <motion.img
         src="/assets/hydrangea-floret-1.webp"
         decoding="async"
+        initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.88 }}
+        animate={{
+          opacity: 1,
+          scale: 1,
+          x: parallax.x * 0.7,
+          y: parallax.y * 0.7,
+        }}
+        transition={{ duration: 0.65, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
         alt=""
         aria-hidden="true"
-        className="absolute bottom-[17%] left-[13%] w-[36px] h-[36px] object-contain rotate-[-14deg] pointer-events-none z-[6] drop-shadow-[2px_5px_5px_rgba(32,6,12,0.32)]"
+        className="absolute bottom-[16.5%] left-[13%] w-[46px] h-[46px] object-contain rotate-[-14deg] pointer-events-none z-[6] drop-shadow-[2px_6px_6px_rgba(60,20,25,0.32)]"
       />
-      <img
+      <motion.img
         src="/assets/hydrangea-floret-2.webp"
         decoding="async"
+        initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.88 }}
+        animate={{
+          opacity: 1,
+          scale: 1,
+          x: parallax.x * 0.9,
+          y: parallax.y * 0.9,
+        }}
+        transition={{ duration: 0.65, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
         alt=""
         aria-hidden="true"
-        className="absolute bottom-[10%] left-[23.5%] w-[32px] h-[32px] object-contain rotate-[18deg] pointer-events-none z-[6] drop-shadow-[2px_5px_5px_rgba(32,6,12,0.32)]"
+        className="absolute bottom-[9.5%] left-[23.5%] w-[42px] h-[42px] object-contain rotate-[18deg] pointer-events-none z-[6] drop-shadow-[2px_6px_6px_rgba(60,20,25,0.32)]"
       />
 
-      {/* Delicate white baby's-breath peeking behind top-right of hydrangea (clear of AYISHA) */}
-      <img
-        src="/assets/gypsophila-corner-800.webp"
-        decoding="async"
-        alt=""
+      {/* Bottom-right Florals Layer with gentle drift-in & subtle parallax */}
+      <motion.div
+        initial={prefersReducedMotion ? false : { opacity: 0, x: 16, y: 16 }}
+        animate={{ opacity: 1, x: parallax.x, y: parallax.y }}
+        transition={{ duration: 0.8, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
         aria-hidden="true"
-        className="absolute bottom-[114px] -right-[16px] w-[124px] h-[124px] object-contain rotate-[-24deg] opacity-95 sepia-[0.22] pointer-events-none z-[5]"
-      />
+        className="absolute inset-0 pointer-events-none z-[6]"
+      >
+        {/* Crisp white baby's-breath sprig over top-right hydrangea crown */}
+        <img
+          src="/assets/gypsophila-corner-800.webp"
+          decoding="async"
+          alt=""
+          className="absolute bottom-[118px] -right-[14px] w-[128px] h-[128px] object-contain rotate-[-24deg] opacity-95 sepia-[0.18] brightness-[1.02] pointer-events-none z-[7]"
+        />
 
-      {/* Bottom-right large Burgundy Hydrangea Cluster hugging corner with leaves up-left */}
-      <img
-        src="/assets/hydrangea-burgundy-800.webp"
-        decoding="async"
-        alt=""
-        aria-hidden="true"
-        className="absolute -bottom-[104px] -right-[235px] w-[470px] h-[470px] object-contain rotate-[118deg] brightness-[0.94] contrast-[1.06] pointer-events-none z-[6] drop-shadow-[0_10px_22px_rgba(32,6,12,0.2)]"
-      />
+        {/* Lush Burgundy Hydrangea Cluster with olive-green leaves bleeding off right & bottom */}
+        <img
+          src="/assets/hydrangea-burgundy-800.webp"
+          decoding="async"
+          alt=""
+          className="absolute -bottom-[98px] -right-[224px] w-[460px] h-[460px] object-contain rotate-[118deg] pointer-events-none z-[6] drop-shadow-[0_12px_24px_rgba(50,15,20,0.22)]"
+        />
+      </motion.div>
     </section>
   );
 }
