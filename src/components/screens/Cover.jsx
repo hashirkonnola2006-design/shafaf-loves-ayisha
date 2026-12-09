@@ -24,14 +24,27 @@ export function Cover({ onNext }) {
       aria-label="Wedding invitation cover. Tap to open."
       className="relative w-full h-full flex flex-col items-center justify-center bg-burgundy-velvet-fallback overflow-hidden cursor-pointer select-none"
     >
-      {/* High-resolution velvet fabric + integrated top-left baby's-breath background */}
+      {/* High-resolution pure burgundy velvet fabric background */}
       <img
-        src="/assets/cover-velvet-florals-800.webp"
+        src="/assets/velvet-burgundy-1-800.webp"
         decoding="async"
         fetchPriority="high"
         alt=""
         aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+      />
+
+      {/* Crisp top-left hanging Baby's-Breath spray (anchored to corner so visible at any aspect ratio) */}
+      <motion.img
+        src="/assets/gypsophila-sprig-velvet.webp"
+        decoding="async"
+        fetchPriority="high"
+        initial={prefersReducedMotion ? false : { opacity: 0, x: -10, y: -10 }}
+        animate={{ opacity: 1, x: 0, y: 0 }}
+        transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+        alt=""
+        aria-hidden="true"
+        className="absolute -top-5 -left-4 w-[185px] sm:w-[210px] md:w-[265px] lg:w-[285px] h-auto object-contain scale-y-[-1] rotate-[10deg] z-[4] pointer-events-none drop-shadow-[6px_14px_16px_rgba(14,2,5,0.68)]"
       />
 
       {/* Subtle vignette for text legibility */}
