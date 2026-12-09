@@ -129,13 +129,13 @@ export function Names() {
         className="absolute bottom-[10%] left-[23.5%] w-[32px] h-[32px] object-contain rotate-[18deg] pointer-events-none z-[6] drop-shadow-[2px_5px_5px_rgba(32,6,12,0.32)]"
       />
 
-      {/* Delicate white baby's-breath peeking behind top-right of hydrangea */}
+      {/* Delicate white baby's-breath peeking behind top-right of hydrangea (clear of AYISHA) */}
       <img
         src="/assets/gypsophila-corner-800.webp"
         decoding="async"
         alt=""
         aria-hidden="true"
-        className="absolute bottom-[148px] -right-[14px] w-[135px] h-[135px] object-contain rotate-[-22deg] opacity-95 sepia-[0.22] pointer-events-none z-[5]"
+        className="absolute bottom-[114px] -right-[16px] w-[124px] h-[124px] object-contain rotate-[-24deg] opacity-95 sepia-[0.22] pointer-events-none z-[5]"
       />
 
       {/* Bottom-right large Burgundy Hydrangea Cluster hugging corner with leaves up-left */}
