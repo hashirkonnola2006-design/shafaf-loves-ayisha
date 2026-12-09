@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-caps: "Cinzel", Georgia, serif;
+  --font-arabic: "Amiri", "Scheherazade New", serif;
+
+  --color-burgundy: #5A1220;
+  --color-burgundy-dark: #3F0B16;
+  --color-burgundy-light: #6B1626;
+  --color-cream-from: #F3E9E0;
+  --color-cream-to: #E6D6C9;
+  --color-text-burgundy: #6B1626;
+  --color-text-muted: #8A6F6A;
+  --color-gold-accent: #C9A97E;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #d8c8bc;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-serif-display {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-caps {
+  font-family: "Cinzel", Georgia, serif;
+}
+
+.font-arabic {
+  font-family: "Amiri", "Scheherazade New", serif;
+}
+
+/* Safe-area padding helpers for mobile notches */
+.safe-top {
+  padding-top: max(1.25rem, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+
+/* Glassy off-white card surface */
+.glass-card {
+  background: rgba(250, 244, 239, 0.58);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(107, 22, 38, 0.14);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.75),
+    inset 0 -1px 4px rgba(138, 111, 106, 0.08),
+    0 4px 18px rgba(63, 11, 22, 0.05);
+}
+
+/* Cream and dark burgundy fallback gradients */
+.bg-burgundy-velvet-fallback {
+  background: radial-gradient(
+    ellipse at 50% 28%,
+    #6b1626 0%,
+    #52101d 45%,
+    #3b0913 100%
+  );
+}
+
+.bg-cream-paper-fallback {
+  background: linear-gradient(165deg, #f3e9e0 0%, #ede0d5 50%, #e6d6c9 100%);
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

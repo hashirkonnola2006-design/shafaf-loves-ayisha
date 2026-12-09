@@ -1,0 +1,175 @@
+import React from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { ArrowLeft, Volume2, VolumeX, X } from 'lucide-react';
+import { INVITATION_CONFIG } from '../../config';
+import { OliveLeafIcon } from './OliveLeafIcon';
+
+/**
+ * Full-screen cream cotton-paper editorial navigation overlay
+ * with numbered sections, active olive-leaf indicator, right gypsophila sprig, and Ambient Sound toggle.
+ */
+export function DrawerMenu({
+  isOpen,
+  onClose,
+  currentScreen,
+  onNavigate,
+  musicEnabled,
+  onToggleMusic,
+  availableScreensCount,
+}) {
+  const prefersReducedMotion = useReducedMotion();
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <motion.nav
+          aria-label="Invitation sections"
+          initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: '100%' }}
+          animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, x: 0 }}
+          exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: '100%' }}
+          transition={{ duration: prefersReducedMotion ? 0.15 : 0.36, ease: [0.22, 1, 0.36, 1] }}
+          onClick={(e) => e.stopPropagation()}
+          className="absolute inset-0 z-50 w-full h-full bg-cream-paper-fallback text-[#4E0E1A] flex flex-col justify-between overflow-hidden select-none"
+        >
+          {/* Cream Cotton Paper Texture */}
+          <img
+            src="/assets/cream-paper-texture.webp"
+            srcSet="/assets/cream-paper-texture-800.webp 720w, /assets/cream-paper-texture.webp 1080w"
+            sizes="(max-width: 430px) 100vw, 430px"
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+          />
+
+          {/* Right-side Gypsophila Botanical Sprig */}
+          <img
+            src="/assets/gypsophila-corner.png"
+            alt=""
+            aria-hidden="true"
+            className="absolute -right-6 bottom-[175px] w-[265px] h-[265px] object-contain scale-x-[-1] opacity-95 sepia-[0.42] brightness-[0.94] contrast-[1.06] pointer-events-none drop-shadow-[0_6px_12px_rgba(45,12,18,0.12)]"
+          />
+
+          {/* Top Header */}
+          <div className="relative z-10 px-8 safe-top pt-8">
+            <div className="flex items-start justify-between">
+              <div>
+                <span className="font-serif-display text-[22px] tracking-[0.14em] text-[#4E0E1A] block leading-none">
+                  {INVITATION_CONFIG.couple.monogram}
+                </span>
+                <span className="font-caps text-[10px] tracking-[0.26em] text-[#4E0E1A]/85 uppercase mt-2 block">
+                  {INVITATION_CONFIG.screens.cover.subtitle}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close navigation menu"
+                className="p-1.5 -mr-1.5 -mt-1 text-[#4E0E1A] hover:opacity-70 transition-opacity focus:outline-none"
+              >
+                <X className="w-[22px] h-[22px] stroke-[1.35]" />
+              </button>
+            </div>
+
+            <div className="h-[1px] w-full bg-[#5A1220]/45 mt-6" />
+
+            {/* Numbered Editorial Links */}
+            <ul className="mt-7 space-y-2">
+              {INVITATION_CONFIG.menuItems.map((item, idx) => {
+                const isActive = currentScreen === item.screenIndex;
+                const isReady = item.screenIndex < availableScreensCount;
+                const num = String(idx + 1).padStart(2, '0');
+
+                return (
+                  <motion.li
+                    key={item.id}
+                    initial={
+                      prefersReducedMotion ? false : { opacity: 0, x: 14 }
+                    }
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{
+                      delay: prefersReducedMotion ? 0 : 0.04 + idx * 0.025,
+                      duration: 0.32,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                  >
+                    <button
+                      type="button"
+                      disabled={!isReady}
+                      onClick={() => {
+                        if (!isReady) return;
+                        onNavigate(item.screenIndex);
+                        onClose();
+                      }}
+                      className={`w-full text-left py-1 flex items-center transition-opacity ${
+                        isReady
+                          ? 'hover:opacity-70'
+                          : 'opacity-35 cursor-not-allowed'
+                      }`}
+                    >
+                      <span className="font-caps text-[11px] tracking-[0.12em] text-[#8A6F6A] w-8 shrink-0">
+                        {num}
+                      </span>
+                      <span
+                        className={`font-serif-display text-[24px] leading-[1.32] tracking-[0.01em] text-[#4E0E1A] ${
+                          isActive ? 'italic' : ''
+                        }`}
+                      >
+                        {item.label}
+                      </span>
+                      {isActive && (
+                        <OliveLeafIcon className="w-10 h-5 text-[#4E0E1A]/85 ml-2.5 shrink-0" />
+                      )}
+                    </button>
+                  </motion.li>
+                );
+              })}
+            </ul>
+          </div>
+
+          {/* Footer Controls */}
+          <div className="relative z-10 px-8 safe-bottom pb-8">
+            <div className="h-[1px] w-full bg-[#5A1220]/45 mb-5" />
+
+            <button
+              type="button"
+              onClick={() => {
+                onNavigate(0);
+                onClose();
+              }}
+              className="inline-flex items-center gap-3 text-[#4E0E1A] hover:opacity-75 transition-opacity"
+            >
+              <ArrowLeft className="w-4 h-4 stroke-[1.4]" />
+              <span className="font-serif-display text-[16px] tracking-[0.03em]">
+                Return to Cover
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onToggleMusic}
+              className="mt-4 w-full flex items-center justify-between text-[#4E0E1A] hover:opacity-75 transition-opacity"
+            >
+              <span className="font-serif-display italic text-[16.5px] tracking-[0.02em]">
+                Ambient Sound
+              </span>
+              <span className="flex items-center gap-2 font-caps text-[12px] tracking-[0.18em]">
+                {musicEnabled ? (
+                  <>
+                    <Volume2 className="w-4 h-4 stroke-[1.4]" />
+                    ON
+                  </>
+                ) : (
+                  <>
+                    <VolumeX className="w-4 h-4 stroke-[1.4]" />
+                    OFF
+                  </>
+                )}
+              </span>
+            </button>
+          </div>
+        </motion.nav>
+      )}
+    </AnimatePresence>
+  );
+}

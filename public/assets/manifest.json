@@ -1,0 +1,60 @@
+{
+  "version": "1.0.0",
+  "targetMinLongSidePx": 1600,
+  "assets": {
+    "velvet-burgundy-1": {
+      "path": "/assets/velvet-burgundy-1.webp",
+      "screens": [1, 2],
+      "description": "Dark burgundy velvet fabric background with soft diagonal folds and warm falloff",
+      "preload": true
+    },
+    "velvet-burgundy-2": {
+      "path": "/assets/velvet-burgundy-2.webp",
+      "screens": [12],
+      "description": "Dark burgundy velvet fabric background with lower sweeping drape fold",
+      "preload": false
+    },
+    "cream-paper-texture": {
+      "path": "/assets/cream-paper-texture.webp",
+      "screens": [3, 4, 5, 6, 7, 8, 9, 11],
+      "description": "Soft warm ivory/cream matte fine-grain cotton paper texture (#F3E9E0 to #E6D6C9)",
+      "preload": true
+    },
+    "gypsophila-corner": {
+      "path": "/assets/gypsophila-corner.png",
+      "screens": [1, 3, 4, 5, 9],
+      "description": "Transparent PNG cutout of delicate white baby's-breath (gypsophila) floral sprigs",
+      "preload": true
+    },
+    "hydrangea-burgundy": {
+      "path": "/assets/hydrangea-burgundy.png",
+      "screens": [4],
+      "description": "Transparent PNG cutout of deep burgundy hydrangea flower cluster with dark green leaves",
+      "preload": false
+    },
+    "lantern-petals": {
+      "path": "/assets/lantern-petals.webp",
+      "screens": [7],
+      "description": "Golden Moroccan lantern with lit candle on cream stone ledge with red rose petals and soft window shadows",
+      "preload": false
+    },
+    "arch-building": {
+      "path": "/assets/arch-building.webp",
+      "screens": [6],
+      "description": "White Moorish arched architectural building facade with green tree foliage on the left",
+      "preload": false
+    },
+    "arch-bougainvillea-lantern": {
+      "path": "/assets/arch-bougainvillea-lantern.webp",
+      "screens": [10],
+      "description": "White carved Moorish arch with cascading magenta bougainvillea and hanging brass lantern inside",
+      "preload": false
+    },
+    "wax-seal": {
+      "path": "/assets/wax-seal.svg",
+      "screens": [2],
+      "description": "Burgundy embossed wax seal with leaf/olive-branch emblem",
+      "preload": true
+    }
+  }
+}

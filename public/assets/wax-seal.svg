@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" fill="none">
+  <defs>
+    <radialGradient id="waxOuter" cx="34%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#7D1D2E" />
+      <stop offset="45%" stop-color="#5B101D" />
+      <stop offset="85%" stop-color="#3E0812" />
+      <stop offset="100%" stop-color="#29040B" />
+    </radialGradient>
+    <radialGradient id="waxBasin" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#611220" />
+      <stop offset="70%" stop-color="#480A15" />
+      <stop offset="100%" stop-color="#35060F" />
+    </radialGradient>
+    <linearGradient id="rimHighlight" x1="20%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#A63A4D" stop-opacity="0.72" />
+      <stop offset="45%" stop-color="#5A101D" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#220308" stop-opacity="0.88" />
+    </linearGradient>
+    <filter id="sealShadow" x="-18%" y="-14%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#1E0408" flood-opacity="0.45" />
+    </filter>
+  </defs>
+
+  <g filter="url(#sealShadow)">
+    <!-- Thick irregular hand-pressed organic wax outer blob -->
+    <path
+      d="M70 8C87 7 104 12.5 115.5 24C127 35.5 133 51 132 69C131 87 125.5 103.5 113.5 115.5C101.5 127.5 85 133 67 132C49 131 33 125 22 113C11 101 7 84 8 67C9 50 15 34 26.5 22.5C38 11 53 9 70 8Z"
+      fill="url(#waxOuter)"
+    />
+    <!-- Molded raised lip around stamp -->
+    <ellipse cx="70" cy="70" rx="50" ry="51" fill="url(#waxOuter)" stroke="url(#rimHighlight)" stroke-width="6.5" />
+    <!-- Recessed stamped inner basin -->
+    <circle cx="70" cy="70" r="41" fill="url(#waxBasin)" stroke="#2F050C" stroke-width="2" />
+    <circle cx="70" cy="70" r="39.5" fill="none" stroke="#963344" stroke-opacity="0.32" stroke-width="1.2" />
+
+    <!-- Embossed monochrome burgundy olive branch with subtle relief shadow & specular rim -->
+    <g transform="translate(2, 2)" opacity="0.55">
+      <path d="M47 91C57 80 71 67 90 48" stroke="#260308" stroke-width="2.2" stroke-linecap="round" />
+      <path d="M55 81C49 72 51 64 59 67C62 71 60 77 55 81Z" fill="#260308" />
+      <path d="M64 72C59 63 61 55 68 58C71 62 69 68 64 72Z" fill="#260308" />
+      <path d="M74 62C70 53 72 46 79 49C81 53 79 59 74 62Z" fill="#260308" />
+      <path d="M60 77C68 81 76 79 73 71C69 69 63 72 60 77Z" fill="#260308" />
+      <path d="M70 67C78 71 86 68 83 61C79 59 73 62 70 67Z" fill="#260308" />
+      <path d="M81 56C88 59 94 56 91 50C87 48 83 52 81 56Z" fill="#260308" />
+      <path d="M89 48C91 41 96 39 98 44C97 48 93 50 89 48Z" fill="#260308" />
+    </g>
+
+    <g>
+      <path d="M47 91C57 80 71 67 90 48" stroke="#8F3445" stroke-width="1.9" stroke-linecap="round" />
+      <path d="M55 81C49 72 51 64 59 67C62 71 60 77 55 81Z" fill="#6F1B2B" stroke="#9D3C4E" stroke-width="0.65" />
+      <path d="M64 72C59 63 61 55 68 58C71 62 69 68 64 72Z" fill="#6F1B2B" stroke="#9D3C4E" stroke-width="0.65" />
+      <path d="M74 62C70 53 72 46 79 49C81 53 79 59 74 62Z" fill="#6F1B2B" stroke="#9D3C4E" stroke-width="0.65" />
+      <path d="M60 77C68 81 76 79 73 71C69 69 63 72 60 77Z" fill="#6F1B2B" stroke="#9D3C4E" stroke-width="0.65" />
+      <path d="M70 67C78 71 86 68 83 61C79 59 73 62 70 67Z" fill="#6F1B2B" stroke="#9D3C4E" stroke-width="0.65" />
+      <path d="M81 56C88 59 94 56 91 50C87 48 83 52 81 56Z" fill="#6F1B2B" stroke="#9D3C4E" stroke-width="0.65" />
+      <path d="M89 48C91 41 96 39 98 44C97 48 93 50 89 48Z" fill="#6F1B2B" stroke="#9D3C4E" stroke-width="0.65" />
+      <!-- Tiny olive berries -->
+      <circle cx="71" cy="61" r="1.7" fill="#8E3344" />
+      <circle cx="80" cy="52" r="1.5" fill="#8E3344" />
+    </g>
+
+    <!-- Soft top-left wax specular gloss -->
+    <ellipse cx="48" cy="36" rx="18" ry="8" transform="rotate(-28 48 36)" fill="#FFFFFF" fill-opacity="0.08" />
+    <ellipse cx="96" cy="98" rx="12" ry="4" transform="rotate(-35 96 98)" fill="#FFFFFF" fill-opacity="0.04" />
+  </g>
+</svg>
