@@ -24,10 +24,11 @@ export function Cover({ onNext }) {
       aria-label="Wedding invitation cover. Tap to open."
       className="relative w-full h-full flex flex-col items-center justify-center bg-burgundy-velvet-fallback overflow-hidden cursor-pointer select-none"
     >
-      {/* High-resolution velvet fabric background */}
+      {/* High-resolution velvet fabric + integrated top-left baby's-breath background */}
       <img
-        src="/assets/velvet-burgundy-1-800.webp"
+        src="/assets/cover-velvet-florals-800.webp"
         decoding="async"
+        fetchPriority="high"
         alt=""
         aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
@@ -36,16 +37,7 @@ export function Cover({ onNext }) {
       {/* Subtle vignette for text legibility */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-[#2A060D]/40 via-[#3F0B16]/25 to-[#22040A]/55 pointer-events-none"
-      />
-
-      {/* Top-left baby's-breath (gypsophila) floral cluster — stems tucked cleanly off-edge */}
-      <img
-        src="/assets/gypsophila-corner-800.webp"
-        decoding="async"
-        alt=""
-        aria-hidden="true"
-        className="absolute -top-12 -left-10 w-[215px] h-[215px] object-contain rotate-[158deg] opacity-90 brightness-[0.95] saturate-[0.92] pointer-events-none drop-shadow-[0_6px_14px_rgba(14,2,5,0.42)]"
+        className="absolute inset-0 bg-gradient-to-b from-[#2A060D]/28 via-[#3F0B16]/20 to-[#22040A]/52 pointer-events-none"
       />
 
       {/* Center Monogram & Subtitle */}

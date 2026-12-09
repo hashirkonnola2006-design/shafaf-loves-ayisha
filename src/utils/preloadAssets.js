@@ -1,5 +1,5 @@
 const SCREEN_ASSETS = {
-  0: ['/assets/velvet-burgundy-1-800.webp', '/assets/gypsophila-corner-800.webp'],
+  0: ['/assets/cover-velvet-florals-800.webp'],
   1: ['/assets/cream-paper-texture-800.webp', '/assets/wax-seal.svg'],
   2: ['/assets/cream-paper-texture-800.webp', '/assets/gypsophila-corner-800.webp'],
   3: [
