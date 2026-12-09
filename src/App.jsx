@@ -17,6 +17,7 @@ import { Story } from './components/screens/Story';
 import { Dua } from './components/screens/Dua';
 import { ThankYou } from './components/screens/ThankYou';
 import { ambientAudio } from './utils/audioPlayer';
+import { prefetchUpcomingScreens } from './utils/preloadAssets';
 
 const DARK_SCREEN_INDICES = new Set([0, 1, 11]);
 const TOTAL_SCREENS = 12;
@@ -32,6 +33,10 @@ export default function App() {
 
   const lockRef = useRef(false);
   const touchStartYRef = useRef(null);
+
+  useEffect(() => {
+    return prefetchUpcomingScreens(currentScreen);
+  }, [currentScreen]);
 
   const goToScreen = useCallback(
     (targetIndex) => {

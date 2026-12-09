@@ -4,11 +4,11 @@
  */
 export const INVITATION_CONFIG = {
   couple: {
-    groomInitial: 'Z',
-    brideInitial: 'H',
-    monogram: 'Z | H',
-    groomName: 'ZAIN',
-    brideName: 'HANNA',
+    groomInitial: 'S',
+    brideInitial: 'A',
+    monogram: 'S | A',
+    groomName: 'SHAFAF',
+    brideName: 'AYISHA',
     connector: '&',
   },
 
@@ -105,7 +105,7 @@ export const INVITATION_CONFIG = {
     story: {
       title: 'Our Story',
       videoSrc: 'https://assets.mixkit.co/videos/preview/mixkit-white-roses-and-petals-in-the-wind-42209-large.mp4',
-      posterSrc: '/assets/arch-bougainvillea-lantern.webp',
+      posterSrc: '/assets/arch-bougainvillea-lantern-800.webp',
     },
     dua: {
       title: 'Dua',

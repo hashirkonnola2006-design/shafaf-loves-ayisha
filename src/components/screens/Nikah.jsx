@@ -67,12 +67,10 @@ export function Nikah() {
     <section className="relative w-full h-full flex flex-col items-center justify-start pt-[74px] bg-cream-paper-fallback overflow-hidden select-none">
       {/* Cream Cotton Paper Background */}
       <img
-        src="/assets/cream-paper-texture.webp"
-        srcSet="/assets/cream-paper-texture-800.webp 720w, /assets/cream-paper-texture.webp 1080w"
-        sizes="(max-width: 430px) 100vw, 430px"
+        src="/assets/cream-paper-texture-800.webp"
+        decoding="async"
         alt=""
         aria-hidden="true"
-        loading="lazy"
         className="absolute inset-0 w-full h-full object-cover pointer-events-none"
       />
 
@@ -88,11 +86,9 @@ export function Nikah() {
         }}
       >
         <img
-          src="/assets/arch-building.webp"
-          srcSet="/assets/arch-building-800.webp 720w, /assets/arch-building.webp 1080w"
-          sizes="(max-width: 430px) 100vw, 430px"
+          src="/assets/arch-building-800.webp"
+          decoding="async"
           alt="White Moorish arched venue facade with tree on left"
-          loading="lazy"
           className="w-full h-full object-cover object-bottom translate-y-[16%] scale-[1.06]"
         />
       </div>

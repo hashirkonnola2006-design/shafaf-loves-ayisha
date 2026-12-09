@@ -1,7 +1,7 @@
 import { INVITATION_CONFIG } from '../config';
 
-const STORAGE_KEY = 'zh_wedding_wishes_v2';
-const RSVP_STORAGE_KEY = 'zh_wedding_rsvp_v1';
+const STORAGE_KEY = 'sa_wedding_wishes_v1';
+const RSVP_STORAGE_KEY = 'sa_wedding_rsvp_v1';
 
 /**
  * Clean persistence layer for Guest Wishes.

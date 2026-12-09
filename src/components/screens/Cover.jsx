@@ -26,9 +26,8 @@ export function Cover({ onNext }) {
     >
       {/* High-resolution velvet fabric background */}
       <img
-        src="/assets/velvet-burgundy-1.webp"
-        srcSet="/assets/velvet-burgundy-1-800.webp 720w, /assets/velvet-burgundy-1.webp 1080w"
-        sizes="(max-width: 430px) 100vw, 430px"
+        src="/assets/velvet-burgundy-1-800.webp"
+        decoding="async"
         alt=""
         aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
@@ -42,7 +41,8 @@ export function Cover({ onNext }) {
 
       {/* Top-left baby's-breath (gypsophila) floral cluster — stems tucked cleanly off-edge */}
       <img
-        src="/assets/gypsophila-corner.png"
+        src="/assets/gypsophila-corner-800.webp"
+        decoding="async"
         alt=""
         aria-hidden="true"
         className="absolute -top-12 -left-10 w-[215px] h-[215px] object-contain rotate-[158deg] opacity-90 brightness-[0.95] saturate-[0.92] pointer-events-none drop-shadow-[0_6px_14px_rgba(14,2,5,0.42)]"

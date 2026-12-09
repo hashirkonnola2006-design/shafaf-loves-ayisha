@@ -6,7 +6,7 @@ import { OliveLeafIcon } from '../common/OliveLeafIcon';
 /**
  * Screen 2: Handcrafted Cotton-Paper Envelope Opening sequence.
  * Quiet matte burgundy background, large cotton-textured envelope, rounded open flap,
- * rising "Z | H" + olive-branch card, embossed burgundy wax seal, and "Opening..." progress bar.
+ * rising "S | A" + olive-branch card, embossed burgundy wax seal, and "Opening..." progress bar.
  */
 export function Envelope({ onNext }) {
   const prefersReducedMotion = useReducedMotion();
@@ -66,7 +66,8 @@ export function Envelope({ onNext }) {
     >
       {/* Subtle quiet velvet micro-grain */}
       <img
-        src="/assets/velvet-burgundy-1.webp"
+        src="/assets/velvet-burgundy-1-800.webp"
+        decoding="async"
         alt=""
         aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-soft-light pointer-events-none"
@@ -114,7 +115,7 @@ export function Envelope({ onNext }) {
                   height="320"
                 >
                   <image
-                    href="/assets/cream-paper-texture.webp"
+                    href="/assets/cream-paper-texture-800.webp"
                     width="320"
                     height="320"
                     preserveAspectRatio="xMidYMid slice"
@@ -154,7 +155,7 @@ export function Envelope({ onNext }) {
                   height="320"
                 >
                   <image
-                    href="/assets/cream-paper-texture.webp"
+                    href="/assets/cream-paper-texture-800.webp"
                     width="320"
                     height="320"
                     preserveAspectRatio="xMidYMid slice"
@@ -185,7 +186,7 @@ export function Envelope({ onNext }) {
             className="absolute inset-0 rounded-[4px] bg-[#D6C4B3] shadow-[0_26px_55px_rgba(10,1,4,0.68)] overflow-hidden z-0"
           >
             <img
-              src="/assets/cream-paper-texture.webp"
+              src="/assets/cream-paper-texture-800.webp"
               alt=""
               className="w-full h-full object-cover opacity-85"
             />
@@ -212,7 +213,7 @@ export function Envelope({ onNext }) {
             }}
           >
             <img
-              src="/assets/cream-paper-texture.webp"
+              src="/assets/cream-paper-texture-800.webp"
               alt=""
               aria-hidden="true"
               className="absolute inset-0 w-full h-full object-cover opacity-80 pointer-events-none"
@@ -241,7 +242,7 @@ export function Envelope({ onNext }) {
                 height="320"
               >
                 <image
-                  href="/assets/cream-paper-texture.webp"
+                  href="/assets/cream-paper-texture-800.webp"
                   width="320"
                   height="320"
                   preserveAspectRatio="xMidYMid slice"

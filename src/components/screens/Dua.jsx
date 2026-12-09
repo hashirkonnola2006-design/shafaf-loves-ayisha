@@ -14,12 +14,10 @@ export function Dua() {
     <section className="relative w-full h-full flex flex-col items-center justify-start pt-[132px] bg-cream-paper-fallback overflow-hidden select-none px-7">
       {/* Cream Cotton Paper Background */}
       <img
-        src="/assets/cream-paper-texture.webp"
-        srcSet="/assets/cream-paper-texture-800.webp 720w, /assets/cream-paper-texture.webp 1080w"
-        sizes="(max-width: 430px) 100vw, 430px"
+        src="/assets/cream-paper-texture-800.webp"
+        decoding="async"
         alt=""
         aria-hidden="true"
-        loading="lazy"
         className="absolute inset-0 w-full h-full object-cover pointer-events-none"
       />
 

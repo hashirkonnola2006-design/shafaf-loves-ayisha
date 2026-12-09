@@ -13,12 +13,10 @@ export function Parents() {
     <section className="relative w-full h-full flex flex-col items-center justify-start pt-[114px] bg-cream-paper-fallback overflow-hidden select-none px-6">
       {/* Cream Cotton Paper Background */}
       <img
-        src="/assets/cream-paper-texture.webp"
-        srcSet="/assets/cream-paper-texture-800.webp 720w, /assets/cream-paper-texture.webp 1080w"
-        sizes="(max-width: 430px) 100vw, 430px"
+        src="/assets/cream-paper-texture-800.webp"
+        decoding="async"
         alt=""
         aria-hidden="true"
-        loading="lazy"
         className="absolute inset-0 w-full h-full object-cover pointer-events-none"
       />
 
@@ -53,10 +51,10 @@ export function Parents() {
 
       {/* Bottom-left warm Gypsophila sprig */}
       <img
-        src="/assets/gypsophila-corner.png"
+        src="/assets/gypsophila-corner-800.webp"
+        decoding="async"
         alt=""
         aria-hidden="true"
-        loading="lazy"
         className="absolute -bottom-5 -left-8 w-[240px] h-[240px] object-contain opacity-95 sepia-[0.42] brightness-[0.94] contrast-[1.06] pointer-events-none"
       />
     </section>

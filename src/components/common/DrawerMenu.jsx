@@ -33,9 +33,8 @@ export function DrawerMenu({
         >
           {/* Cream Cotton Paper Texture */}
           <img
-            src="/assets/cream-paper-texture.webp"
-            srcSet="/assets/cream-paper-texture-800.webp 720w, /assets/cream-paper-texture.webp 1080w"
-            sizes="(max-width: 430px) 100vw, 430px"
+            src="/assets/cream-paper-texture-800.webp"
+            decoding="async"
             alt=""
             aria-hidden="true"
             className="absolute inset-0 w-full h-full object-cover pointer-events-none"
@@ -43,7 +42,8 @@ export function DrawerMenu({
 
           {/* Right-side Gypsophila Botanical Sprig */}
           <img
-            src="/assets/gypsophila-corner.png"
+            src="/assets/gypsophila-corner-800.webp"
+            decoding="async"
             alt=""
             aria-hidden="true"
             className="absolute -right-6 bottom-[175px] w-[265px] h-[265px] object-contain scale-x-[-1] opacity-95 sepia-[0.42] brightness-[0.94] contrast-[1.06] pointer-events-none drop-shadow-[0_6px_12px_rgba(45,12,18,0.12)]"

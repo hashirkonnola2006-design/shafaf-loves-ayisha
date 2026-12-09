@@ -14,12 +14,10 @@ export function ThankYou() {
     <section className="relative w-full h-full flex flex-col items-center justify-center bg-burgundy-velvet-fallback overflow-hidden select-none px-8">
       {/* Velvet background (second drape angle) */}
       <img
-        src="/assets/velvet-burgundy-2.webp"
-        srcSet="/assets/velvet-burgundy-2-800.webp 720w, /assets/velvet-burgundy-2.webp 1080w"
-        sizes="(max-width: 430px) 100vw, 430px"
+        src="/assets/velvet-burgundy-2-800.webp"
+        decoding="async"
         alt=""
         aria-hidden="true"
-        loading="lazy"
         className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
       />
 

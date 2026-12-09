@@ -72,11 +72,9 @@ export function Countdown() {
     <section className="relative w-full h-full flex flex-col items-center justify-start pt-[112px] bg-cream-paper-fallback overflow-hidden select-none">
       {/* Seamless Full-Screen Sunlit Lantern & Cream Wall Scene */}
       <img
-        src="/assets/lantern-petals.webp"
-        srcSet="/assets/lantern-petals-800.webp 720w, /assets/lantern-petals.webp 1080w"
-        sizes="(max-width: 430px) 100vw, 430px"
+        src="/assets/lantern-petals-800.webp"
+        decoding="async"
         alt="Golden Moroccan lantern with lit candle and red rose petals against sunlit cream wall"
-        loading="lazy"
         className="absolute inset-0 w-full h-full object-cover object-bottom scale-[1.06] origin-bottom pointer-events-none"
       />
 

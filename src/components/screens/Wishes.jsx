@@ -54,12 +54,10 @@ export function Wishes() {
     >
       {/* Cream Cotton Paper Background */}
       <img
-        src="/assets/cream-paper-texture.webp"
-        srcSet="/assets/cream-paper-texture-800.webp 720w, /assets/cream-paper-texture.webp 1080w"
-        sizes="(max-width: 430px) 100vw, 430px"
+        src="/assets/cream-paper-texture-800.webp"
+        decoding="async"
         alt=""
         aria-hidden="true"
-        loading="lazy"
         className="absolute inset-0 w-full h-full object-cover pointer-events-none"
       />
 

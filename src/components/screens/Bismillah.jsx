@@ -13,9 +13,8 @@ export function Bismillah() {
     <section className="relative w-full h-full flex flex-col items-center justify-start pt-[205px] bg-cream-paper-fallback overflow-hidden select-none px-8">
       {/* Cream Cotton Paper Background */}
       <img
-        src="/assets/cream-paper-texture.webp"
-        srcSet="/assets/cream-paper-texture-800.webp 720w, /assets/cream-paper-texture.webp 1080w"
-        sizes="(max-width: 430px) 100vw, 430px"
+        src="/assets/cream-paper-texture-800.webp"
+        decoding="async"
         alt=""
         aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover pointer-events-none"
@@ -45,19 +44,19 @@ export function Bismillah() {
 
       {/* Bottom-left Gypsophila branch */}
       <img
-        src="/assets/gypsophila-corner.png"
+        src="/assets/gypsophila-corner-800.webp"
+        decoding="async"
         alt=""
         aria-hidden="true"
-        loading="lazy"
         className="absolute -bottom-5 -left-6 w-[200px] h-[200px] object-contain opacity-90 sepia-[.18] brightness-[.97] pointer-events-none"
       />
 
       {/* Bottom-right Gypsophila branch */}
       <img
-        src="/assets/gypsophila-corner.png"
+        src="/assets/gypsophila-corner-800.webp"
+        decoding="async"
         alt=""
         aria-hidden="true"
-        loading="lazy"
         className="absolute -bottom-7 -right-6 w-[138px] h-[138px] object-contain scale-x-[-1] rotate-[-10deg] opacity-80 sepia-[.18] brightness-[.97] pointer-events-none"
       />
     </section>

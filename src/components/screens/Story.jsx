@@ -16,11 +16,9 @@ export function Story() {
     <section className="relative w-full h-full flex flex-col items-center justify-center bg-[#3B181E] overflow-hidden select-none">
       {/* Full-bleed Moorish Arch with Bougainvillea & Lantern */}
       <img
-        src="/assets/arch-bougainvillea-lantern.webp"
-        srcSet="/assets/arch-bougainvillea-lantern-800.webp 720w, /assets/arch-bougainvillea-lantern.webp 1080w"
-        sizes="(max-width: 430px) 100vw, 430px"
+        src="/assets/arch-bougainvillea-lantern-800.webp"
+        decoding="async"
         alt="White carved Moorish archway with cascading magenta bougainvillea and hanging lantern"
-        loading="lazy"
         className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
       />
 
