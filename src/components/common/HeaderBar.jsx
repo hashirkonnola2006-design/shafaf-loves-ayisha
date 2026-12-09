@@ -12,8 +12,6 @@ export function HeaderBar({
   rightDark,
   mobileRightDark = false,
   hideLogo = false,
-  frostedCircle = false,
-  frostedCircleMd = false,
   currentScreen = 0,
   onNavigate,
   musicEnabled = false,
@@ -31,17 +29,6 @@ export function HeaderBar({
       : 'bg-[#5a0f1e]';
   const navTextColor = isDark ? 'text-[#E6D6C9]/80 hover:text-[#F3E9E0]' : 'text-[#6B1626]/75 hover:text-[#5a0f1e]';
   const navActiveColor = isDark ? 'text-[#F3E9E0] font-medium' : 'text-[#5a0f1e] font-semibold';
-
-  const circleClasses = frostedCircle
-    ? 'w-[44px] h-[44px] rounded-full bg-white/55 backdrop-blur-[8px] border border-white/60 shadow-[0_4px_16px_rgba(90,40,40,0.12)] flex items-center justify-center hover:bg-white/75'
-    : frostedCircleMd
-      ? 'p-2 -mr-2 rounded-full hover:opacity-70 md:p-0 md:mr-0 md:w-[44px] md:h-[44px] md:bg-white/55 md:backdrop-blur-[8px] md:border md:border-white/60 md:shadow-[0_4px_16px_rgba(90,40,40,0.12)] md:flex md:items-center md:justify-center md:hover:bg-white/75'
-      : 'p-2 -mr-2 rounded-full hover:opacity-70';
-  const barClasses = frostedCircle
-    ? 'gap-[4.5px] w-[18px]'
-    : frostedCircleMd
-      ? 'gap-[5px] w-[22px] md:gap-[4.5px] md:w-[18px]'
-      : 'gap-[5px] w-[22px]';
 
   const showDesktopNav = currentScreen >= 2;
 
@@ -124,11 +111,11 @@ export function HeaderBar({
           onOpenMenu();
         }}
         aria-label="Open navigation menu"
-        className={`pointer-events-auto transition-all active:scale-95 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C9A97E] ${
+        className={`pointer-events-auto p-2 -mr-2 rounded-full hover:opacity-70 transition-all active:scale-95 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C9A97E] ${
           showDesktopNav ? 'lg:hidden' : ''
-        } ${circleClasses}`}
+        }`}
       >
-        <span className={`flex flex-col ${barClasses}`}>
+        <span className="flex flex-col gap-[5px] w-[22px]">
           <span
             className={`block h-[1.25px] w-full rounded-full transition-colors duration-300 ${lineColor}`}
           />

@@ -208,8 +208,6 @@ export default function App() {
           rightDark={isDarkScreen}
           mobileRightDark={isMobileStory}
           hideLogo={currentScreen === 0}
-          frostedCircle={!isDarkScreen && !isMobileStory}
-          frostedCircleMd={!isDarkScreen}
           currentScreen={currentScreen}
           onNavigate={goToScreen}
           musicEnabled={musicEnabled}
