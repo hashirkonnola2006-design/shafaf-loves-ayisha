@@ -31,27 +31,52 @@ function prefetchImage(src) {
 }
 
 /**
- * Progressively prefetches and decodes assets for upcoming screens
- * during browser idle time so every swipe renders instantaneously.
+ * Progressively prefetches upcoming screens first, then warms all remaining
+ * screens during idle time so direct menu jumps also load instantaneously.
  */
 export function prefetchUpcomingScreens(currentScreen) {
-  const queue = [];
+  const priorityQueue = [];
   for (let offset = 1; offset <= 3; offset++) {
-    const idx = currentScreen + offset;
-    const assets = SCREEN_ASSETS[idx];
-    if (assets) {
-      queue.push(...assets);
-    }
+    const assets = SCREEN_ASSETS[currentScreen + offset];
+    if (assets) priorityQueue.push(...assets);
   }
 
-  const run = () => {
-    queue.forEach(prefetchImage);
-  };
+  const remainingQueue = [];
+  Object.entries(SCREEN_ASSETS).forEach(([idx, assets]) => {
+    const n = Number(idx);
+    if (n !== currentScreen && (n < currentScreen || n > currentScreen + 3)) {
+      remainingQueue.push(...assets);
+    }
+  });
+
+  const runPriority = () => priorityQueue.forEach(prefetchImage);
+  const runRemaining = () => remainingQueue.forEach(prefetchImage);
+
+  let idleId = null;
+  let timerId = null;
+  let remTimerId = null;
 
   if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
-    const id = window.requestIdleCallback(run, { timeout: 1200 });
-    return () => window.cancelIdleCallback(id);
+    idleId = window.requestIdleCallback(
+      () => {
+        runPriority();
+        remTimerId = setTimeout(runRemaining, 500);
+      },
+      { timeout: 1000 }
+    );
+    return () => {
+      if (idleId !== null) window.cancelIdleCallback(idleId);
+      if (remTimerId) clearTimeout(remTimerId);
+    };
   }
-  const timer = setTimeout(run, 220);
-  return () => clearTimeout(timer);
+
+  timerId = setTimeout(() => {
+    runPriority();
+    remTimerId = setTimeout(runRemaining, 500);
+  }, 200);
+
+  return () => {
+    if (timerId) clearTimeout(timerId);
+    if (remTimerId) clearTimeout(remTimerId);
+  };
 }

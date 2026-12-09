@@ -3,23 +3,46 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Play, X } from 'lucide-react';
 import { INVITATION_CONFIG } from '../../config';
 
+const STORY_LQIP =
+  'data:image/webp;base64,UklGRmoBAABXRUJQVlA4IF4BAAAwCACdASoYACoAPtFgo02oJaKiKrgMAQAaCWMAt7wJraGugXI/IZ8CDab4rRaAIrI6z2umzYynKFYviY8ZvwL/ceZRLdUr46RZAAD+4AkVmh9iOqx23jCKsxMz/ycmtoWqUoAbDHlf/nDV+StRyVnKpas2O0WeD9ta5TI5HVgrGmzv04xIiN3jA/iNmeHSBweFu+iwGNdrYCz1MLuD9L4yWrKSzCFHsJ7oAXCJJZrd6wFVWXlZB8FktJSeFvhJqeMx8uhZinZyVdV8oLRy2wZSWHMqdVQiMAF7HhhSi95lZVreF4594+iqdjHCr1MLp46iZxMOACjT7Qr1ympI3vYc7kUquYfQMZoavIHM+ifkUZrFxk2MJij7HYe0G6VRNDwbkw+aiHebM5lOsj2lw2KZGqWvInVkgF/Bq2Srw+t6yLfL2rq/bOUOr/sa/AhS5HCoPIa56RdSBVGzh2yAAA==';
+
 /**
  * Screen 10: Full-bleed carved Moorish arch with bougainvillea & hanging lantern,
- * glass circular Play button, "Our Story" label, and video modal.
+ * instant LQIP blur preview, glass circular Play button, "Our Story" label, and video modal.
  */
 export function Story() {
   const prefersReducedMotion = useReducedMotion();
   const [modalOpen, setModalOpen] = useState(false);
+  const [imgLoaded, setImgLoaded] = useState(false);
+  const [videoError, setVideoError] = useState(false);
   const { screens } = INVITATION_CONFIG;
 
   return (
-    <section className="relative w-full h-full flex flex-col items-center justify-center bg-[#3B181E] overflow-hidden select-none">
+    <section className="relative w-full h-full flex flex-col items-center justify-center bg-[#EAE0D5] overflow-hidden select-none">
+      {/* Instant 0ms LQIP blurred backdrop while crisp WebP decodes */}
+      <img
+        src={STORY_LQIP}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover object-center scale-105 blur-md pointer-events-none"
+      />
+
       {/* Full-bleed Moorish Arch with Bougainvillea & Lantern */}
       <img
         src="/assets/arch-bougainvillea-lantern-800.webp"
         decoding="async"
+        fetchPriority="high"
+        onLoad={() => setImgLoaded(true)}
+        onError={(e) => {
+          if (!e.currentTarget.dataset.fallback) {
+            e.currentTarget.dataset.fallback = '1';
+            e.currentTarget.src = '/assets/arch-bougainvillea-lantern.webp';
+          }
+        }}
         alt="White carved Moorish archway with cascading magenta bougainvillea and hanging lantern"
-        className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+        className={`absolute inset-0 w-full h-full object-cover object-center pointer-events-none transition-opacity duration-300 ${
+          imgLoaded ? 'opacity-100' : 'opacity-0'
+        }`}
       />
 
       {/* Subtle warm atmospheric darkening inside lower arch for play button & label contrast */}
@@ -37,7 +60,10 @@ export function Story() {
       >
         <button
           type="button"
-          onClick={() => setModalOpen(true)}
+          onClick={() => {
+            setVideoError(false);
+            setModalOpen(true);
+          }}
           aria-label="Play Our Story video"
           className="w-[50px] h-[50px] rounded-full bg-white/18 backdrop-blur-md border border-[#F3E9E0]/80 flex items-center justify-center text-[#F3E9E0] shadow-[0_8px_24px_rgba(0,0,0,0.28)] hover:scale-105 hover:bg-white/25 active:scale-95 transition-all"
         >
@@ -65,7 +91,7 @@ export function Story() {
               exit={prefersReducedMotion ? { opacity: 0 } : { scale: 0.94, opacity: 0 }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full rounded-[16px] overflow-hidden bg-black border border-[#C9A97E]/30 shadow-2xl"
+              className="relative w-full rounded-[16px] overflow-hidden bg-[#26070E] border border-[#C9A97E]/30 shadow-2xl"
             >
               <button
                 type="button"
@@ -75,14 +101,26 @@ export function Story() {
               >
                 <X className="w-4 h-4" />
               </button>
-              <video
-                src={screens.story.videoSrc}
-                poster={screens.story.posterSrc}
-                controls
-                autoPlay
-                playsInline
-                className="w-full max-h-[70vh] object-cover bg-black"
-              />
+              {videoError ? (
+                <div className="p-8 text-center text-[#F3E9E0]">
+                  <p className="font-serif-display italic text-[20px]">
+                    {screens.story.title}
+                  </p>
+                  <p className="mt-2 font-serif-display text-[14px] text-[#E6D6C9]/80">
+                    Story film coming soon.
+                  </p>
+                </div>
+              ) : (
+                <video
+                  src={screens.story.videoSrc}
+                  poster={screens.story.posterSrc}
+                  controls
+                  autoPlay
+                  playsInline
+                  onError={() => setVideoError(true)}
+                  className="w-full max-h-[70vh] object-cover bg-black"
+                />
+              )}
             </motion.div>
           </motion.div>
         )}
