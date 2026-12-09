@@ -1,8 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ExternalLink, MapPin } from 'lucide-react';
 import { INVITATION_CONFIG } from '../../config';
 import { CreamPaperBackdrop } from '../common/CreamPaperBackdrop';
+
+const NIKAH_LANDSCAPE_LQIP =
+  'data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAwBgCdASooABcAPsFMoUunpCMhurZoAPAYCWUAtshQ37qFwvx9SgME+j+skBtSM/urql6lVr0o7XWAAP73DgJH/jMzFMO1FLlDpCvijxH3WNfVHswBVgWrqLFyRC4w3l9a7PIpxcAArle3p12pycdM0Z08++vJYwlylzv14ip8QNfrjYTgJXEmg3kLZoAA';
 
 function formatNikahDateParts(isoString) {
   const date = new Date(isoString);
@@ -57,18 +60,25 @@ function NikahCalendarIcon({ className = 'w-[34px] h-[34px]' }) {
 
 /**
  * Screen 6: Nikah date, venue, Google Maps pill button.
- * Mobile: vertical with masked bottom Moorish arch.
- * Tablet & Desktop (md+): two-column editorial spread with arched architectural frame on the right.
+ * Mobile (<768px): vertical with masked bottom Moorish arch.
+ * Tablet (768-1023px): two-column editorial spread with arched architectural frame.
+ * Desktop (1024px+): full-bleed widescreen carved Moroccan gateway & sunlit cream morning sky panorama.
  */
 export function Nikah() {
   const prefersReducedMotion = useReducedMotion();
+  const [desktopImgLoaded, setDesktopImgLoaded] = useState(false);
   const { eventDateISO, venue, screens } = INVITATION_CONFIG;
   const { weekday, day, month, year } = formatNikahDateParts(eventDateISO);
+  const singleLineVenueName = venue.name.replace(/\n+/g, ' ');
 
   return (
-    <section className="relative w-full h-full flex flex-col md:justify-center items-center justify-start pt-[74px] md:pt-8 bg-cream-paper-fallback overflow-hidden select-none">
-      {/* Responsive Cream Cotton Paper Background */}
-      <CreamPaperBackdrop />
+    <section className="relative w-full h-full flex flex-col md:justify-center lg:block items-center justify-start pt-[74px] md:pt-8 lg:pt-0 bg-cream-paper-fallback overflow-hidden select-none">
+      {/* ======================================================================= */}
+      {/* MOBILE & TABLET (<1024px) LAYOUT — Unchanged                           */}
+      {/* ======================================================================= */}
+      <div className="lg:hidden absolute inset-0 pointer-events-none">
+        <CreamPaperBackdrop />
+      </div>
 
       {/* Mobile-only Bottom White Moorish Arch Crest & Tree */}
       <div
@@ -89,9 +99,8 @@ export function Nikah() {
         />
       </div>
 
-      {/* Responsive Container: Single column on Mobile -> 2-column Spread on Tablet/Desktop */}
-      <div className="relative z-10 w-full max-w-[920px] lg:max-w-[1040px] md:px-10 lg:px-12 md:grid md:grid-cols-[1.05fr_0.95fr] md:items-center md:gap-10 lg:gap-14">
-        {/* Details Content */}
+      {/* Responsive Mobile/Tablet Container */}
+      <div className="lg:hidden relative z-10 w-full max-w-[920px] md:px-10 md:grid md:grid-cols-[1.05fr_0.95fr] md:items-center md:gap-10">
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
@@ -104,22 +113,15 @@ export function Nikah() {
             {screens.nikah.title}
           </h2>
 
-          {/* SAT | 28 | FEB 2026 */}
           <div className="mt-4 md:mt-5 flex items-center justify-center gap-5 md:gap-6">
             <span className="font-caps text-[13.5px] md:text-[15px] tracking-[0.18em] text-[#4E0E1A] font-medium">
               {weekday}
             </span>
-            <span
-              className="w-[1px] h-11 md:h-14 bg-[#5A1220]/55"
-              aria-hidden="true"
-            />
+            <span className="w-[1px] h-11 md:h-14 bg-[#5A1220]/55" aria-hidden="true" />
             <span className="font-serif-display text-[56px] md:text-[66px] leading-none font-normal text-[#4E0E1A] -mt-1">
               {day}
             </span>
-            <span
-              className="w-[1px] h-11 md:h-14 bg-[#5A1220]/55"
-              aria-hidden="true"
-            />
+            <span className="w-[1px] h-11 md:h-14 bg-[#5A1220]/55" aria-hidden="true" />
             <div className="font-caps text-[12.5px] md:text-[14px] leading-[1.3] tracking-[0.16em] text-[#4E0E1A] font-medium text-left">
               <div>{month}</div>
               <div>{year}</div>
@@ -150,12 +152,11 @@ export function Nikah() {
           </a>
         </motion.div>
 
-        {/* Tablet/Desktop Arched Venue Photo Frame */}
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-          className="hidden md:block relative h-[410px] lg:h-[clamp(420px,56vh,540px)] w-full rounded-t-[220px] rounded-b-[20px] overflow-hidden shadow-[0_18px_45px_rgba(65,18,24,0.16)] border border-[#C9A97E]/35"
+          className="hidden md:block relative h-[410px] w-full rounded-t-[220px] rounded-b-[20px] overflow-hidden shadow-[0_18px_45px_rgba(65,18,24,0.16)] border border-[#C9A97E]/35"
         >
           <img
             src="/assets/arch-building-800.webp"
@@ -166,14 +167,99 @@ export function Nikah() {
         </motion.div>
       </div>
 
-      {/* Desktop edge gypsophila accents bleeding to viewport corners */}
-      <img
-        src="/assets/gypsophila-corner-800.webp"
-        decoding="async"
-        alt=""
-        aria-hidden="true"
-        className="hidden lg:block absolute -bottom-8 -left-8 w-[clamp(240px,18vw,320px)] h-auto object-contain opacity-65 sepia-[0.3] pointer-events-none"
-      />
+      {/* ======================================================================= */}
+      {/* DESKTOP (1024px+) FULL-BLEED PANORAMA — Matches Reference Image         */}
+      {/* ======================================================================= */}
+      <div className="hidden lg:block absolute inset-0 bg-[#F3E9DF] pointer-events-none">
+        {/* Instant 0ms blurred LQIP sky & courtyard preview */}
+        <img
+          src={NIKAH_LANDSCAPE_LQIP}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover object-right-bottom scale-105 blur-md"
+        />
+
+        {/* High-Resolution 2560x1440 Panoramic Moroccan Gateway, Courtyard Wall & Olive Branches */}
+        <img
+          src="/assets/nikah-arch-landscape.webp"
+          decoding="async"
+          fetchPriority="high"
+          onLoad={() => setDesktopImgLoaded(true)}
+          alt="Sunlit carved Moorish archway courtyard and leafy branches under a warm ivory sky"
+          className={`absolute inset-0 w-full h-full object-cover object-right-bottom transition-opacity duration-500 ${
+            desktopImgLoaded ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+
+        {/* Soft warm cream top-left radial atmosphere ensuring editorial contrast under header & text */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse at 28% 36%, rgba(243,233,223,0.42) 0%, rgba(243,233,223,0.12) 48%, transparent 72%)',
+          }}
+        />
+      </div>
+
+      {/* Left-Center Editorial Nikah Stack anchored squarely in open cream sky */}
+      <motion.div
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        className="hidden lg:flex absolute left-[32%] -translate-x-1/2 top-[clamp(108px,15dvh,165px)] z-10 flex-col items-center text-center"
+      >
+        <NikahCalendarIcon className="w-[42px] h-[42px] text-[#5a0f1e]" />
+
+        <h2 className="font-serif-display italic font-medium text-[clamp(34px,2.9vw,46px)] text-[#5a0f1e] mt-3 leading-none">
+          {screens.nikah.title}
+        </h2>
+
+        {/* SAT | 28 | FEB 2026 */}
+        <div className="mt-5 flex items-center justify-center gap-[clamp(22px,2vw,34px)]">
+          <span className="font-caps text-[clamp(14px,1.25vw,19px)] tracking-[0.22em] text-[#5a0f1e] font-medium">
+            {weekday}
+          </span>
+          <span
+            className="w-[1px] h-[clamp(56px,5.2vw,76px)] bg-[#5A1220]/55"
+            aria-hidden="true"
+          />
+          <span className="font-serif-display text-[clamp(62px,5.4vw,88px)] leading-none font-normal text-[#5a0f1e] -mt-1.5">
+            {day}
+          </span>
+          <span
+            className="w-[1px] h-[clamp(56px,5.2vw,76px)] bg-[#5A1220]/55"
+            aria-hidden="true"
+          />
+          <div className="font-caps text-[clamp(13px,1.15vw,18px)] leading-[1.35] tracking-[0.2em] text-[#5a0f1e] font-medium text-left">
+            <div>{month}</div>
+            <div>{year}</div>
+          </div>
+        </div>
+
+        <div className="w-[clamp(130px,12vw,180px)] h-[1px] bg-[#5A1220]/55 my-[clamp(18px,2.2dvh,28px)]" />
+
+        <MapPin className="w-6 h-6 text-[#5a0f1e] fill-[#5a0f1e]" />
+
+        <p className="mt-3 font-serif-display text-[clamp(22px,2vw,34px)] leading-[1.25] text-[#5a0f1e] font-medium whitespace-nowrap">
+          {singleLineVenueName}
+        </p>
+
+        <p className="mt-1 font-serif-display text-[clamp(17px,1.45vw,23px)] leading-[1.3] text-[#5a0f1e] font-medium">
+          {venue.location}
+        </p>
+
+        <a
+          href={venue.mapUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={(e) => e.stopPropagation()}
+          className="mt-[clamp(18px,2.5dvh,30px)] px-8 py-2.5 rounded-full border border-[#5a0f1e]/80 bg-[#FAF4EF]/55 backdrop-blur-xs text-[#5a0f1e] font-serif-display font-medium text-[clamp(16px,1.3vw,20px)] inline-flex items-center gap-3 hover:bg-[#5a0f1e]/[0.08] active:scale-[0.98] transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5a0f1e] focus-visible:outline-offset-[3px]"
+        >
+          <span>{venue.mapButtonLabel}</span>
+          <ExternalLink className="w-[17px] h-[17px] stroke-[1.6]" />
+        </a>
+      </motion.div>
     </section>
   );
 }

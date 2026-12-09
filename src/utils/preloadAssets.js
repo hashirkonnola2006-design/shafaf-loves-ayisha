@@ -36,6 +36,7 @@ const DESKTOP_EXTRA_ASSETS = {
   2: ['/assets/cream-paper-landscape.webp'],
   3: ['/assets/hydrangea-corner-desktop.webp'],
   4: ['/assets/parents-gypsophila-hydrangea.webp', '/assets/parents-embossed-sprig.webp'],
+  5: ['/assets/nikah-arch-landscape.webp'],
   11: ['/assets/velvet-landscape-2.webp'],
 };
 
