@@ -199,7 +199,9 @@ export default function App() {
         onWheel={handleWheel}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className="relative w-full h-full md:w-[min(100vw,430px)] md:max-w-[430px] md:h-[min(94dvh,860px)] md:rounded-[36px] overflow-hidden shadow-none md:shadow-[0_20px_50px_rgba(90,40,40,0.18)] md:ring-1 md:ring-[#5a0f1e]/10 bg-[#3F0B16]"
+        className={`relative w-full h-full md:w-[min(100vw,430px)] md:max-w-[430px] md:h-[min(94dvh,860px)] md:rounded-[36px] overflow-hidden shadow-none md:shadow-[0_20px_50px_rgba(90,40,40,0.18)] transition-colors duration-300 ${
+          isDarkScreen ? 'bg-[#3F0B16]' : 'bg-[#efe2d6]'
+        }`}
       >
         <HeaderBar
           isDark={isDarkScreen}
