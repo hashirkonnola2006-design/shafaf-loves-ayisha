@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { INVITATION_CONFIG } from '../../config';
+import { CreamPaperBackdrop } from '../common/CreamPaperBackdrop';
 
 const DEMO_DURATION_MS =
   ((87 * 24 + 12) * 60 * 60 + 34 * 60 + 56) * 1000;
@@ -71,14 +72,10 @@ export function Countdown() {
 
   return (
     <section className="relative w-full h-full flex flex-col md:justify-center items-center justify-start pt-[112px] md:pt-8 bg-cream-paper-fallback overflow-hidden select-none">
-      {/* Desktop/Tablet Cream Paper Base */}
-      <img
-        src="/assets/cream-paper-texture-800.webp"
-        decoding="async"
-        alt=""
-        aria-hidden="true"
-        className="hidden md:block absolute inset-0 w-full h-full object-cover pointer-events-none"
-      />
+      {/* Desktop/Tablet Responsive Cream Paper Base */}
+      <div className="hidden md:block absolute inset-0 pointer-events-none">
+        <CreamPaperBackdrop />
+      </div>
 
       {/* Mobile Full-Screen Sunlit Lantern & Cream Wall Scene */}
       <img
@@ -109,7 +106,7 @@ export function Countdown() {
       />
 
       {/* Responsive Content Container */}
-      <div className="relative z-10 w-full max-w-[920px] md:px-10 lg:px-12 md:grid md:grid-cols-[1.05fr_0.95fr] md:items-center md:gap-10">
+      <div className="relative z-10 w-full max-w-[920px] lg:max-w-[1060px] md:px-10 lg:px-12 md:grid md:grid-cols-[1.05fr_0.95fr] md:items-center md:gap-10 lg:gap-14">
         {/* Countdown Heading & Numerals */}
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
@@ -164,7 +161,7 @@ export function Countdown() {
           initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-          className="hidden md:block relative h-[420px] lg:h-[475px] w-full rounded-t-[220px] rounded-b-[20px] overflow-hidden shadow-[0_18px_45px_rgba(65,18,24,0.16)] border border-[#C9A97E]/35"
+          className="hidden md:block relative h-[420px] lg:h-[clamp(420px,56vh,540px)] w-full rounded-t-[220px] rounded-b-[20px] overflow-hidden shadow-[0_18px_45px_rgba(65,18,24,0.16)] border border-[#C9A97E]/35"
         >
           <img
             src="/assets/lantern-petals-800.webp"

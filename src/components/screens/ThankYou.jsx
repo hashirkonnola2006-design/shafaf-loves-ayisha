@@ -2,6 +2,7 @@ import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { INVITATION_CONFIG } from '../../config';
 import { OliveLeafIcon } from '../common/OliveLeafIcon';
+import { VelvetBackdrop } from '../common/VelvetBackdrop';
 
 /**
  * Screen 12: Dark burgundy velvet closing screen (different drape fold than Cover).
@@ -12,25 +13,8 @@ export function ThankYou() {
 
   return (
     <section className="relative w-full h-full flex flex-col items-center justify-center bg-burgundy-velvet-fallback overflow-hidden select-none px-8">
-      {/* Velvet background (second drape angle) */}
-      <img
-        src="/assets/velvet-burgundy-2-800.webp"
-        decoding="async"
-        alt=""
-        aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
-      />
-
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-[#2A060D]/30 via-transparent to-[#22040A]/35 pointer-events-none"
-      />
-
-      {/* Subtle Tablet/Desktop Inner Frame Accent */}
-      <div
-        aria-hidden="true"
-        className="hidden md:block absolute inset-6 rounded-[24px] border border-[#C9A97E]/25 pointer-events-none"
-      />
+      {/* Full-bleed Widescreen/Portrait Velvet Backdrop (second fold composition) */}
+      <VelvetBackdrop variant={2} showGlow />
 
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
@@ -38,23 +22,26 @@ export function ThankYou() {
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-10 flex flex-col items-center text-center -mt-14 md:mt-0"
       >
-        <div className="font-serif-display text-[32px] md:text-[44px] font-light tracking-[0.14em] text-[#F3E9E0] flex items-center gap-2 md:gap-3">
+        <div
+          className="font-serif-display text-[32px] md:text-[44px] lg:text-[clamp(48px,4.2vw,68px)] font-light tracking-[0.14em] text-[#F3E3D8] flex items-center gap-2 md:gap-3 lg:gap-4"
+          style={{ textShadow: '0 2px 24px rgba(255, 210, 185, 0.2)' }}
+        >
           <span>{couple.groomInitial}</span>
-          <span className="font-extralight text-[29px] md:text-[40px] text-[#F3E9E0]/75 scale-y-110">
+          <span className="font-extralight text-[29px] md:text-[40px] lg:text-[clamp(42px,3.6vw,58px)] text-[#F3E3D8]/75 scale-y-110">
             |
           </span>
           <span>{couple.brideInitial}</span>
         </div>
 
-        <h2 className="mt-5 md:mt-6 font-serif-display italic text-[32px] md:text-[42px] font-normal text-[#F3E9E0] leading-none">
+        <h2 className="mt-5 md:mt-6 font-serif-display italic text-[32px] md:text-[42px] lg:text-[clamp(42px,3.4vw,56px)] font-normal text-[#F3E3D8] leading-none">
           {screens.thankYou.title}
         </h2>
 
-        <p className="mt-3.5 md:mt-5 font-serif-display italic text-[17px] md:text-[21px] leading-[1.45] text-[#E6D6C9]/90 whitespace-pre-line">
+        <p className="mt-3.5 md:mt-5 font-serif-display italic text-[17px] md:text-[21px] lg:text-[clamp(20px,1.4vw,24px)] leading-[1.45] text-[#E6D6C9]/90 whitespace-pre-line">
           {screens.thankYou.subtitle}
         </p>
 
-        <OliveLeafIcon className="w-10 md:w-12 h-6 md:h-7 text-[#E6D6C9]/85 mt-6 md:mt-7" />
+        <OliveLeafIcon className="w-10 md:w-12 lg:w-14 h-6 md:h-7 text-[#E6D6C9]/85 mt-6 md:mt-7" />
       </motion.div>
     </section>
   );

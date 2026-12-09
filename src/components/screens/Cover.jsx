@@ -2,6 +2,7 @@ import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ChevronUp } from 'lucide-react';
 import { INVITATION_CONFIG } from '../../config';
+import { VelvetBackdrop } from '../common/VelvetBackdrop';
 
 /**
  * Screen 1: Dark burgundy velvet cover with top-left gypsophila, monogram, and "Tap to Open".
@@ -24,15 +25,8 @@ export function Cover({ onNext }) {
       aria-label="Wedding invitation cover. Tap to open."
       className="relative w-full h-full flex flex-col items-center justify-center bg-burgundy-velvet-fallback overflow-hidden cursor-pointer select-none"
     >
-      {/* High-resolution pure burgundy velvet fabric background */}
-      <img
-        src="/assets/velvet-burgundy-1-800.webp"
-        decoding="async"
-        fetchPriority="high"
-        alt=""
-        aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
-      />
+      {/* Full-bleed Widescreen/Portrait Velvet Backdrop + Lighting + 20s Sweep */}
+      <VelvetBackdrop variant={1} showGlow />
 
       {/* Crisp top-left hanging Baby's-Breath spray (anchored to corner so visible at any aspect ratio) */}
       <motion.img
@@ -44,19 +38,7 @@ export function Cover({ onNext }) {
         transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
         alt=""
         aria-hidden="true"
-        className="absolute -top-5 -left-4 w-[185px] sm:w-[210px] md:w-[265px] lg:w-[285px] h-auto object-contain scale-y-[-1] rotate-[10deg] z-[4] pointer-events-none drop-shadow-[6px_14px_16px_rgba(14,2,5,0.68)]"
-      />
-
-      {/* Subtle vignette for text legibility */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-[#2A060D]/28 via-[#3F0B16]/20 to-[#22040A]/52 pointer-events-none"
-      />
-
-      {/* Subtle desktop/tablet inset editorial hairline frame */}
-      <div
-        aria-hidden="true"
-        className="hidden md:block absolute inset-6 rounded-[24px] border border-[#C9A97E]/15 pointer-events-none z-[5]"
+        className="absolute -top-5 -left-4 lg:-top-4 lg:-left-3 w-[185px] sm:w-[210px] md:w-[265px] lg:w-[clamp(230px,19vw,350px)] h-auto object-contain scale-y-[-1] rotate-[10deg] z-[4] pointer-events-none drop-shadow-[6px_14px_16px_rgba(14,2,5,0.68)]"
       />
 
       {/* Center Monogram & Subtitle */}
@@ -66,19 +48,22 @@ export function Cover({ onNext }) {
         transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-10 flex flex-col items-center text-center px-6 -mt-8 md:mt-0"
       >
-        <h1 className="font-serif-display text-[44px] md:text-[64px] font-light leading-none tracking-[0.12em] text-[#F3E9E0] flex items-center gap-2.5 md:gap-4">
+        <h1
+          className="font-serif-display text-[44px] md:text-[64px] lg:text-[clamp(64px,6vw,110px)] font-light leading-none tracking-[0.12em] text-[#f3e3d8] flex items-center gap-2.5 md:gap-4 lg:gap-5"
+          style={{ textShadow: '0 2px 26px rgba(255, 210, 185, 0.22)' }}
+        >
           <span>{couple.groomInitial}</span>
-          <span className="font-extralight text-[40px] md:text-[56px] text-[#F3E9E0]/75 scale-y-110">
+          <span className="font-extralight text-[40px] md:text-[56px] lg:text-[clamp(56px,5.2vw,96px)] text-[#f3e3d8]/75 scale-y-110">
             |
           </span>
           <span>{couple.brideInitial}</span>
         </h1>
 
-        <p className="font-caps text-[10px] md:text-[12px] tracking-[0.28em] md:tracking-[0.34em] text-[#E6D6C9]/90 uppercase mt-3.5 md:mt-5 pl-[0.28em]">
+        <p className="font-caps text-[10px] md:text-[12px] lg:text-[13.5px] tracking-[0.28em] md:tracking-[0.34em] lg:tracking-[0.4em] text-[#E6D6C9]/90 uppercase mt-3.5 md:mt-5 lg:mt-6 pl-[0.28em] lg:pl-[0.4em]">
           {screens.cover.subtitle}
         </p>
 
-        <div className="w-7 md:w-12 h-[1px] bg-[#E6D6C9]/55 mt-4 md:mt-5" />
+        <div className="w-7 md:w-12 lg:w-16 h-[1px] bg-[#E6D6C9]/55 mt-4 md:mt-5 lg:mt-6" />
       </motion.div>
 
       {/* Bottom Tap to Open prompt */}
@@ -95,10 +80,10 @@ export function Cover({ onNext }) {
           repeat: Infinity,
           ease: 'easeInOut',
         }}
-        className="absolute bottom-11 left-0 right-0 z-10 flex flex-col items-center safe-bottom pointer-events-none"
+        className="absolute bottom-11 lg:bottom-12 left-0 right-0 z-10 flex flex-col items-center safe-bottom pointer-events-none"
       >
-        <ChevronUp className="w-4 h-4 stroke-[1.3] text-[#E6D6C9]/85" />
-        <span className="font-serif-display italic text-[13.5px] tracking-[0.04em] text-[#F3E9E0]/90 mt-0.5">
+        <ChevronUp className="w-4 h-4 lg:w-5 lg:h-5 stroke-[1.3] text-[#E6D6C9]/85" />
+        <span className="font-serif-display italic text-[13.5px] lg:text-[16px] tracking-[0.04em] text-[#F3E9E0]/90 mt-0.5">
           {screens.cover.tapPrompt}
         </span>
       </motion.div>

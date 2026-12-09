@@ -2,6 +2,7 @@ import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ExternalLink, MapPin } from 'lucide-react';
 import { INVITATION_CONFIG } from '../../config';
+import { CreamPaperBackdrop } from '../common/CreamPaperBackdrop';
 
 function formatNikahDateParts(isoString) {
   const date = new Date(isoString);
@@ -66,14 +67,8 @@ export function Nikah() {
 
   return (
     <section className="relative w-full h-full flex flex-col md:justify-center items-center justify-start pt-[74px] md:pt-8 bg-cream-paper-fallback overflow-hidden select-none">
-      {/* Cream Cotton Paper Background */}
-      <img
-        src="/assets/cream-paper-texture-800.webp"
-        decoding="async"
-        alt=""
-        aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-      />
+      {/* Responsive Cream Cotton Paper Background */}
+      <CreamPaperBackdrop />
 
       {/* Mobile-only Bottom White Moorish Arch Crest & Tree */}
       <div
@@ -95,7 +90,7 @@ export function Nikah() {
       </div>
 
       {/* Responsive Container: Single column on Mobile -> 2-column Spread on Tablet/Desktop */}
-      <div className="relative z-10 w-full max-w-[920px] md:px-10 lg:px-12 md:grid md:grid-cols-[1.05fr_0.95fr] md:items-center md:gap-10">
+      <div className="relative z-10 w-full max-w-[920px] lg:max-w-[1040px] md:px-10 lg:px-12 md:grid md:grid-cols-[1.05fr_0.95fr] md:items-center md:gap-10 lg:gap-14">
         {/* Details Content */}
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
@@ -160,7 +155,7 @@ export function Nikah() {
           initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-          className="hidden md:block relative h-[410px] lg:h-[465px] w-full rounded-t-[220px] rounded-b-[20px] overflow-hidden shadow-[0_18px_45px_rgba(65,18,24,0.16)] border border-[#C9A97E]/35"
+          className="hidden md:block relative h-[410px] lg:h-[clamp(420px,56vh,540px)] w-full rounded-t-[220px] rounded-b-[20px] overflow-hidden shadow-[0_18px_45px_rgba(65,18,24,0.16)] border border-[#C9A97E]/35"
         >
           <img
             src="/assets/arch-building-800.webp"
@@ -170,6 +165,15 @@ export function Nikah() {
           />
         </motion.div>
       </div>
+
+      {/* Desktop edge gypsophila accents bleeding to viewport corners */}
+      <img
+        src="/assets/gypsophila-corner-800.webp"
+        decoding="async"
+        alt=""
+        aria-hidden="true"
+        className="hidden lg:block absolute -bottom-8 -left-8 w-[clamp(240px,18vw,320px)] h-auto object-contain opacity-65 sepia-[0.3] pointer-events-none"
+      />
     </section>
   );
 }

@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Heart, Pencil, Send, X } from 'lucide-react';
 import { INVITATION_CONFIG } from '../../config';
 import { wishesService } from '../../services/wishesService';
+import { CreamPaperBackdrop } from '../common/CreamPaperBackdrop';
 
 /**
  * Screen 8: Send Your Wishes.
@@ -54,20 +55,14 @@ export function Wishes() {
       onTouchStart={(e) => e.stopPropagation()}
       className="relative w-full h-full flex flex-col md:justify-center items-center justify-start pt-[78px] md:pt-10 bg-cream-paper-fallback overflow-hidden select-none px-6 md:px-10"
     >
-      {/* Cream Cotton Paper Background */}
-      <img
-        src="/assets/cream-paper-texture-800.webp"
-        decoding="async"
-        alt=""
-        aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-      />
+      {/* Responsive Cream Cotton Paper Background */}
+      <CreamPaperBackdrop />
 
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 w-full max-w-[900px] flex flex-col md:grid md:grid-cols-[0.95fr_1.05fr] md:items-start md:gap-10"
+        className="relative z-10 w-full max-w-[900px] lg:max-w-[1040px] flex flex-col md:grid md:grid-cols-[0.95fr_1.05fr] md:items-start md:gap-10 lg:gap-14"
       >
         {/* Left Column: Heading & Composer */}
         <div className="w-full flex flex-col items-center md:items-start">

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { INVITATION_CONFIG } from '../../config';
 import { OliveLeafIcon } from '../common/OliveLeafIcon';
+import { VelvetBackdrop } from '../common/VelvetBackdrop';
 
 /**
  * Tactile 3D cotton-paper blind-embossed botanical reliefs for the lower-left and
@@ -79,59 +80,10 @@ export function Envelope({ onNext }) {
           'radial-gradient(ellipse at 50% 42%, #6b1220 0%, #440812 52%, #2a0509 100%)',
       }}
     >
-      {/* Full-bleed Burgundy Velvet Photo */}
-      <motion.img
-        initial={prefersReducedMotion ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6 }}
-        src="/assets/velvet-burgundy-1-800.webp"
-        decoding="async"
-        alt=""
-        aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
-      />
+      {/* Full-bleed Widescreen/Portrait Velvet Backdrop + Lighting + 20s Sweep */}
+      <VelvetBackdrop variant={1} showGlow />
 
-      {/* SVG Velvet Fabric Pile Noise Overlay */}
-      <svg
-        aria-hidden="true"
-        className="absolute inset-0 w-full h-full opacity-[0.045] mix-blend-overlay pointer-events-none"
-      >
-        <filter id="velvetPile">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.95"
-            numOctaves="2"
-            stitchTiles="stitch"
-          />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#velvetPile)" />
-      </svg>
-
-      {/* Slow Diagonal Light Sweep across Velvet */}
-      {!prefersReducedMotion && (
-        <motion.div
-          aria-hidden="true"
-          animate={{ x: ['-45%', '45%', '-45%'], opacity: [0.16, 0.28, 0.16] }}
-          transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -inset-y-1/4 -left-1/2 w-[140%] pointer-events-none"
-          style={{
-            background:
-              'linear-gradient(115deg, transparent 32%, rgba(255,215,190,0.14) 50%, transparent 68%)',
-          }}
-        />
-      )}
-
-      {/* Soft Darker Corner Vignette */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(ellipse at 50% 45%, transparent 38%, rgba(20,2,5,0.68) 100%)',
-        }}
-      />
-
-      {/* Main Envelope & Botanical Props Assembly (78% screen width) */}
+      {/* Main Envelope & Botanical Props Assembly (scales smoothly from phone to 1440/1920+) */}
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
         animate={
@@ -140,7 +92,7 @@ export function Envelope({ onNext }) {
             : { opacity: 1, y: 0, scale: 1 }
         }
         transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 flex flex-col items-center w-full mt-5 md:mt-10"
+        className="relative z-10 flex flex-col items-center w-full mt-5 md:mt-10 lg:mt-14"
       >
         {/* Subtle ±3px 6s idle floating container */}
         <motion.div
@@ -150,7 +102,7 @@ export function Envelope({ onNext }) {
               : { y: [-3, 3, -3] }
           }
           transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-          className="relative w-[78%] max-w-[335px] md:max-w-[365px] aspect-[320/220]"
+          className="relative w-[78%] max-w-[335px] md:max-w-[365px] lg:max-w-none lg:w-[clamp(360px,28vw,490px)] aspect-[320/220]"
         >
           {/* Upper-Left Crisp Baby's-Breath Sprig overlapping envelope edge & velvet */}
           <motion.img
@@ -398,12 +350,12 @@ export function Envelope({ onNext }) {
           </motion.div>
         </motion.div>
 
-        {/* "Opening..." & Synchronized 240px x 3px Progress Bar */}
-        <div className="mt-11 md:mt-10 flex flex-col items-center">
-          <p className="font-serif-display text-[24px] sm:text-[26px] md:text-[28px] tracking-[0.06em] text-[#F3E7D6] leading-none">
+        {/* "Opening..." & Synchronized Progress Bar */}
+        <div className="mt-11 md:mt-10 lg:mt-12 flex flex-col items-center">
+          <p className="font-serif-display text-[24px] sm:text-[26px] md:text-[28px] lg:text-[clamp(26px,2vw,34px)] tracking-[0.06em] text-[#F3E7D6] leading-none">
             {screens.envelope.openingLabel}
           </p>
-          <div className="w-[240px] md:w-[280px] h-[3px] rounded-full bg-white/[0.18] overflow-hidden mt-4">
+          <div className="w-[240px] md:w-[280px] lg:w-[clamp(260px,20vw,360px)] h-[3px] rounded-full bg-white/[0.18] overflow-hidden mt-4">
             <motion.div
               initial={{ width: '0%' }}
               animate={{ width: '100%' }}

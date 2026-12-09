@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Play, X } from 'lucide-react';
 import { INVITATION_CONFIG } from '../../config';
+import { CreamPaperBackdrop } from '../common/CreamPaperBackdrop';
 
 const STORY_LQIP =
   'data:image/webp;base64,UklGRmoBAABXRUJQVlA4IF4BAAAwCACdASoYACoAPtFgo02oJaKiKrgMAQAaCWMAt7wJraGugXI/IZ8CDab4rRaAIrI6z2umzYynKFYviY8ZvwL/ceZRLdUr46RZAAD+4AkVmh9iOqx23jCKsxMz/ycmtoWqUoAbDHlf/nDV+StRyVnKpas2O0WeD9ta5TI5HVgrGmzv04xIiN3jA/iNmeHSBweFu+iwGNdrYCz1MLuD9L4yWrKSzCFHsJ7oAXCJJZrd6wFVWXlZB8FktJSeFvhJqeMx8uhZinZyVdV8oLRy2wZSWHMqdVQiMAF7HhhSi95lZVreF4594+iqdjHCr1MLp46iZxMOACjT7Qr1ympI3vYc7kUquYfQMZoavIHM+ifkUZrFxk2MJij7HYe0G6VRNDwbkw+aiHebM5lOsj2lw2KZGqWvInVkgF/Bq2Srw+t6yLfL2rq/bOUOr/sa/AhS5HCoPIa56RdSBVGzh2yAAA==';
@@ -73,28 +74,24 @@ export function Story() {
         </span>
       </motion.div>
 
-      {/* Tablet & Desktop (md+): Cream Cotton Paper Background + Two-Column Editorial Spread */}
-      <img
-        src="/assets/cream-paper-texture-800.webp"
-        decoding="async"
-        alt=""
-        aria-hidden="true"
-        className="hidden md:block absolute inset-0 w-full h-full object-cover pointer-events-none"
-      />
+      {/* Tablet & Desktop (md+): Responsive Cream Cotton Paper + Two-Column Editorial Spread */}
+      <div className="hidden md:block absolute inset-0 pointer-events-none">
+        <CreamPaperBackdrop />
+      </div>
 
       <img
         src="/assets/gypsophila-corner-800.webp"
         decoding="async"
         alt=""
         aria-hidden="true"
-        className="hidden md:block absolute -bottom-8 -left-8 w-[240px] h-[240px] object-contain opacity-65 sepia-[0.42] brightness-[0.94] contrast-[1.06] pointer-events-none"
+        className="hidden md:block absolute -bottom-8 -left-8 w-[240px] lg:w-[clamp(280px,22vw,370px)] h-[240px] lg:h-auto object-contain opacity-65 lg:opacity-80 sepia-[0.42] brightness-[0.94] contrast-[1.06] pointer-events-none"
       />
 
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        className="hidden md:grid md:grid-cols-[0.95fr_1.05fr] items-center gap-10 lg:gap-14 w-full max-w-[900px] px-10 lg:px-12 relative z-10"
+        className="hidden md:grid md:grid-cols-[0.95fr_1.05fr] items-center gap-10 lg:gap-16 w-full max-w-[900px] lg:max-w-[1040px] px-10 lg:px-12 relative z-10"
       >
         {/* Left Editorial Column */}
         <div className="flex flex-col items-start text-left">

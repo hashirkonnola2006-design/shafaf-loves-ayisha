@@ -1,3 +1,6 @@
+const isDesktopViewport = () =>
+  typeof window !== 'undefined' && window.innerWidth >= 1024;
+
 const SCREEN_ASSETS = {
   0: ['/assets/velvet-burgundy-1-800.webp', '/assets/gypsophila-sprig-velvet.webp'],
   1: [
@@ -28,6 +31,12 @@ const SCREEN_ASSETS = {
   11: ['/assets/velvet-burgundy-2-800.webp'],
 };
 
+const DESKTOP_EXTRA_ASSETS = {
+  0: ['/assets/velvet-landscape-1.webp'],
+  2: ['/assets/cream-paper-landscape.webp'],
+  11: ['/assets/velvet-landscape-2.webp'],
+};
+
 const prefetched = new Set();
 
 function prefetchImage(src) {
@@ -46,10 +55,14 @@ function prefetchImage(src) {
  * screens during idle time so direct menu jumps also load instantaneously.
  */
 export function prefetchUpcomingScreens(currentScreen) {
+  const desktop = isDesktopViewport();
   const priorityQueue = [];
   for (let offset = 1; offset <= 3; offset++) {
     const assets = SCREEN_ASSETS[currentScreen + offset];
     if (assets) priorityQueue.push(...assets);
+    if (desktop && DESKTOP_EXTRA_ASSETS[currentScreen + offset]) {
+      priorityQueue.push(...DESKTOP_EXTRA_ASSETS[currentScreen + offset]);
+    }
   }
 
   const remainingQueue = [];
@@ -57,6 +70,9 @@ export function prefetchUpcomingScreens(currentScreen) {
     const n = Number(idx);
     if (n !== currentScreen && (n < currentScreen || n > currentScreen + 3)) {
       remainingQueue.push(...assets);
+      if (desktop && DESKTOP_EXTRA_ASSETS[n]) {
+        remainingQueue.push(...DESKTOP_EXTRA_ASSETS[n]);
+      }
     }
   });
 
