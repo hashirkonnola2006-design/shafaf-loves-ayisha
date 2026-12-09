@@ -57,6 +57,20 @@
   animation: soundWaveBar 0.9s ease-in-out 0.4s infinite;
 }
 
+@keyframes botanicalSway {
+  0%, 100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+.botanical-sway {
+  transform-origin: bottom left;
+  animation: botanicalSway 8s ease-in-out infinite;
+}
+
 .font-serif-display {
   font-family: "Cormorant Garamond", Georgia, serif;
 }

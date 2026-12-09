@@ -19,12 +19,12 @@ export function PaginationDots({
   const targets = [2, 5, 9];
 
   const arrowStyle = isDark
-    ? 'text-[#F3E9E0]/75 hover:text-[#F3E9E0] border-[#F3E9E0]/20 hover:bg-white/10'
-    : 'text-[#5a0f1e]/70 hover:text-[#5a0f1e] border-[#5a0f1e]/20 hover:bg-[#5a0f1e]/5';
+    ? 'text-[#F3E9E0]/75 hover:text-[#F3E9E0] border-[#F3E9E0]/30 hover:bg-white/10'
+    : 'text-[#5a0f1e] border-[#5a0f1e]/70 hover:bg-[#5a0f1e]/[0.08]';
 
   return (
     <div
-      className="absolute lg:fixed bottom-5 md:bottom-6 lg:bottom-7 left-0 right-0 z-30 flex items-center justify-center gap-4 safe-bottom pointer-events-auto"
+      className="absolute lg:fixed bottom-5 md:bottom-6 lg:top-[89dvh] lg:-translate-y-1/2 lg:bottom-auto left-0 right-0 z-30 flex items-center justify-center gap-4 md:gap-5 safe-bottom lg:pb-0 pointer-events-auto"
       aria-label="Section progress"
     >
       <button
@@ -35,12 +35,12 @@ export function PaginationDots({
           onNavigate?.(Math.max(0, screenIndex - 1));
         }}
         aria-label="Previous section"
-        className={`hidden md:flex w-7 h-7 rounded-full border items-center justify-center transition-all disabled:opacity-25 disabled:pointer-events-none ${arrowStyle}`}
+        className={`hidden md:flex w-7 h-7 lg:w-[44px] lg:h-[44px] rounded-full border lg:border-[1.5px] items-center justify-center transition-all disabled:opacity-25 disabled:pointer-events-none ${arrowStyle}`}
       >
-        <ChevronLeft className="w-3.5 h-3.5 stroke-[1.6]" />
+        <ChevronLeft className="w-3.5 h-3.5 lg:w-4 lg:h-4 stroke-[1.6]" />
       </button>
 
-      <div className="flex items-center gap-2.5">
+      <div className="flex items-center gap-2.5 lg:gap-[14px]">
         {[0, 1, 2].map((dotIdx) => {
           const isActive = dotIdx === activeDot;
           const activeColor = isDark
@@ -63,8 +63,8 @@ export function PaginationDots({
                 e.stopPropagation();
                 onNavigate?.(targets[dotIdx]);
               }}
-              className={`w-[7px] h-[7px] rounded-full transition-all duration-300 ${
-                isActive ? `${activeColor} scale-110` : inactiveColor
+              className={`w-[7px] h-[7px] lg:w-[11px] lg:h-[11px] rounded-full transition-all duration-300 ${
+                isActive ? `${activeColor} scale-110 lg:scale-100` : inactiveColor
               }`}
             />
           );
@@ -79,9 +79,9 @@ export function PaginationDots({
           onNavigate?.(Math.min(totalScreens - 1, screenIndex + 1));
         }}
         aria-label="Next section"
-        className={`hidden md:flex w-7 h-7 rounded-full border items-center justify-center transition-all disabled:opacity-25 disabled:pointer-events-none ${arrowStyle}`}
+        className={`hidden md:flex w-7 h-7 lg:w-[44px] lg:h-[44px] rounded-full border lg:border-[1.5px] items-center justify-center transition-all disabled:opacity-25 disabled:pointer-events-none ${arrowStyle}`}
       >
-        <ChevronRight className="w-3.5 h-3.5 stroke-[1.6]" />
+        <ChevronRight className="w-3.5 h-3.5 lg:w-4 lg:h-4 stroke-[1.6]" />
       </button>
     </div>
   );
