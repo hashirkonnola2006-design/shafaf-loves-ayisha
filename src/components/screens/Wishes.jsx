@@ -5,10 +5,33 @@ import { INVITATION_CONFIG } from '../../config';
 import { wishesService } from '../../services/wishesService';
 import { CreamPaperBackdrop } from '../common/CreamPaperBackdrop';
 
+function WishesOliveSprig({ className = 'h-[36px] w-auto text-[#8a7a3a]' }) {
+  return (
+    <svg
+      viewBox="0 0 36 52"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M17 48 C16.5 36, 17 22, 19.5 6" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" />
+      <path d="M16.8 39 C11.5 37.5, 9 33, 12.2 31.2 C14.8 32.5, 16.5 35.5, 16.8 39 Z" fill="currentColor" fillOpacity="0.88" />
+      <path d="M17.2 34 C22.5 33.5, 25.5 29.2, 22.8 27.2 C20 28.2, 18 30.8, 17.2 34 Z" fill="currentColor" fillOpacity="0.82" />
+      <path d="M17.4 25 C12 23.2, 10 18.8, 13.5 17.4 C15.8 19, 17.2 21.8, 17.4 25 Z" fill="currentColor" fillOpacity="0.9" />
+      <path d="M18.2 20 C23.8 19, 26.8 14.8, 24 12.8 C21.2 14.2, 19.2 16.8, 18.2 20 Z" fill="currentColor" fillOpacity="0.82" />
+      <path d="M19 12 C15.2 9.5, 14.8 5.4, 17.8 4.4 C19.5 6.5, 19.8 9.2, 19 12 Z" fill="currentColor" fillOpacity="0.88" />
+      <circle cx="15" cy="30" r="1.4" fill="currentColor" fillOpacity="0.95" />
+      <circle cx="21" cy="23.5" r="1.4" fill="currentColor" fillOpacity="0.95" />
+    </svg>
+  );
+}
+
 /**
  * Screen 8: Send Your Wishes.
- * Mobile: single column form + top 3 wishes.
- * Tablet & Desktop (md+): two-column spread with wish composer on the left and scrollable wishes feed on the right.
+ * Mobile (<768px) & Tablet (768-1023px): preserved compact layout with unlocked touch/wheel scroll navigation.
+ * Desktop (1024px+): 3-column luxury stationery editorial spread matching reference
+ * (italic "Wishes" accent, ruled composer card, center gold olive-sprig divider,
+ * clean horizontal-ruled wish rows with right-aligned hearts, fountain pen & baby's-breath props).
  */
 export function Wishes() {
   const prefersReducedMotion = useReducedMotion();
@@ -51,20 +74,19 @@ export function Wishes() {
   const visibleWishes = wishes.slice(0, 3);
 
   return (
-    <section
-      onTouchStart={(e) => e.stopPropagation()}
-      className="relative w-full h-full flex flex-col md:justify-center items-center justify-start pt-[78px] md:pt-10 bg-cream-paper-fallback overflow-hidden select-none px-6 md:px-10"
-    >
-      {/* Responsive Cream Cotton Paper Background */}
+    <section className="relative w-full h-full flex flex-col md:justify-center items-center justify-start pt-[78px] md:pt-10 lg:pt-0 bg-cream-paper-fallback overflow-hidden select-none px-6 md:px-10">
+      {/* Paper Background */}
       <CreamPaperBackdrop />
 
+      {/* ======================================================================= */}
+      {/* MOBILE & TABLET (<1024px) LAYOUT — Scrollable Navigation Unlocked       */}
+      {/* ======================================================================= */}
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 w-full max-w-[900px] lg:max-w-[1040px] flex flex-col md:grid md:grid-cols-[0.95fr_1.05fr] md:items-start md:gap-10 lg:gap-14"
+        className="lg:hidden relative z-10 w-full max-w-[900px] flex flex-col md:grid md:grid-cols-[0.95fr_1.05fr] md:items-start md:gap-10"
       >
-        {/* Left Column: Heading & Composer */}
         <div className="w-full flex flex-col items-center md:items-start">
           <h2 className="font-serif-display text-[31px] md:text-[36px] font-medium text-[#4E0E1A] text-center md:text-left leading-tight">
             {screens.wishes.title}
@@ -115,12 +137,8 @@ export function Wishes() {
           </form>
         </div>
 
-        {/* Right Column: Wishes List */}
         <div className="w-full flex flex-col items-center md:items-stretch">
-          <div
-            onWheel={(e) => e.stopPropagation()}
-            className="w-full mt-5 md:mt-0 space-y-3 md:max-h-[380px] md:overflow-y-auto md:pr-1"
-          >
+          <div className="w-full mt-5 md:mt-0 space-y-3">
             <AnimatePresence initial={false}>
               {visibleWishes.map((wish) => (
                 <motion.article
@@ -170,6 +188,174 @@ export function Wishes() {
         </div>
       </motion.div>
 
+      {/* ======================================================================= */}
+      {/* DESKTOP (1024px+) EDITORIAL WISHES SPREAD — Matches Reference Design   */}
+      {/* ======================================================================= */}
+
+      {/* Bottom-Left Delicate Baby's-Breath & Burgundy Fountain Pen Signature Props */}
+      <div
+        aria-hidden="true"
+        className="hidden lg:block absolute inset-0 pointer-events-none z-[5]"
+      >
+        <img
+          src="/assets/gypsophila-corner-800.webp"
+          decoding="async"
+          alt=""
+          className="absolute -left-[4.5%] bottom-[11dvh] w-[clamp(160px,13.5vw,250px)] h-auto object-contain rotate-[14deg] opacity-90 sepia-[0.22] brightness-[0.96] drop-shadow-[4px_8px_12px_rgba(60,30,20,0.18)]"
+        />
+
+        <img
+          src="/assets/wishes-fountain-pen.webp"
+          decoding="async"
+          alt=""
+          className="absolute -left-[1%] bottom-[2dvh] w-[clamp(220px,18vw,340px)] h-auto object-contain rotate-[4deg] drop-shadow-[6px_12px_16px_rgba(40,12,18,0.28)]"
+        />
+      </div>
+
+      {/* Main Centered Three-Column Editorial Spread */}
+      <motion.div
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        className="hidden lg:grid grid-cols-[1fr_auto_1.05fr] items-center gap-[clamp(36px,4vw,68px)] relative z-10 w-full max-w-[1000px] xl:max-w-[1120px] -mt-4"
+      >
+        {/* Left Column: Title + Ruled Stationery Composer Card + Pill Submit */}
+        <div className="flex flex-col items-start text-left">
+          <h2 className="font-serif-display text-[clamp(40px,3.6vw,58px)] font-medium text-[#5a0f1e] leading-none">
+            Send Your <span className="italic font-medium">Wishes</span>
+          </h2>
+
+          <p className="mt-2.5 font-serif-display italic text-[clamp(16px,1.35vw,21px)] text-[#5a0f1e]/85">
+            Leave a heartfelt prayer or blessing for the couple.
+          </p>
+
+          <form onSubmit={handleSubmit} className="w-full mt-6 flex flex-col items-center">
+            <div className="w-full rounded-[14px] border border-[#8A6F6A]/55 bg-[#FAF4EF]/35 px-5 py-4 shadow-[inset_0_1px_2px_rgba(255,255,255,0.65)]">
+              <div className="flex items-start gap-3">
+                <Pencil className="w-[18px] h-[18px] text-[#5a0f1e]/85 shrink-0 mt-1 stroke-[1.5]" />
+                <div className="relative w-full">
+                  <textarea
+                    rows={3}
+                    value={message}
+                    onFocus={() => setIsFocused(true)}
+                    onChange={(e) => setMessage(e.target.value)}
+                    placeholder={screens.wishes.placeholder}
+                    aria-label="Write your wedding wish"
+                    className="w-full min-h-[84px] bg-transparent resize-none font-serif-display italic text-[17.5px] leading-[28px] text-[#5a0f1e] placeholder:text-[#5a0f1e]/75 focus:outline-none relative z-10"
+                  />
+                  {/* Delicate Stationery Ruled Writing Lines matching reference */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-[28px] h-[1px] bg-[#8A6F6A]/22"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-[56px] h-[1px] bg-[#8A6F6A]/22"
+                  />
+                </div>
+              </div>
+
+              {(isFocused || message.length > 0 || guestName.length > 0) && (
+                <div className="mt-2 pt-2 border-t border-[#8A6F6A]/25">
+                  <input
+                    type="text"
+                    value={guestName}
+                    onChange={(e) => setGuestName(e.target.value)}
+                    placeholder="Your name (optional)"
+                    aria-label="Your name"
+                    className="w-full bg-transparent text-[15px] text-[#5a0f1e] placeholder:text-[#8A6F6A]/85 focus:outline-none font-serif-display"
+                  />
+                </div>
+              )}
+            </div>
+
+            <button
+              type="submit"
+              className="mt-6 w-[250px] py-3 rounded-full bg-[#56101D] hover:bg-[#6B1626] text-[#F3E9E0] font-serif-display text-[18px] tracking-[0.02em] inline-flex items-center justify-center gap-2.5 shadow-[0_8px_20px_rgba(63,11,22,0.22)] transition-all active:scale-[0.98]"
+            >
+              <span>{screens.wishes.submitLabel}</span>
+              <Send className="w-4 h-4 stroke-[1.5]" />
+            </button>
+          </form>
+        </div>
+
+        {/* Center Gradient Gold Divider with Upright Olive Sprig */}
+        <div
+          aria-hidden="true"
+          className="flex flex-col items-center justify-center h-[38dvh] max-h-[360px] min-h-[260px] w-[32px] shrink-0"
+        >
+          <div
+            className="w-[1px] flex-1"
+            style={{
+              background:
+                'linear-gradient(to bottom, rgba(184,151,90,0) 0%, rgba(184,151,90,0.65) 100%)',
+            }}
+          />
+          <div className="my-[12px] shrink-0">
+            <WishesOliveSprig className="h-[38px] w-auto text-[#8a7a3a]/85" />
+          </div>
+          <div
+            className="w-[1px] flex-1"
+            style={{
+              background:
+                'linear-gradient(to bottom, rgba(184,151,90,0.65) 0%, rgba(184,151,90,0) 100%)',
+            }}
+          />
+        </div>
+
+        {/* Right Column: Clean Editorial Horizontal-Ruled Wish Rows */}
+        <div className="flex flex-col items-stretch text-left">
+          <AnimatePresence initial={false}>
+            {visibleWishes.map((wish) => (
+              <motion.article
+                key={wish.id}
+                layout={!prefersReducedMotion}
+                initial={
+                  prefersReducedMotion ? false : { opacity: 0, y: -12, scale: 0.98 }
+                }
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 10 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                className="flex items-center justify-between gap-5 py-4 border-b border-[#8A6F6A]/35"
+              >
+                <div className="min-w-0">
+                  <h3 className="font-serif-display font-bold text-[clamp(18px,1.4vw,22px)] text-[#5a0f1e] leading-tight">
+                    {wish.name}
+                  </h3>
+                  <p className="font-serif-display text-[clamp(16px,1.22vw,19.5px)] leading-[1.35] text-[#5a0f1e]/90 mt-1">
+                    {wish.message}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => handleToggleLike(wish.id)}
+                  aria-label={wish.liked ? 'Unlike wish' : 'Like wish'}
+                  className="p-1.5 shrink-0 text-[#5a0f1e] hover:scale-110 transition-transform"
+                >
+                  <Heart
+                    className={`w-[17px] h-[17px] stroke-[1.5] transition-colors ${
+                      wish.liked
+                        ? 'fill-[#56101D] text-[#56101D]'
+                        : 'text-[#5a0f1e]/85'
+                    }`}
+                  />
+                </button>
+              </motion.article>
+            ))}
+          </AnimatePresence>
+
+          <button
+            type="button"
+            onClick={() => setShowAllModal(true)}
+            className="mt-5 self-start font-serif-display text-[clamp(17px,1.3vw,20px)] text-[#5a0f1e] inline-flex items-center gap-2.5 hover:opacity-75 transition-opacity"
+          >
+            <span>{screens.wishes.viewAllLabel}</span>
+            <ArrowRight className="w-4 h-4 stroke-[1.5]" />
+          </button>
+        </div>
+      </motion.div>
+
       {/* All Wishes Modal Sheet */}
       <AnimatePresence>
         {showAllModal && (
@@ -178,6 +364,7 @@ export function Wishes() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setShowAllModal(false)}
+            onTouchStart={(e) => e.stopPropagation()}
             className="absolute inset-0 z-40 bg-[#2A060D]/55 backdrop-blur-[2px] flex items-end md:items-center justify-center p-4"
           >
             <motion.div
@@ -187,6 +374,7 @@ export function Wishes() {
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
               onWheel={(e) => e.stopPropagation()}
+              onTouchStart={(e) => e.stopPropagation()}
               className="w-full max-w-[520px] max-h-[75%] rounded-[20px] bg-[#F5ECE4] border border-[#6B1626]/15 shadow-2xl flex flex-col overflow-hidden"
             >
               <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#6B1626]/10">
