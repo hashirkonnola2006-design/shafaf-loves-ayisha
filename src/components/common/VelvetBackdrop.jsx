@@ -115,12 +115,6 @@ export function VelvetBackdrop({ variant = 1, showGlow = true }) {
             'radial-gradient(ellipse at 50% 50%, transparent 42%, rgba(0, 0, 0, 0.55) 100%)',
         }}
       />
-
-      {/* Tablet Card Border Accent (<1024px) & Full-Viewport Desktop Inset Hairline (1024px+) */}
-      <div
-        aria-hidden="true"
-        className="hidden md:block absolute inset-6 rounded-[24px] lg:rounded-[4px] border border-[#C9A97E]/15 lg:border-[rgba(232,200,190,0.18)] pointer-events-none z-[5]"
-      />
     </>
   );
 }
