@@ -94,17 +94,32 @@ export function Envelope({ onNext }) {
         transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-10 flex flex-col items-center w-full mt-5 md:mt-10 lg:mt-14"
       >
-        {/* Subtle ±3px 6s idle floating container */}
-        <motion.div
-          animate={
-            prefersReducedMotion || isLifting
-              ? {}
-              : { y: [-3, 3, -3] }
-          }
-          transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+        {/* Grounded Envelope Container nestled directly into Velvet Folds (light key from upper-left) */}
+        <div
           className="relative w-[78%] max-w-[335px] md:max-w-[365px] lg:max-w-none lg:w-[clamp(360px,28vw,490px)] aspect-[320/220]"
         >
-          {/* Upper-Left Crisp Baby's-Breath Sprig overlapping envelope edge & velvet */}
+          {/* Deep Crushed-Velvet Compression Pocket Shadow beneath Envelope & Open Flap */}
+          <div
+            aria-hidden="true"
+            className="absolute -inset-x-[12%] -bottom-[18%] -top-[62%] z-[4] pointer-events-none"
+            style={{
+              background:
+                'radial-gradient(ellipse at 52% 62%, rgba(8, 1, 2, 0.94) 0%, rgba(16, 2, 5, 0.78) 44%, rgba(28, 4, 8, 0.36) 64%, transparent 78%)',
+              filter: 'blur(12px)',
+            }}
+          />
+
+          {/* Tight Offset Contact Shadow under Rectangular Body & Pointed Flap (cast down-right) */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 translate-x-[6px] translate-y-[10px] rounded-[3px] z-[6] pointer-events-none"
+            style={{
+              background: 'rgba(10, 1, 3, 0.85)',
+              filter: 'blur(14px)',
+            }}
+          />
+
+          {/* Upper-Left Crisp Baby's-Breath Sprig nestled into the Velvet trough with matched warm exposure */}
           <motion.img
             src="/assets/gypsophila-sprig-velvet.webp"
             decoding="async"
@@ -113,10 +128,10 @@ export function Envelope({ onNext }) {
             transition={{ duration: 0.7, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
             alt=""
             aria-hidden="true"
-            className="absolute -top-[34%] -left-[22%] w-[52%] object-contain -rotate-[14deg] z-[7] pointer-events-none drop-shadow-[6px_12px_14px_rgba(12,2,4,0.68)]"
+            className="absolute -top-[34%] -left-[22%] w-[52%] object-contain -rotate-[14deg] z-[7] pointer-events-none brightness-[0.84] contrast-[1.08] sepia-[0.12] drop-shadow-[8px_14px_12px_rgba(8,1,3,0.88)]"
           />
 
-          {/* Three Loose Baby's-Breath Blossoms at lower-right above Opening text */}
+          {/* Three Loose Baby's-Breath Blossoms resting on lower-right velvet fold with matched lighting */}
           <motion.img
             src="/assets/blossom-1.webp"
             decoding="async"
@@ -125,7 +140,7 @@ export function Envelope({ onNext }) {
             transition={{ duration: 0.5, delay: 0.35 }}
             alt=""
             aria-hidden="true"
-            className="absolute -bottom-[15%] right-[5%] w-[26px] h-[26px] object-contain z-[5] pointer-events-none drop-shadow-[2px_4px_4px_rgba(10,1,3,0.72)]"
+            className="absolute -bottom-[15%] right-[5%] w-[26px] h-[26px] object-contain z-[5] pointer-events-none brightness-[0.82] contrast-[1.06] sepia-[0.12] drop-shadow-[3px_6px_5px_rgba(8,1,2,0.88)]"
           />
           <motion.img
             src="/assets/blossom-2.webp"
@@ -135,7 +150,7 @@ export function Envelope({ onNext }) {
             transition={{ duration: 0.5, delay: 0.48 }}
             alt=""
             aria-hidden="true"
-            className="absolute -bottom-[22%] right-[14%] w-[21px] h-[21px] object-contain rotate-[32deg] z-[5] pointer-events-none drop-shadow-[2px_4px_4px_rgba(10,1,3,0.72)]"
+            className="absolute -bottom-[22%] right-[14%] w-[21px] h-[21px] object-contain rotate-[32deg] z-[5] pointer-events-none brightness-[0.82] contrast-[1.06] sepia-[0.12] drop-shadow-[3px_6px_5px_rgba(8,1,2,0.88)]"
           />
           <motion.img
             src="/assets/blossom-3.webp"
@@ -145,37 +160,23 @@ export function Envelope({ onNext }) {
             transition={{ duration: 0.5, delay: 0.6 }}
             alt=""
             aria-hidden="true"
-            className="absolute -bottom-[26%] right-[3%] w-[22px] h-[22px] object-contain -rotate-[22deg] z-[5] pointer-events-none drop-shadow-[2px_4px_4px_rgba(10,1,3,0.72)]"
+            className="absolute -bottom-[26%] right-[3%] w-[22px] h-[22px] object-contain -rotate-[22deg] z-[5] pointer-events-none brightness-[0.82] contrast-[1.06] sepia-[0.12] drop-shadow-[3px_6px_5px_rgba(8,1,2,0.88)]"
           />
 
-          {/* Large Diffused + Tight Contact Shadow under Envelope */}
+          {/* Open Top Flap with Vintage Etched Gold Botanical Floral Lining (cast shadow onto cloth) */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 rounded-[4px] z-[6] pointer-events-none"
+            className="absolute -top-[58%] left-0 right-0 w-full h-[60%] z-[8] pointer-events-none"
             style={{
-              boxShadow:
-                '0 40px 70px rgba(0, 0, 0, 0.58), 0 12px 22px rgba(10, 1, 3, 0.6)',
+              filter:
+                'brightness(0.89) contrast(1.04) sepia(0.08) drop-shadow(8px 12px 16px rgba(10, 1, 3, 0.78))',
             }}
-          />
-
-          {/* Open Top Flap with Vintage Etched Gold Botanical Floral Lining */}
-          <div
-            aria-hidden="true"
-            className="absolute -top-[58%] left-0 right-0 w-full h-[60%] z-[8] pointer-events-none drop-shadow-[0_-6px_16px_rgba(12,2,4,0.45)]"
           >
             <svg viewBox="0 0 320 132" className="w-full h-full block">
-              <defs>
-                <linearGradient id="flapDepth" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.14" />
-                  <stop offset="72%" stopColor="#B89B74" stopOpacity="0.08" />
-                  <stop offset="100%" stopColor="#5C4430" stopOpacity="0.24" />
-                </linearGradient>
-              </defs>
-              {/* Outer cream cotton flap rim */}
               <path
                 d="M0,132 L320,132 L171,13 Q160,3 149,13 Z"
-                fill="#F3E8D6"
-                stroke="#D6C2AA"
+                fill="#EDE0CB"
+                stroke="#B89B82"
                 strokeWidth="1"
               />
             </svg>
@@ -197,7 +198,7 @@ export function Envelope({ onNext }) {
                 className="absolute inset-0"
                 style={{
                   background:
-                    'linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(184,155,116,0.06) 72%, rgba(92,68,48,0.22) 100%)',
+                    'linear-gradient(155deg, rgba(255,244,226,0.06) 0%, rgba(160,126,92,0.14) 68%, rgba(56,16,22,0.34) 100%)',
                 }}
               />
             </div>
@@ -206,18 +207,18 @@ export function Envelope({ onNext }) {
           {/* Envelope Interior Back Wall */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 rounded-[3px] bg-[#DCCBB5] overflow-hidden z-[9]"
+            className="absolute inset-0 rounded-[3px] bg-[#CDB89E] overflow-hidden z-[9]"
           >
             <img
               src="/assets/cream-paper-texture-800.webp"
               decoding="async"
               alt=""
-              className="w-full h-full object-cover opacity-85"
+              className="w-full h-full object-cover opacity-80 brightness-90"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#453124]/25 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#2A090F]/38 via-transparent to-transparent" />
           </div>
 
-          {/* Rising Cream Invitation Card (#f7eedd) with Double Gold Border */}
+          {/* Rising Cream Invitation Card (#f7eedd) with Double Gold Border & Warm Key Shading */}
           <motion.div
             initial={false}
             animate={{
@@ -225,9 +226,9 @@ export function Envelope({ onNext }) {
               scale: isLifting && !prefersReducedMotion ? 1.04 : 1,
             }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute left-1/2 -translate-x-1/2 top-[6%] w-[76%] h-[84%] rounded-[2px] z-[14] shadow-[0_8px_24px_rgba(24,6,8,0.28)] overflow-hidden"
+            className="absolute left-1/2 -translate-x-1/2 top-[6%] w-[76%] h-[84%] rounded-[2px] z-[14] shadow-[0_10px_24px_rgba(20,4,8,0.42)] overflow-hidden"
             style={{
-              background: 'linear-gradient(165deg, #F8F0E0 0%, #F2E5D0 100%)',
+              background: 'linear-gradient(148deg, #EFE2CE 0%, #E7D5BC 60%, #DBC5A7 100%)',
             }}
           >
             {/* Paper Grain on Card */}
@@ -236,15 +237,24 @@ export function Envelope({ onNext }) {
               decoding="async"
               alt=""
               aria-hidden="true"
-              className="absolute inset-0 w-full h-full object-cover opacity-70 pointer-events-none"
+              className="absolute inset-0 w-full h-full object-cover opacity-75 pointer-events-none"
             />
-            {/* Thin Double Gold Border (1px outer, 1px inner offset 6px) */}
+            {/* Thin Double Gold Border */}
             <div
               aria-hidden="true"
-              className="absolute inset-[5px] border border-[#C9A45C]/85 pointer-events-none"
+              className="absolute inset-[5px] border border-[#B89048]/85 pointer-events-none"
             >
-              <div className="absolute inset-[5px] border border-[#C9A45C]/65" />
+              <div className="absolute inset-[5px] border border-[#B89048]/65" />
             </div>
+
+            {/* Subtle Edge Contact Occlusion from Inner Envelope Walls */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                boxShadow: 'inset -6px 0 14px rgba(58,18,24,0.16), inset 6px 0 12px rgba(72,44,32,0.1)',
+              }}
+            />
 
             {/* Card Monogram & Botanical Sprig */}
             <div className="relative z-10 w-full h-full flex flex-col items-center pt-[16%]">
@@ -257,11 +267,15 @@ export function Envelope({ onNext }) {
             </div>
           </motion.div>
 
-          {/* Front Envelope Pocket Layer (#efe3cf to #f6ecda) with SVG Cotton Grain & Fold Shading */}
+          {/* Front Envelope Pocket Layer — Tuned Warm Exposure + Directional Fold Falloff */}
           <svg
             viewBox="0 0 320 220"
             aria-hidden="true"
-            className="absolute inset-0 w-full h-full z-[20] pointer-events-none drop-shadow-[0_-3px_8px_rgba(32,12,12,0.18)]"
+            className="absolute inset-0 w-full h-full z-[20] pointer-events-none"
+            style={{
+              filter:
+                'brightness(0.90) contrast(1.05) sepia(0.08) drop-shadow(8px 14px 18px rgba(8, 1, 3, 0.78)) drop-shadow(2px 4px 6px rgba(16, 2, 5, 0.72))',
+            }}
           >
             <defs>
               <filter id="cottonGrain">
@@ -274,17 +288,17 @@ export function Envelope({ onNext }) {
                 <feColorMatrix type="saturate" values="0" />
               </filter>
               <linearGradient id="leftFoldGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#F5EBDA" />
-                <stop offset="100%" stopColor="#E6D5BE" />
+                <stop offset="0%" stopColor="#EFE1CD" />
+                <stop offset="100%" stopColor="#DECBAE" />
               </linearGradient>
               <linearGradient id="rightFoldGrad" x1="1" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#F3E8D5" />
-                <stop offset="100%" stopColor="#E2D0B7" />
+                <stop offset="0%" stopColor="#E6D5BD" />
+                <stop offset="100%" stopColor="#D4BEA0" />
               </linearGradient>
               <linearGradient id="bottomFoldGrad" x1="0" y1="1" x2="0" y2="0">
-                <stop offset="0%" stopColor="#E9D8C0" />
-                <stop offset="65%" stopColor="#F4EAD9" />
-                <stop offset="100%" stopColor="#F8F0E2" />
+                <stop offset="0%" stopColor="#D7C2A5" />
+                <stop offset="65%" stopColor="#E9D9C3" />
+                <stop offset="100%" stopColor="#F0E3CF" />
               </linearGradient>
             </defs>
 
@@ -292,19 +306,19 @@ export function Envelope({ onNext }) {
             <polygon
               points="0,0 160,118 0,220"
               fill="url(#leftFoldGrad)"
-              stroke="#CEB99E"
+              stroke="#BFA88B"
               strokeWidth="0.75"
             />
             <polygon
               points="320,0 160,118 320,220"
               fill="url(#rightFoldGrad)"
-              stroke="#C9B397"
+              stroke="#B59D80"
               strokeWidth="0.75"
             />
             <polygon
               points="0,220 160,108 320,220"
               fill="url(#bottomFoldGrad)"
-              stroke="#C4AD91"
+              stroke="#B59D80"
               strokeWidth="0.85"
             />
 
@@ -313,13 +327,29 @@ export function Envelope({ onNext }) {
               width="320"
               height="220"
               filter="url(#cottonGrain)"
-              opacity="0.075"
+              opacity="0.085"
               style={{ mixBlendMode: 'multiply' }}
             />
           </svg>
 
-          {/* Tone-on-Tone Blind-Embossed Corner Florals */}
-          <BlindEmbossedEnvelopeFlorals />
+          {/* Tone-on-Tone Blind-Embossed Corner Florals (matched to warm cloth ambiance) */}
+          <div className="absolute inset-0 z-[21] pointer-events-none brightness-[0.90] contrast-[1.06] sepia-[0.08]">
+            <BlindEmbossedEnvelopeFlorals />
+          </div>
+
+          {/* Warm Directional Room Shading & Crimson Velvet Bounce-Light Rim over Envelope Front */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 rounded-[2px] z-[22] pointer-events-none"
+            style={{
+              clipPath: 'polygon(0% 0%, 50% 53.6%, 100% 0%, 100% 100%, 0% 100%)',
+              WebkitClipPath: 'polygon(0% 0%, 50% 53.6%, 100% 0%, 100% 100%, 0% 100%)',
+              background:
+                'linear-gradient(135deg, rgba(255,246,232,0.06) 0%, transparent 48%, rgba(52,8,14,0.22) 100%)',
+              boxShadow:
+                'inset 0 0 18px rgba(74, 12, 20, 0.24), inset -4px -6px 14px rgba(42, 6, 12, 0.26)',
+            }}
+          />
 
           {/* Glossy Scalloped Red Wax Seal centered at junction (~20% width) */}
           <motion.div
@@ -334,7 +364,7 @@ export function Envelope({ onNext }) {
             <img
               src="/assets/wax-seal.svg"
               alt="Glossy burgundy wax seal"
-              className="w-full h-full object-contain drop-shadow-[0_6px_12px_rgba(24,4,6,0.5)]"
+              className="w-full h-full object-contain drop-shadow-[4px_8px_10px_rgba(16,2,4,0.72)]"
             />
             {isLifting && (
               <svg viewBox="0 0 64 64" className="absolute inset-0 w-full h-full">
@@ -348,7 +378,7 @@ export function Envelope({ onNext }) {
               </svg>
             )}
           </motion.div>
-        </motion.div>
+        </div>
 
         {/* "Opening..." & Synchronized Progress Bar */}
         <div className="mt-11 md:mt-10 lg:mt-12 flex flex-col items-center">
