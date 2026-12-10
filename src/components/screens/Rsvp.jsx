@@ -127,16 +127,13 @@ export function Rsvp() {
         <path d="M440 95 C382 145, 342 182, 290 240 C348 196, 392 158, 440 130 Z" fill="#4A251B" />
       </svg>
 
-      {/* Bottom-Left Lush Crisp Baby's-Breath Branch (true corner) */}
+      {/* Bottom-Left Lush Crisp Baby's-Breath Branch (true corner, grounded seamlessly on paper) */}
       <img
-        src="/assets/gypsophila-sprig-velvet.webp"
+        src="/assets/rsvp-gypsophila-branch.webp"
         decoding="async"
         alt=""
         aria-hidden="true"
-        className="hidden lg:block absolute -left-[2%] -bottom-[4%] w-[clamp(260px,22vw,420px)] h-auto object-contain rotate-[8deg] opacity-95 brightness-[0.96] pointer-events-none z-[5]"
-        style={{
-          filter: 'drop-shadow(6px 10px 14px rgba(60, 30, 20, 0.2))',
-        }}
+        className="hidden lg:block absolute left-[-1.2%] bottom-[-1.5%] w-[clamp(290px,24vw,460px)] h-auto object-contain object-left-bottom opacity-95 sepia-[0.06] brightness-[0.985] pointer-events-none z-[5]"
       />
 
       {/* Centered Desktop RSVP Block */}

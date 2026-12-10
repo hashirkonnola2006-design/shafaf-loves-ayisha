@@ -203,7 +203,7 @@ export function Parents() {
       {/* Desktop Bottom-Left Lush Creamy Baby's-Breath + Dual Burgundy Hydrangea Florets */}
       <div
         aria-hidden="true"
-        className={`hidden lg:block absolute left-[-1.5%] bottom-[-3%] w-[clamp(220px,20vw,400px)] h-[47dvh] pointer-events-none z-[6] ${
+        className={`hidden lg:block absolute left-[-1%] bottom-[-1.5%] w-[clamp(240px,22vw,420px)] h-[49dvh] pointer-events-none z-[6] ${
           prefersReducedMotion ? '' : 'botanical-sway'
         }`}
       >
@@ -211,10 +211,7 @@ export function Parents() {
           src="/assets/parents-gypsophila-hydrangea.webp"
           decoding="async"
           alt=""
-          className="w-full h-full object-contain object-left-bottom"
-          style={{
-            filter: 'drop-shadow(6px 8px 14px rgba(60, 30, 20, 0.22))',
-          }}
+          className="w-full h-full object-contain object-left-bottom sepia-[0.06] brightness-[0.985]"
         />
       </div>
 
