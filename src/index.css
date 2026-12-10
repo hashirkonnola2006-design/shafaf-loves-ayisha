@@ -24,17 +24,9 @@
     margin: 0;
     padding: 0;
     overflow: hidden;
-    background-color: #d8c8bc;
+    background-color: #2a0509;
     font-family: "Cormorant Garamond", Georgia, serif;
     -webkit-tap-highlight-color: transparent;
-  }
-
-  @media (min-width: 1024px) {
-    html,
-    body,
-    #root {
-      background-color: #2a0509;
-    }
   }
 }
 

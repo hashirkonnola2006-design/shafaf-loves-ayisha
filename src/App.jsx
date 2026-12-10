@@ -178,28 +178,13 @@ export default function App() {
   };
 
   return (
-    <div
-      className="fixed inset-0 w-screen h-[100dvh] flex items-center justify-center overflow-clip bg-[#e6d6cd] lg:bg-[#2a0509]"
-      style={{
-        backgroundImage: 'linear-gradient(145deg, #e6d6cd 0%, #dcc9c0 100%)',
-      }}
-    >
-      {/* Tablet Soft Blurred Blush-Taupe Backdrop (hidden on edge-to-edge mobile & desktop) */}
-      <div
-        aria-hidden="true"
-        className="hidden md:block lg:hidden absolute -top-24 -left-24 w-[460px] h-[460px] rounded-full bg-[#f3e9e0]/65 blur-3xl pointer-events-none"
-      />
-      <div
-        aria-hidden="true"
-        className="hidden md:block lg:hidden absolute -bottom-24 -right-24 w-[460px] h-[460px] rounded-full bg-[#5a0f1e]/12 blur-3xl pointer-events-none"
-      />
-
-      {/* Responsive Frame: Edge-to-edge Mobile (<768px) -> Tablet Folio (768-1023px) -> Full-Bleed Desktop (1024px+) */}
+    <div className="fixed inset-0 w-screen h-[100dvh] flex items-center justify-center overflow-clip bg-[#2a0509]">
+      {/* Full-bleed edge-to-edge viewport across Mobile, Tablet, and Desktop */}
       <main
         onWheel={handleWheel}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className={`relative w-full h-full md:w-[min(92vw,740px)] md:h-[min(90dvh,780px)] md:rounded-[36px] md:shadow-[0_24px_70px_rgba(65,18,24,0.2)] lg:fixed lg:inset-0 lg:w-screen lg:h-[100dvh] lg:max-w-none lg:max-h-none lg:rounded-none lg:shadow-none overflow-hidden transition-colors duration-300 ${
+        className={`fixed inset-0 w-screen h-[100dvh] max-w-none max-h-none rounded-none shadow-none overflow-hidden transition-colors duration-300 ${
           isDarkScreen ? 'bg-[#2a0509]' : 'bg-[#efe2d6]'
         }`}
       >
