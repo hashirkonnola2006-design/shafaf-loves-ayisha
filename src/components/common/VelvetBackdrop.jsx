@@ -5,12 +5,12 @@ const VELVET_VARIANTS = {
   1: {
     desktop: '/assets/velvet-landscape-1.webp',
     mobile: '/assets/velvet-burgundy-1-800.webp',
-    lqip: 'data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAQBQCdASooABcAPtFipk+oJaMiJWsxABoJYwDHMA5DhxoZMLjfdq+jfBid9QeLBXwAAP7wsuqtcfSY7NhIJQGMwCb4ElY3QesNPCXXYbjORWlu0+E84J6Ycn3kmSQdB9NEmGgCj2fBlDoQHwHasQrX3Fv/B49SPW77DYTBao1vfAAA',
+    lqip: 'data:image/webp;base64,UklGRgoBAABXRUJQVlA4IP4AAABQBwCdASooABcAPtFYpk4oJKOiMBVYAQAaCUAYoW6ZnYozAN7j8WunkSean9NrUFDe96SuZlrRIEknoMRKFx5krYAAAP71dFHk3UitGVnGFN71H9dIC55Dp0RuSd5P8kIWE84K0vRq8Ftcqa2L5UdPUBzXA7bHuGbVTEwcOnI6W62BK0T7q3IPASFycHoTrqL1xTlYAExdTQTUL3wbGbPRPR6FtiHCuzHJm1tHIQiFO2hhzFQ5bjISYs1OYPsXkXEeOXo8GiiA+veKW0NaqSJNwfo5nQG8wYNhPiIv88yW/0WDKCRygoIvC8yb/k+ArJ2S0DlV4IeDDV6lguAAAA==',
   },
   2: {
     desktop: '/assets/velvet-landscape-2.webp',
     mobile: '/assets/velvet-burgundy-2-800.webp',
-    lqip: 'data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABQBQCdASooABcAPtFkqlEoJSOipWgBABoJYwDNwBAsXmlACJDcisXiVk9G3/GS5+bJjAAA/vDt/pX29ex/WT5nyQ0FZgWVer4RDz8Pto98Xznq1BUwQn6SAfTBANHuv59EMdEb1HuHOIa5IpcAswBaYNjgTM7fMsEjTn8AAAA=',
+    lqip: 'data:image/webp;base64,UklGRgQBAABXRUJQVlA4IPgAAACwBwCdASooABcAPs1WokunpKMhqq348BmJYgC7IQC6Y57cnPwkC+IV727bnP/OlSexfxj5jLR8IUVjXIPXEv1pRyzPZCwAAP7ysV4wYGJIKCVbz+MHsOhMjiqGSQa0lN2Ua65WpcoNlvu/F4Vj6Du6sJ7iMSuHOa2lOQgkS46xbzpZfn7e/0Folqzc9WSAxsYy7RqS2Ph2dgTw93zMoCH9mtdoO+gMCN3XBCf9/1Y28jLQKoV9Sg9nioSjlaFpQA1SO+KZW3OPTrOXRckClQAOfkab7Pd/vuHlULrcA8YcOYcrBP03EXe+UBRzlBExZNuErKG/tOAAAA==',
   },
 };
 
@@ -47,9 +47,12 @@ export function VelvetBackdrop({ variant = 1, showGlow = true }) {
         className="absolute inset-0 w-full h-full object-cover object-center scale-105 blur-md pointer-events-none"
       />
 
-      {/* High-Res Widescreen (Desktop) / Portrait (Mobile) Velvet Photograph */}
+      {/* High-Res Widescreen (Desktop & Landscape Tablet) / Portrait Velvet Photograph */}
       <picture className="absolute inset-0 w-full h-full pointer-events-none">
-        <source media="(min-width: 1024px)" srcSet={asset.desktop} />
+        <source
+          media="(min-width: 1024px), (min-width: 768px) and (orientation: landscape)"
+          srcSet={asset.desktop}
+        />
         <img
           src={asset.mobile}
           decoding="async"
@@ -63,16 +66,16 @@ export function VelvetBackdrop({ variant = 1, showGlow = true }) {
         />
       </picture>
 
-      {/* SVG Velvet Fabric Pile & Anti-Banding Micro-Noise Overlay */}
+      {/* Ultra-Subtle Anti-Banding Micro-Dither (never overpowers fine silk velvet pile) */}
       <svg
         aria-hidden="true"
-        className="absolute inset-0 w-full h-full opacity-[0.09] mix-blend-overlay pointer-events-none"
+        className="absolute inset-0 w-full h-full opacity-[0.022] mix-blend-overlay pointer-events-none"
       >
         <filter id={`velvetPile-${variant}`}>
           <feTurbulence
             type="fractalNoise"
-            baseFrequency="0.8"
-            numOctaves="3"
+            baseFrequency="0.95"
+            numOctaves="2"
             stitchTiles="stitch"
           />
           <feColorMatrix type="saturate" values="0" />
