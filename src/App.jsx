@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from 'framer-motion';
 import { INVITATION_CONFIG } from './config';
 import { HeaderBar } from './components/common/HeaderBar';
 import { DrawerMenu } from './components/common/DrawerMenu';
@@ -25,83 +25,112 @@ const TOTAL_SCREENS = 12;
 export default function App() {
   const prefersReducedMotion = useReducedMotion();
   const [currentScreen, setCurrentScreen] = useState(0);
-  const [direction, setDirection] = useState(1);
+  const [headerScreen, setHeaderScreen] = useState(0);
+  const [bottomScreen, setBottomScreen] = useState(0);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [musicEnabled, setMusicEnabled] = useState(
     INVITATION_CONFIG.audio.enabledByDefault
   );
+  const [envelopeAutoToken, setEnvelopeAutoToken] = useState(0);
 
-  const lockRef = useRef(false);
-  const touchStartYRef = useRef(null);
+  const scrollContainerRef = useRef(null);
+  const sectionRefs = useRef([]);
+  const rafRef = useRef(null);
 
   useEffect(() => {
     return prefetchUpcomingScreens(currentScreen);
   }, [currentScreen]);
 
-  const goToScreen = useCallback(
-    (targetIndex) => {
-      const clamped = Math.max(0, Math.min(TOTAL_SCREENS - 1, targetIndex));
-      if (clamped === currentScreen) return;
-      setDirection(clamped > currentScreen ? 1 : -1);
-      setCurrentScreen(clamped);
-    },
-    [currentScreen]
-  );
+  // Sync active section & top/bottom dark-light contrast as the user scrolls continuously
+  const syncActiveSection = useCallback(() => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
 
-  const stepScreen = useCallback(
-    (delta) => {
-      if (lockRef.current || menuOpen) return;
-      const next = currentScreen + delta;
-      if (next < 0 || next >= TOTAL_SCREENS) return;
-      lockRef.current = true;
-      goToScreen(next);
-      setTimeout(() => {
-        lockRef.current = false;
-      }, 480);
-    },
-    [currentScreen, goToScreen, menuOpen]
-  );
+    const vh = container.clientHeight || window.innerHeight;
+    const centerY = vh * 0.5;
+    const topSampleY = 44;
+    const bottomSampleY = Math.max(topSampleY + 1, vh - 36);
 
-  // Keyboard navigation (ArrowUp / ArrowDown / PageUp / PageDown)
+    let bestCenterIdx = 0;
+    let bestCenterDist = Infinity;
+    let topIdx = 0;
+    let bottomIdx = 0;
+
+    for (let i = 0; i < TOTAL_SCREENS; i++) {
+      const el = sectionRefs.current[i];
+      if (!el) continue;
+      const rect = el.getBoundingClientRect();
+      const mid = rect.top + rect.height * 0.5;
+      const dist = Math.abs(mid - centerY);
+      if (dist < bestCenterDist) {
+        bestCenterDist = dist;
+        bestCenterIdx = i;
+      }
+      if (rect.top <= topSampleY && rect.bottom > topSampleY) {
+        topIdx = i;
+      }
+      if (rect.top <= bottomSampleY && rect.bottom > bottomSampleY) {
+        bottomIdx = i;
+      }
+    }
+
+    setCurrentScreen((prev) => (prev === bestCenterIdx ? prev : bestCenterIdx));
+    setHeaderScreen((prev) => (prev === topIdx ? prev : topIdx));
+    setBottomScreen((prev) => (prev === bottomIdx ? prev : bottomIdx));
+    const scrolledNow = container.scrollTop > 28;
+    setIsScrolled((prev) => (prev === scrolledNow ? prev : scrolledNow));
+  }, []);
+
+  const handleScroll = useCallback(() => {
+    if (rafRef.current !== null) return;
+    rafRef.current = window.requestAnimationFrame(() => {
+      rafRef.current = null;
+      syncActiveSection();
+    });
+  }, [syncActiveSection]);
+
+  useEffect(() => {
+    syncActiveSection();
+    window.addEventListener('resize', syncActiveSection);
+    return () => {
+      window.removeEventListener('resize', syncActiveSection);
+      if (rafRef.current !== null) {
+        window.cancelAnimationFrame(rafRef.current);
+      }
+    };
+  }, [syncActiveSection]);
+
+  // Close drawer with Escape
   useEffect(() => {
     const handleKeyDown = (e) => {
-      const tag = document.activeElement?.tagName?.toLowerCase();
-      if (tag === 'input' || tag === 'textarea') return;
-
-      if (e.key === 'ArrowDown' || e.key === 'PageDown') {
-        e.preventDefault();
-        stepScreen(1);
-      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
-        e.preventDefault();
-        stepScreen(-1);
-      } else if (e.key === 'Escape' && menuOpen) {
+      if (e.key === 'Escape' && menuOpen) {
         setMenuOpen(false);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [menuOpen, stepScreen]);
+  }, [menuOpen]);
 
-  // Mouse wheel navigation (debounced for trackpads)
-  const handleWheel = (e) => {
-    if (menuOpen) return;
-    if (Math.abs(e.deltaY) < 24) return;
-    stepScreen(e.deltaY > 0 ? 1 : -1);
-  };
+  const goToScreen = useCallback(
+    (targetIndex) => {
+      const clamped = Math.max(0, Math.min(TOTAL_SCREENS - 1, targetIndex));
+      const targetEl = sectionRefs.current[clamped];
+      if (targetEl) {
+        targetEl.scrollIntoView({
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          block: 'start',
+        });
+      }
+      setCurrentScreen(clamped);
+    },
+    [prefersReducedMotion]
+  );
 
-  // Touch swipe up/down
-  const handleTouchStart = (e) => {
-    if (menuOpen) return;
-    touchStartYRef.current = e.touches[0].clientY;
-  };
-
-  const handleTouchEnd = (e) => {
-    if (menuOpen || touchStartYRef.current === null) return;
-    const deltaY = touchStartYRef.current - e.changedTouches[0].clientY;
-    touchStartYRef.current = null;
-    if (Math.abs(deltaY) < 42) return;
-    stepScreen(deltaY > 0 ? 1 : -1);
-  };
+  const handleTapCover = useCallback(() => {
+    setEnvelopeAutoToken((t) => t + 1);
+    goToScreen(1);
+  }, [goToScreen]);
 
   const handleToggleMusic = () => {
     setMusicEnabled((prev) => {
@@ -115,129 +144,90 @@ export default function App() {
     });
   };
 
-  const isDarkScreen = DARK_SCREEN_INDICES.has(currentScreen);
-  // Screen 10 (Story, index 9) has dark bougainvillea on mobile full-bleed, but cream spread on md+
-  const isMobileStory = currentScreen === 9;
+  const headerIsDark = DARK_SCREEN_INDICES.has(headerScreen);
+  const mobileStoryTop = headerScreen === 9;
+  const dotsIsDark = DARK_SCREEN_INDICES.has(bottomScreen);
+  const mobileStoryBottom = bottomScreen === 9;
 
-  // Simultaneous smooth slide + fade transitions (no empty flash between screens)
-  const screenVariants = {
-    enter: (dir) =>
-      prefersReducedMotion
-        ? { opacity: 0 }
-        : {
-            opacity: 0,
-            y: dir > 0 ? '14%' : '-14%',
-            scale: 0.985,
-          },
-    center: {
-      opacity: 1,
-      y: '0%',
-      scale: 1,
-      zIndex: 2,
+  const sections = [
+    { id: 'cover', render: () => <Cover onNext={handleTapCover} /> },
+    {
+      id: 'envelope',
+      render: () => (
+        <Envelope
+          autoAdvanceToken={envelopeAutoToken}
+          onNext={() => goToScreen(2)}
+        />
+      ),
     },
-    exit: (dir) =>
-      prefersReducedMotion
-        ? { opacity: 0 }
-        : {
-            opacity: 0,
-            y: dir > 0 ? '-10%' : '10%',
-            scale: 0.985,
-            zIndex: 1,
-          },
-  };
-
-  const renderScreen = () => {
-    switch (currentScreen) {
-      case 0:
-        return <Cover onNext={() => goToScreen(1)} />;
-      case 1:
-        return <Envelope onNext={() => goToScreen(2)} />;
-      case 2:
-        return <Bismillah />;
-      case 3:
-        return <Names />;
-      case 4:
-        return <Parents />;
-      case 5:
-        return <Nikah />;
-      case 6:
-        return <Countdown />;
-      case 7:
-        return <Wishes />;
-      case 8:
-        return <Rsvp />;
-      case 9:
-        return <Story />;
-      case 10:
-        return <Dua />;
-      case 11:
-        return <ThankYou />;
-      default:
-        return <Cover onNext={() => goToScreen(1)} />;
-    }
-  };
+    { id: 'bismillah', render: () => <Bismillah /> },
+    { id: 'names', render: () => <Names /> },
+    { id: 'parents', render: () => <Parents /> },
+    { id: 'nikah', render: () => <Nikah /> },
+    { id: 'countdown', render: () => <Countdown /> },
+    { id: 'wishes', render: () => <Wishes /> },
+    { id: 'rsvp', render: () => <Rsvp /> },
+    { id: 'story', render: () => <Story /> },
+    { id: 'dua', render: () => <Dua /> },
+    { id: 'thankyou', render: () => <ThankYou /> },
+  ];
 
   return (
-    <div className="fixed inset-0 w-screen h-[100dvh] flex items-center justify-center overflow-clip bg-[#2a0509]">
-      {/* Full-bleed edge-to-edge viewport across Mobile, Tablet, and Desktop */}
+    <div className="fixed inset-0 w-screen h-[100dvh] overflow-clip bg-[#2a0509]">
+      <HeaderBar
+        isDark={headerIsDark}
+        rightDark={headerIsDark}
+        mobileRightDark={mobileStoryTop}
+        hideLogo={headerScreen === 0}
+        isScrolled={isScrolled}
+        currentScreen={currentScreen}
+        onNavigate={goToScreen}
+        musicEnabled={musicEnabled}
+        onToggleMusic={handleToggleMusic}
+        onOpenMenu={() => setMenuOpen(true)}
+      />
+
+      {/* Continuous vertical scroll experience across all 12 full-bleed sections */}
       <main
-        onWheel={handleWheel}
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
-        className={`fixed inset-0 w-screen h-[100dvh] max-w-none max-h-none rounded-none shadow-none overflow-hidden transition-colors duration-300 ${
-          isDarkScreen ? 'bg-[#2a0509]' : 'bg-[#efe2d6]'
+        id="invitation-scroll"
+        ref={scrollContainerRef}
+        onScroll={handleScroll}
+        className={`fixed inset-0 w-screen h-[100dvh] overflow-y-auto overflow-x-hidden overscroll-y-contain ${
+          prefersReducedMotion ? '' : 'scroll-smooth'
         }`}
       >
-        <HeaderBar
-          isDark={isDarkScreen}
-          rightDark={isDarkScreen}
-          mobileRightDark={isMobileStory}
-          hideLogo={currentScreen === 0}
-          currentScreen={currentScreen}
-          onNavigate={goToScreen}
-          musicEnabled={musicEnabled}
-          onToggleMusic={handleToggleMusic}
-          onOpenMenu={() => setMenuOpen(true)}
-        />
-
-        <div className="relative w-full h-full">
-          <AnimatePresence initial={false} mode="sync" custom={direction}>
-            <motion.div
-              key={currentScreen}
-              custom={direction}
-              variants={screenVariants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={{
-                duration: prefersReducedMotion ? 0.15 : 0.56,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="absolute inset-0 w-full h-full will-change-transform"
-            >
-              {renderScreen()}
-            </motion.div>
-          </AnimatePresence>
-        </div>
-
-        <PaginationDots
-          screenIndex={currentScreen}
-          totalScreens={TOTAL_SCREENS}
-          onNavigate={goToScreen}
-          isDark={isDarkScreen}
-          mobileDark={isMobileStory}
-        />
-
-        <DrawerMenu
-          isOpen={menuOpen}
-          onClose={() => setMenuOpen(false)}
-          currentScreen={currentScreen}
-          onNavigate={goToScreen}
-          musicEnabled={musicEnabled}
-          onToggleMusic={handleToggleMusic}
-          availableScreensCount={TOTAL_SCREENS}
-        />
+        {sections.map((section, idx) => (
+          <div
+            key={section.id}
+            id={`section-${section.id}`}
+            data-screen-index={idx}
+            ref={(el) => {
+              sectionRefs.current[idx] = el;
+            }}
+            className="relative w-full h-[100dvh] min-h-[660px] shrink-0 overflow-hidden"
+          >
+            {section.render()}
+          </div>
+        ))}
       </main>
+
+      <PaginationDots
+        screenIndex={currentScreen}
+        totalScreens={TOTAL_SCREENS}
+        onNavigate={goToScreen}
+        isDark={dotsIsDark}
+        mobileDark={mobileStoryBottom}
+      />
+
+      <DrawerMenu
+        isOpen={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        currentScreen={currentScreen}
+        onNavigate={goToScreen}
+        musicEnabled={musicEnabled}
+        onToggleMusic={handleToggleMusic}
+        availableScreensCount={TOTAL_SCREENS}
+      />
     </div>
   );
 }

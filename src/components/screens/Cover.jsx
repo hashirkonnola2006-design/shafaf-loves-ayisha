@@ -26,7 +26,7 @@ export function Cover({ onNext }) {
       className="relative w-full h-full flex flex-col items-center justify-center bg-burgundy-velvet-fallback overflow-hidden cursor-pointer select-none"
     >
       {/* Full-bleed Widescreen/Portrait Velvet Backdrop + Lighting + 20s Sweep */}
-      <VelvetBackdrop variant={1} showGlow />
+      <VelvetBackdrop variant={1} showGlow bottomFade />
 
       {/* Crisp top-left hanging Baby's-Breath spray (anchored to corner so visible at any aspect ratio) */}
       <motion.img

@@ -41,7 +41,8 @@ function DesktopParentColumn({ label, rawNames, delay, prefersReducedMotion }) {
   return (
     <motion.div
       initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
       className="flex flex-col items-center text-center w-[30vw]"
     >
@@ -139,7 +140,8 @@ export function Parents() {
       {/* Editorial Italic Headline centered at ~24vh */}
       <motion.h2
         initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
         className="hidden lg:block absolute top-[21.5dvh] left-1/2 -translate-x-1/2 z-10 w-full max-w-[85vw] text-center font-serif-display italic font-medium text-[clamp(48px,4.6vw,80px)] leading-[1.1] tracking-[-0.01em] text-[#5a0f1e]"
       >
@@ -162,7 +164,8 @@ export function Parents() {
         >
           <motion.div
             initial={prefersReducedMotion ? false : { scaleY: 0 }}
-            animate={{ scaleY: 1 }}
+            whileInView={{ scaleY: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.7, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="w-[1px] flex-1 origin-bottom"
             style={{
@@ -173,7 +176,8 @@ export function Parents() {
 
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.85 }}
-            animate={{ opacity: 1, scale: 1 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, delay: 0.72, ease: [0.22, 1, 0.36, 1] }}
             className="my-[14px] shrink-0"
           >
@@ -182,7 +186,8 @@ export function Parents() {
 
           <motion.div
             initial={prefersReducedMotion ? false : { scaleY: 0 }}
-            animate={{ scaleY: 1 }}
+            whileInView={{ scaleY: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.7, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="w-[1px] flex-1 origin-top"
             style={{

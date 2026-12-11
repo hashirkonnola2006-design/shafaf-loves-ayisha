@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 
 const VELVET_VARIANTS = {
@@ -22,9 +22,15 @@ const VELVET_VARIANTS = {
  * - Radial corner vignette, warm centered ambient glow behind hero monogram, and 20s slow light sweep
  * - Full-viewport 24px inset subtle hairline on desktop (1024px+)
  */
-export function VelvetBackdrop({ variant = 1, showGlow = true }) {
+export function VelvetBackdrop({
+  variant = 1,
+  showGlow = true,
+  topFade = false,
+  bottomFade = false,
+}) {
   const prefersReducedMotion = useReducedMotion();
   const [loaded, setLoaded] = useState(false);
+  const filterId = useId();
   const asset = VELVET_VARIANTS[variant] || VELVET_VARIANTS[1];
 
   return (
@@ -71,7 +77,7 @@ export function VelvetBackdrop({ variant = 1, showGlow = true }) {
         aria-hidden="true"
         className="absolute inset-0 w-full h-full opacity-[0.022] mix-blend-overlay pointer-events-none"
       >
-        <filter id={`velvetPile-${variant}`}>
+        <filter id={filterId}>
           <feTurbulence
             type="fractalNoise"
             baseFrequency="0.95"
@@ -80,7 +86,7 @@ export function VelvetBackdrop({ variant = 1, showGlow = true }) {
           />
           <feColorMatrix type="saturate" values="0" />
         </filter>
-        <rect width="100%" height="100%" filter={`url(#velvetPile-${variant})`} />
+        <rect width="100%" height="100%" filter={`url(#${filterId})`} />
       </svg>
 
       {/* Soft Center Warm Glow behind Monogram / Envelope */}
@@ -118,6 +124,28 @@ export function VelvetBackdrop({ variant = 1, showGlow = true }) {
             'radial-gradient(ellipse at 50% 50%, transparent 42%, rgba(0, 0, 0, 0.55) 100%)',
         }}
       />
+
+      {topFade && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-[130px] pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(to bottom, #160205 0%, rgba(22, 2, 5, 0.72) 42%, transparent 100%)',
+          }}
+        />
+      )}
+
+      {bottomFade && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-[130px] pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(to top, #160205 0%, rgba(22, 2, 5, 0.72) 42%, transparent 100%)',
+          }}
+        />
+      )}
     </>
   );
 }

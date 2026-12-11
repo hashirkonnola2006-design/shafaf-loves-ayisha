@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { INVITATION_CONFIG } from '../../config';
 import { OliveLeafIcon } from '../common/OliveLeafIcon';
 import { VelvetBackdrop } from '../common/VelvetBackdrop';
@@ -39,31 +39,36 @@ function BlindEmbossedEnvelopeFlorals() {
  * gold floral/paisley lined open flap, double-gold-bordered "S | A" card, wet burgundy wax seal,
  * upper-left baby's-breath sprig & 3 lower-right loose blossoms, "Opening..." and progress bar.
  */
-export function Envelope({ onNext }) {
+export function Envelope({ onNext, autoAdvanceToken = 0 }) {
   const prefersReducedMotion = useReducedMotion();
   const [stage, setStage] = useState('opening'); // 'opening' | 'lifting'
   const timerRef = useRef(null);
+  const sectionRef = useRef(null);
+  const isInView = useInView(sectionRef, { once: true, amount: 0.45 });
   const { couple, screens } = INVITATION_CONFIG;
   const autoAdvanceMs = screens.envelope.autoAdvanceMs || 2500;
 
   useEffect(() => {
+    if (!autoAdvanceToken) return undefined;
     const startMs = Math.max(1600, autoAdvanceMs);
     timerRef.current = setTimeout(() => {
       setStage('lifting');
       timerRef.current = setTimeout(() => {
-        onNext();
+        setStage('opening');
+        onNext?.();
       }, prefersReducedMotion ? 100 : 520);
     }, startMs);
 
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
     };
-  }, [autoAdvanceMs, onNext, prefersReducedMotion]);
+  }, [autoAdvanceMs, autoAdvanceToken, onNext, prefersReducedMotion]);
 
   const isLifting = stage === 'lifting';
 
   return (
     <section
+      ref={sectionRef}
       onClick={onNext}
       role="button"
       tabIndex={0}
@@ -81,7 +86,7 @@ export function Envelope({ onNext }) {
       }}
     >
       {/* Full-bleed Widescreen/Portrait Velvet Backdrop + Lighting + 20s Sweep */}
-      <VelvetBackdrop variant={1} showGlow />
+      <VelvetBackdrop variant={1} showGlow topFade />
 
       {/* Main Envelope & Botanical Props Assembly (scales smoothly from phone to 1440/1920+) */}
       <motion.div
@@ -387,8 +392,9 @@ export function Envelope({ onNext }) {
           </p>
           <div className="w-[240px] md:w-[280px] lg:w-[clamp(260px,20vw,360px)] h-[3px] rounded-full bg-white/[0.18] overflow-hidden mt-4">
             <motion.div
+              key={autoAdvanceToken}
               initial={{ width: '0%' }}
-              animate={{ width: '100%' }}
+              animate={{ width: isInView || autoAdvanceToken > 0 ? '100%' : '0%' }}
               transition={{
                 duration: prefersReducedMotion ? 0.1 : autoAdvanceMs / 1000,
                 ease: 'linear',

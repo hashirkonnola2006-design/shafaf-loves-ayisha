@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 
 /**
  * Even warm ivory paper surface:
@@ -8,6 +8,8 @@ import React from 'react';
  *   5.5% opacity multiply) and a very soft radial edge vignette.
  */
 export function CreamPaperBackdrop() {
+  const filterId = useId();
+
   return (
     <>
       {/* Mobile & Tablet (<1024px) */}
@@ -34,7 +36,7 @@ export function CreamPaperBackdrop() {
         aria-hidden="true"
         className="hidden lg:block absolute inset-0 w-full h-full opacity-[0.055] mix-blend-multiply pointer-events-none"
       >
-        <filter id="ivoryCottonPaperGrain">
+        <filter id={filterId}>
           <feTurbulence
             type="fractalNoise"
             baseFrequency="0.9"
@@ -43,7 +45,7 @@ export function CreamPaperBackdrop() {
           />
           <feColorMatrix type="saturate" values="0" />
         </filter>
-        <rect width="100%" height="100%" filter="url(#ivoryCottonPaperGrain)" />
+        <rect width="100%" height="100%" filter={`url(#${filterId})`} />
       </svg>
 
       {/* Very Soft Ambient Vignette */}

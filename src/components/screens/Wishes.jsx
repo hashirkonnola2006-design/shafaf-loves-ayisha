@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Heart, Pencil, Send, X } from 'lucide-react';
 import { INVITATION_CONFIG } from '../../config';
@@ -356,73 +357,77 @@ export function Wishes() {
         </div>
       </motion.div>
 
-      {/* All Wishes Modal Sheet */}
-      <AnimatePresence>
-        {showAllModal && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setShowAllModal(false)}
-            onTouchStart={(e) => e.stopPropagation()}
-            className="absolute inset-0 z-40 bg-[#2A060D]/55 backdrop-blur-[2px] flex items-end md:items-center justify-center p-4"
-          >
-            <motion.div
-              initial={prefersReducedMotion ? false : { y: 40, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={prefersReducedMotion ? { opacity: 0 } : { y: 40, opacity: 0 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              onWheel={(e) => e.stopPropagation()}
-              onTouchStart={(e) => e.stopPropagation()}
-              className="w-full max-w-[520px] max-h-[75%] rounded-[20px] bg-[#F5ECE4] border border-[#6B1626]/15 shadow-2xl flex flex-col overflow-hidden"
-            >
-              <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#6B1626]/10">
-                <h3 className="font-serif-display text-[20px] text-[#4E0E1A]">
-                  All Wishes ({wishes.length})
-                </h3>
-                <button
-                  type="button"
-                  onClick={() => setShowAllModal(false)}
-                  aria-label="Close wishes modal"
-                  className="p-1 rounded-full text-[#8A6F6A] hover:text-[#4E0E1A]"
+      {/* All Wishes Modal Sheet rendered via portal above fixed header & pagination */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {showAllModal && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setShowAllModal(false)}
+                onTouchStart={(e) => e.stopPropagation()}
+                className="fixed inset-0 z-[70] bg-[#2A060D]/55 backdrop-blur-[2px] flex items-end md:items-center justify-center p-4"
+              >
+                <motion.div
+                  initial={prefersReducedMotion ? false : { y: 40, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={prefersReducedMotion ? { opacity: 0 } : { y: 40, opacity: 0 }}
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  onClick={(e) => e.stopPropagation()}
+                  onWheel={(e) => e.stopPropagation()}
+                  onTouchStart={(e) => e.stopPropagation()}
+                  className="w-full max-w-[520px] max-h-[75%] rounded-[20px] bg-[#F5ECE4] border border-[#6B1626]/15 shadow-2xl flex flex-col overflow-hidden"
                 >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-              <div className="p-4 overflow-y-auto space-y-2.5">
-                {wishes.map((wish) => (
-                  <div
-                    key={wish.id}
-                    className="rounded-[12px] border border-[#8A6F6A]/45 bg-[#FAF4EF]/45 px-4 py-2.5 text-left"
-                  >
-                    <h4 className="font-serif-display font-bold text-[15.5px] text-[#4E0E1A]">
-                      {wish.name}
-                    </h4>
-                    <p className="font-serif-display text-[15px] leading-[1.35] text-[#4E0E1A] mt-0.5">
-                      {wish.message}{' '}
-                      <button
-                        type="button"
-                        onClick={() => handleToggleLike(wish.id)}
-                        aria-label={wish.liked ? 'Unlike wish' : 'Like wish'}
-                        className="inline-flex items-center align-middle ml-1"
-                      >
-                        <Heart
-                          className={`w-[14px] h-[14px] stroke-[1.6] ${
-                            wish.liked
-                              ? 'fill-[#56101D] text-[#56101D]'
-                              : 'text-[#4E0E1A]'
-                          }`}
-                        />
-                      </button>
-                    </p>
+                  <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#6B1626]/10">
+                    <h3 className="font-serif-display text-[20px] text-[#4E0E1A]">
+                      All Wishes ({wishes.length})
+                    </h3>
+                    <button
+                      type="button"
+                      onClick={() => setShowAllModal(false)}
+                      aria-label="Close wishes modal"
+                      className="p-1 rounded-full text-[#8A6F6A] hover:text-[#4E0E1A]"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
                   </div>
-                ))}
-              </div>
-            </motion.div>
-          </motion.div>
+                  <div className="p-4 overflow-y-auto space-y-2.5">
+                    {wishes.map((wish) => (
+                      <div
+                        key={wish.id}
+                        className="rounded-[12px] border border-[#8A6F6A]/45 bg-[#FAF4EF]/45 px-4 py-2.5 text-left"
+                      >
+                        <h4 className="font-serif-display font-bold text-[15.5px] text-[#4E0E1A]">
+                          {wish.name}
+                        </h4>
+                        <p className="font-serif-display text-[15px] leading-[1.35] text-[#4E0E1A] mt-0.5">
+                          {wish.message}{' '}
+                          <button
+                            type="button"
+                            onClick={() => handleToggleLike(wish.id)}
+                            aria-label={wish.liked ? 'Unlike wish' : 'Like wish'}
+                            className="inline-flex items-center align-middle ml-1"
+                          >
+                            <Heart
+                              className={`w-[14px] h-[14px] stroke-[1.6] ${
+                                wish.liked
+                                  ? 'fill-[#56101D] text-[#56101D]'
+                                  : 'text-[#4E0E1A]'
+                              }`}
+                            />
+                          </button>
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </section>
   );
 }

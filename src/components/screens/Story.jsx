@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Play, X } from 'lucide-react';
 import { INVITATION_CONFIG } from '../../config';
@@ -163,56 +164,60 @@ export function Story() {
         </div>
       </motion.div>
 
-      {/* Video Modal */}
-      <AnimatePresence>
-        {modalOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setModalOpen(false)}
-            className="absolute inset-0 z-50 bg-[#1B0509]/85 backdrop-blur-sm flex items-center justify-center p-5"
-          >
-            <motion.div
-              initial={prefersReducedMotion ? false : { scale: 0.94, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={prefersReducedMotion ? { opacity: 0 } : { scale: 0.94, opacity: 0 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full md:max-w-[660px] rounded-[16px] overflow-hidden bg-[#26070E] border border-[#C9A97E]/30 shadow-2xl"
-            >
-              <button
-                type="button"
+      {/* Video Modal rendered via portal above fixed header & pagination */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {modalOpen && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
                 onClick={() => setModalOpen(false)}
-                aria-label="Close video"
-                className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-black/60 text-[#F3E9E0] flex items-center justify-center hover:bg-black/80 transition-colors"
+                className="fixed inset-0 z-[70] bg-[#1B0509]/85 backdrop-blur-sm flex items-center justify-center p-5"
               >
-                <X className="w-4 h-4" />
-              </button>
-              {videoError ? (
-                <div className="p-8 text-center text-[#F3E9E0]">
-                  <p className="font-serif-display italic text-[20px]">
-                    {screens.story.title}
-                  </p>
-                  <p className="mt-2 font-serif-display text-[14px] text-[#E6D6C9]/80">
-                    Story film coming soon.
-                  </p>
-                </div>
-              ) : (
-                <video
-                  src={screens.story.videoSrc}
-                  poster={screens.story.posterSrc}
-                  controls
-                  autoPlay
-                  playsInline
-                  onError={() => setVideoError(true)}
-                  className="w-full max-h-[70vh] object-cover bg-black"
-                />
-              )}
-            </motion.div>
-          </motion.div>
+                <motion.div
+                  initial={prefersReducedMotion ? false : { scale: 0.94, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={prefersReducedMotion ? { opacity: 0 } : { scale: 0.94, opacity: 0 }}
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative w-full md:max-w-[660px] rounded-[16px] overflow-hidden bg-[#26070E] border border-[#C9A97E]/30 shadow-2xl"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setModalOpen(false)}
+                    aria-label="Close video"
+                    className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-black/60 text-[#F3E9E0] flex items-center justify-center hover:bg-black/80 transition-colors"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                  {videoError ? (
+                    <div className="p-8 text-center text-[#F3E9E0]">
+                      <p className="font-serif-display italic text-[20px]">
+                        {screens.story.title}
+                      </p>
+                      <p className="mt-2 font-serif-display text-[14px] text-[#E6D6C9]/80">
+                        Story film coming soon.
+                      </p>
+                    </div>
+                  ) : (
+                    <video
+                      src={screens.story.videoSrc}
+                      poster={screens.story.posterSrc}
+                      controls
+                      autoPlay
+                      playsInline
+                      onError={() => setVideoError(true)}
+                      className="w-full max-h-[70vh] object-cover bg-black"
+                    />
+                  )}
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </section>
   );
 }

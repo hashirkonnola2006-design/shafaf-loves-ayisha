@@ -15,6 +15,7 @@ export function HeaderBar({
   rightDark,
   mobileRightDark = false,
   hideLogo = false,
+  isScrolled = false,
   currentScreen = 0,
   onNavigate,
   musicEnabled = false,
@@ -46,12 +47,18 @@ export function HeaderBar({
     ? 'text-[#F3E3D8]/90 hover:text-[#F3E3D8] focus-visible:outline-[#F3E3D8]'
     : 'text-[#5a0f1e]/90 hover:text-[#5a0f1e] focus-visible:outline-[#5a0f1e]';
 
+  const scrolledBarClasses = isScrolled
+    ? isDark
+      ? 'bg-[#220307]/75 backdrop-blur-md border-b border-[#F3E3D8]/10 shadow-[0_6px_24px_rgba(12,1,3,0.28)]'
+      : 'bg-[#F3E9DF]/85 backdrop-blur-md border-b border-[#5a0f1e]/10 shadow-[0_6px_22px_rgba(65,18,24,0.06)]'
+    : 'bg-transparent border-b border-transparent';
+
   return (
     <motion.header
       initial={prefersReducedMotion ? false : { opacity: 0, y: -6 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.55, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed top-0 left-0 right-0 z-30 flex items-center justify-between px-6 safe-top pt-5 md:px-10 md:pt-7 lg:pt-0 lg:top-7 lg:left-12 lg:right-12 lg:px-0 pointer-events-none"
+      className={`fixed top-0 left-0 right-0 z-30 flex items-center justify-between px-6 safe-top pt-4 pb-3 md:px-10 md:pt-5 md:pb-4 lg:py-4 lg:px-12 pointer-events-none transition-colors duration-300 ${scrolledBarClasses}`}
     >
       {/* Left: Couple Monogram (hidden on Cover screen since center hero already features it) */}
       <div className="min-w-[84px] flex items-center">
@@ -84,7 +91,10 @@ export function HeaderBar({
         className="hidden lg:flex items-center gap-[1.5vw] xl:gap-[2.2vw] pointer-events-auto"
       >
         {INVITATION_CONFIG.menuItems.map((item) => {
-          const isActive = currentScreen === item.screenIndex;
+          const isActive =
+            item.screenIndex === 3
+              ? currentScreen === 2 || currentScreen === 3
+              : currentScreen === item.screenIndex;
           return (
             <button
               key={item.id}
