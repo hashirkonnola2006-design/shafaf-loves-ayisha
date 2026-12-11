@@ -2,7 +2,6 @@ import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { INVITATION_CONFIG } from '../../config';
 import { OliveLeafIcon } from '../common/OliveLeafIcon';
-import { CreamPaperBackdrop } from '../common/CreamPaperBackdrop';
 
 /**
  * Screen 11: Dua in Arabic calligraphy, italic English translation, divider, and olive-leaf icon.
@@ -12,9 +11,7 @@ export function Dua() {
   const { screens } = INVITATION_CONFIG;
 
   return (
-    <section className="relative w-full h-full flex flex-col items-center justify-start pt-[132px] md:justify-center md:pt-0 bg-cream-paper-fallback overflow-hidden select-none px-7 md:px-14">
-      {/* Responsive Cream Cotton Paper Background */}
-      <CreamPaperBackdrop />
+    <section className="relative w-full h-full flex flex-col items-center justify-start pt-[132px] md:justify-center md:pt-0 bg-transparent overflow-x-clip overflow-y-visible select-none px-7 md:px-14">
 
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
@@ -43,20 +40,28 @@ export function Dua() {
         <OliveLeafIcon className="w-10 md:w-12 h-6 md:h-7 text-[#5A1220]/80 mt-6 md:mt-7" />
       </motion.div>
 
-      {/* Desktop Corner Gypsophila Accent (~1.3x at true edges) */}
+      {/* Desktop Corner Gypsophila Accent softly grounded before ThankYou transition */}
       <img
         src="/assets/gypsophila-corner-800.webp"
         decoding="async"
         alt=""
         aria-hidden="true"
-        className="hidden lg:block absolute -bottom-6 -left-6 w-[clamp(260px,20vw,340px)] h-auto object-contain opacity-75 sepia-[0.22] pointer-events-none"
+        className="hidden lg:block absolute bottom-0 -left-6 w-[clamp(260px,20vw,340px)] h-auto object-contain opacity-75 sepia-[0.22] pointer-events-none"
+        style={{
+          maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+          WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+        }}
       />
       <img
         src="/assets/gypsophila-corner-800.webp"
         decoding="async"
         alt=""
         aria-hidden="true"
-        className="hidden lg:block absolute -bottom-6 -right-6 w-[clamp(230px,18vw,300px)] h-auto object-contain scale-x-[-1] opacity-65 sepia-[0.22] pointer-events-none"
+        className="hidden lg:block absolute bottom-0 -right-6 w-[clamp(230px,18vw,300px)] h-auto object-contain scale-x-[-1] opacity-65 sepia-[0.22] pointer-events-none"
+        style={{
+          maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+          WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+        }}
       />
     </section>
   );

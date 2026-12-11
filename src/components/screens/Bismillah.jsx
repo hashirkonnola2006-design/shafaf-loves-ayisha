@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { INVITATION_CONFIG } from '../../config';
-import { CreamPaperBackdrop } from '../common/CreamPaperBackdrop';
 
 /**
  * Screen 3: Bismillah calligraphy, English translation, divider, and bottom gypsophila branches.
@@ -11,10 +10,7 @@ export function Bismillah() {
   const { screens } = INVITATION_CONFIG;
 
   return (
-    <section className="relative w-full h-full flex flex-col items-center justify-start pt-[205px] md:justify-center md:pt-0 bg-cream-paper-fallback overflow-hidden select-none px-8">
-      {/* Responsive Cream Cotton Paper Background */}
-      <CreamPaperBackdrop />
-
+    <section className="relative w-full h-full flex flex-col items-center justify-start pt-[205px] md:justify-center md:pt-0 bg-transparent overflow-x-clip overflow-y-visible select-none px-8">
       {/* Centered Calligraphy & Translation */}
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}

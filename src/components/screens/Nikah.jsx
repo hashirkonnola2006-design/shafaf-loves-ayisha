@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ExternalLink, MapPin } from 'lucide-react';
 import { INVITATION_CONFIG } from '../../config';
-import { CreamPaperBackdrop } from '../common/CreamPaperBackdrop';
 
 const NIKAH_LANDSCAPE_LQIP =
   'data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAwBgCdASooABcAPsFMoUunpCMhurZoAPAYCWUAtshQ37qFwvx9SgME+j+skBtSM/urql6lVr0o7XWAAP73DgJH/jMzFMO1FLlDpCvijxH3WNfVHswBVgWrqLFyRC4w3l9a7PIpxcAArle3p12pycdM0Z08++vJYwlylzv14ip8QNfrjYTgJXEmg3kLZoAA';
@@ -72,23 +71,18 @@ export function Nikah() {
   const singleLineVenueName = venue.name.replace(/\n+/g, ' ');
 
   return (
-    <section className="relative w-full h-full flex flex-col md:justify-center lg:block items-center justify-start pt-[74px] md:pt-8 lg:pt-0 bg-cream-paper-fallback overflow-hidden select-none">
-      {/* ======================================================================= */}
-      {/* MOBILE & TABLET (<1024px) LAYOUT — Unchanged                           */}
-      {/* ======================================================================= */}
-      <div className="lg:hidden absolute inset-0 pointer-events-none">
-        <CreamPaperBackdrop />
-      </div>
+    <section className="relative w-full h-full flex flex-col md:justify-center lg:block items-center justify-start pt-[74px] md:pt-8 lg:pt-0 bg-transparent overflow-hidden select-none">
+      {/* MOBILE & TABLET (<1024px) LAYOUT */}
 
-      {/* Mobile-only Bottom White Moorish Arch Crest & Tree */}
+      {/* Mobile-only Bottom White Moorish Arch Crest & Tree (soft bottom edge blend) */}
       <div
         aria-hidden="true"
         className="md:hidden absolute inset-0 z-[5] pointer-events-none overflow-hidden"
         style={{
           maskImage:
-            'linear-gradient(to bottom, transparent 58%, rgba(0,0,0,0.45) 68%, rgba(0,0,0,0.95) 78%, black 100%)',
+            'linear-gradient(to bottom, transparent 58%, rgba(0,0,0,0.45) 68%, black 78%, black 92%, transparent 100%)',
           WebkitMaskImage:
-            'linear-gradient(to bottom, transparent 58%, rgba(0,0,0,0.45) 68%, rgba(0,0,0,0.95) 78%, black 100%)',
+            'linear-gradient(to bottom, transparent 58%, rgba(0,0,0,0.45) 68%, black 78%, black 92%, transparent 100%)',
         }}
       >
         <img
@@ -168,9 +162,17 @@ export function Nikah() {
       </div>
 
       {/* ======================================================================= */}
-      {/* DESKTOP (1024px+) FULL-BLEED PANORAMA — Matches Reference Image         */}
+      {/* DESKTOP (1024px+) FULL-BLEED PANORAMA — Feathered into Continuous Paper */}
       {/* ======================================================================= */}
-      <div className="hidden lg:block absolute inset-0 bg-[#F3E9DF] pointer-events-none">
+      <div
+        className="hidden lg:block absolute inset-0 pointer-events-none"
+        style={{
+          maskImage:
+            'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 7%, rgba(0,0,0,0.88) 14%, black 22%, black 72%, rgba(0,0,0,0.55) 84%, rgba(0,0,0,0.16) 93%, transparent 100%)',
+          WebkitMaskImage:
+            'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 7%, rgba(0,0,0,0.88) 14%, black 22%, black 72%, rgba(0,0,0,0.55) 84%, rgba(0,0,0,0.16) 93%, transparent 100%)',
+        }}
+      >
         {/* Instant 0ms blurred LQIP sky & courtyard preview */}
         <img
           src={NIKAH_LANDSCAPE_LQIP}

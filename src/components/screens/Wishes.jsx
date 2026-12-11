@@ -4,7 +4,6 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Heart, Pencil, Send, X } from 'lucide-react';
 import { INVITATION_CONFIG } from '../../config';
 import { wishesService } from '../../services/wishesService';
-import { CreamPaperBackdrop } from '../common/CreamPaperBackdrop';
 
 function WishesOliveSprig({ className = 'h-[36px] w-auto text-[#8a7a3a]' }) {
   return (
@@ -75,9 +74,7 @@ export function Wishes() {
   const visibleWishes = wishes.slice(0, 3);
 
   return (
-    <section className="relative w-full h-full flex flex-col md:justify-center items-center justify-start pt-[78px] md:pt-10 lg:pt-0 bg-cream-paper-fallback overflow-hidden select-none px-6 md:px-10">
-      {/* Paper Background */}
-      <CreamPaperBackdrop />
+    <section className="relative w-full h-full flex flex-col md:justify-center items-center justify-start pt-[78px] md:pt-10 lg:pt-0 bg-transparent overflow-x-clip overflow-y-visible select-none px-6 md:px-10">
 
       {/* ======================================================================= */}
       {/* MOBILE & TABLET (<1024px) LAYOUT — Scrollable Navigation Unlocked       */}

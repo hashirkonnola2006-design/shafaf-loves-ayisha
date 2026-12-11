@@ -4,6 +4,7 @@ import { INVITATION_CONFIG } from './config';
 import { HeaderBar } from './components/common/HeaderBar';
 import { DrawerMenu } from './components/common/DrawerMenu';
 import { PaginationDots } from './components/common/PaginationDots';
+import { CreamPaperBackdrop } from './components/common/CreamPaperBackdrop';
 import { Cover } from './components/screens/Cover';
 import { Envelope } from './components/screens/Envelope';
 import { Bismillah } from './components/screens/Bismillah';
@@ -26,7 +27,6 @@ export default function App() {
   const prefersReducedMotion = useReducedMotion();
   const [currentScreen, setCurrentScreen] = useState(0);
   const [headerScreen, setHeaderScreen] = useState(0);
-  const [bottomScreen, setBottomScreen] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [musicEnabled, setMusicEnabled] = useState(
@@ -42,7 +42,7 @@ export default function App() {
     return prefetchUpcomingScreens(currentScreen);
   }, [currentScreen]);
 
-  // Sync active section & top/bottom dark-light contrast as the user scrolls continuously
+  // Sync active section & header dark-light contrast as the user scrolls continuously
   const syncActiveSection = useCallback(() => {
     const container = scrollContainerRef.current;
     if (!container) return;
@@ -50,12 +50,10 @@ export default function App() {
     const vh = container.clientHeight || window.innerHeight;
     const centerY = vh * 0.5;
     const topSampleY = 44;
-    const bottomSampleY = Math.max(topSampleY + 1, vh - 36);
 
     let bestCenterIdx = 0;
     let bestCenterDist = Infinity;
     let topIdx = 0;
-    let bottomIdx = 0;
 
     for (let i = 0; i < TOTAL_SCREENS; i++) {
       const el = sectionRefs.current[i];
@@ -70,14 +68,10 @@ export default function App() {
       if (rect.top <= topSampleY && rect.bottom > topSampleY) {
         topIdx = i;
       }
-      if (rect.top <= bottomSampleY && rect.bottom > bottomSampleY) {
-        bottomIdx = i;
-      }
     }
 
     setCurrentScreen((prev) => (prev === bestCenterIdx ? prev : bestCenterIdx));
     setHeaderScreen((prev) => (prev === topIdx ? prev : topIdx));
-    setBottomScreen((prev) => (prev === bottomIdx ? prev : bottomIdx));
     const scrolledNow = container.scrollTop > 28;
     setIsScrolled((prev) => (prev === scrolledNow ? prev : scrolledNow));
   }, []);
@@ -146,13 +140,12 @@ export default function App() {
 
   const headerIsDark = DARK_SCREEN_INDICES.has(headerScreen);
   const mobileStoryTop = headerScreen === 9;
-  const dotsIsDark = DARK_SCREEN_INDICES.has(bottomScreen);
-  const mobileStoryBottom = bottomScreen === 9;
 
   const sections = [
-    { id: 'cover', render: () => <Cover onNext={handleTapCover} /> },
+    { id: 'cover', overflowClass: 'overflow-hidden', render: () => <Cover onNext={handleTapCover} /> },
     {
       id: 'envelope',
+      overflowClass: 'overflow-hidden',
       render: () => (
         <Envelope
           autoAdvanceToken={envelopeAutoToken}
@@ -160,20 +153,23 @@ export default function App() {
         />
       ),
     },
-    { id: 'bismillah', render: () => <Bismillah /> },
-    { id: 'names', render: () => <Names /> },
-    { id: 'parents', render: () => <Parents /> },
-    { id: 'nikah', render: () => <Nikah /> },
-    { id: 'countdown', render: () => <Countdown /> },
-    { id: 'wishes', render: () => <Wishes /> },
-    { id: 'rsvp', render: () => <Rsvp /> },
-    { id: 'story', render: () => <Story /> },
-    { id: 'dua', render: () => <Dua /> },
-    { id: 'thankyou', render: () => <ThankYou /> },
+    { id: 'bismillah', overflowClass: 'overflow-x-clip overflow-y-visible z-[3]', render: () => <Bismillah /> },
+    { id: 'names', overflowClass: 'overflow-x-clip overflow-y-visible z-[5]', render: () => <Names /> },
+    { id: 'parents', overflowClass: 'overflow-x-clip overflow-y-visible z-[4]', render: () => <Parents /> },
+    { id: 'nikah', overflowClass: 'overflow-hidden z-[2]', render: () => <Nikah /> },
+    { id: 'countdown', overflowClass: 'overflow-hidden z-[2]', render: () => <Countdown /> },
+    { id: 'wishes', overflowClass: 'overflow-x-clip overflow-y-visible z-[4]', render: () => <Wishes /> },
+    { id: 'rsvp', overflowClass: 'overflow-x-clip overflow-y-visible z-[4]', render: () => <Rsvp /> },
+    { id: 'story', overflowClass: 'overflow-hidden z-[2]', render: () => <Story /> },
+    { id: 'dua', overflowClass: 'overflow-x-clip overflow-y-visible z-[3]', render: () => <Dua /> },
+    { id: 'thankyou', overflowClass: 'overflow-hidden z-[5]', render: () => <ThankYou /> },
   ];
 
   return (
     <div className="fixed inset-0 w-screen h-[100dvh] overflow-clip bg-[#2a0509]">
+      {/* Single Seamless Shared Cream Stationery Surface beneath transparent cream sections */}
+      <CreamPaperBackdrop />
+
       <HeaderBar
         isDark={headerIsDark}
         rightDark={headerIsDark}
@@ -204,20 +200,18 @@ export default function App() {
             ref={(el) => {
               sectionRefs.current[idx] = el;
             }}
-            className="relative w-full h-[100dvh] min-h-[660px] shrink-0 overflow-hidden"
+            className={`relative w-full h-[100dvh] min-h-[660px] shrink-0 ${section.overflowClass}`}
           >
             {section.render()}
+            <PaginationDots
+              screenIndex={idx}
+              onNavigate={goToScreen}
+              isDark={DARK_SCREEN_INDICES.has(idx)}
+              mobileDark={idx === 9}
+            />
           </div>
         ))}
       </main>
-
-      <PaginationDots
-        screenIndex={currentScreen}
-        totalScreens={TOTAL_SCREENS}
-        onNavigate={goToScreen}
-        isDark={dotsIsDark}
-        mobileDark={mobileStoryBottom}
-      />
 
       <DrawerMenu
         isOpen={menuOpen}

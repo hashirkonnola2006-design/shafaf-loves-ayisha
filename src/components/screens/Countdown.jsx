@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { INVITATION_CONFIG } from '../../config';
-import { CreamPaperBackdrop } from '../common/CreamPaperBackdrop';
 
 const DEMO_DURATION_MS =
   ((87 * 24 + 12) * 60 * 60 + 34 * 60 + 56) * 1000;
@@ -77,21 +76,25 @@ export function Countdown() {
   ];
 
   return (
-    <section className="relative w-full h-full flex flex-col md:justify-center lg:block items-center justify-start pt-[112px] md:pt-8 lg:pt-0 bg-cream-paper-fallback overflow-hidden select-none">
-      {/* ======================================================================= */}
-      {/* MOBILE & TABLET (<1024px) LAYOUT — Unchanged                           */}
-      {/* ======================================================================= */}
-      <div className="hidden md:block lg:hidden absolute inset-0 pointer-events-none">
-        <CreamPaperBackdrop />
+    <section className="relative w-full h-full flex flex-col md:justify-center lg:block items-center justify-start pt-[112px] md:pt-8 lg:pt-0 bg-transparent overflow-hidden select-none">
+      {/* Mobile Sunlit Lantern & Cream Wall Scene feathered softly top/bottom */}
+      <div
+        aria-hidden="true"
+        className="md:hidden absolute inset-0 pointer-events-none overflow-hidden"
+        style={{
+          maskImage:
+            'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.72) 12%, black 22%, black 85%, rgba(0,0,0,0.68) 93%, transparent 100%)',
+          WebkitMaskImage:
+            'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.72) 12%, black 22%, black 85%, rgba(0,0,0,0.68) 93%, transparent 100%)',
+        }}
+      >
+        <img
+          src="/assets/lantern-petals-800.webp"
+          decoding="async"
+          alt="Golden Moroccan lantern with lit candle and red rose petals against sunlit cream wall"
+          className="w-full h-full object-cover object-bottom scale-[1.06] origin-bottom pointer-events-none"
+        />
       </div>
-
-      {/* Mobile Full-Screen Sunlit Lantern & Cream Wall Scene */}
-      <img
-        src="/assets/lantern-petals-800.webp"
-        decoding="async"
-        alt="Golden Moroccan lantern with lit candle and red rose petals against sunlit cream wall"
-        className="md:hidden absolute inset-0 w-full h-full object-cover object-bottom scale-[1.06] origin-bottom pointer-events-none"
-      />
 
       {/* Mobile warm golden candlelight aura */}
       <div
@@ -187,9 +190,17 @@ export function Countdown() {
       </div>
 
       {/* ======================================================================= */}
-      {/* DESKTOP (1024px+) FULL-BLEED PANORAMA — Matches Reference Image         */}
+      {/* DESKTOP (1024px+) FULL-BLEED PANORAMA — Feathered into Continuous Paper */}
       {/* ======================================================================= */}
-      <div className="hidden lg:block absolute inset-0 bg-[#F4EAE0] pointer-events-none">
+      <div
+        className="hidden lg:block absolute inset-0 pointer-events-none"
+        style={{
+          maskImage:
+            'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 7%, rgba(0,0,0,0.88) 14%, black 22%, black 74%, rgba(0,0,0,0.52) 85%, rgba(0,0,0,0.14) 94%, transparent 100%)',
+          WebkitMaskImage:
+            'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 7%, rgba(0,0,0,0.88) 14%, black 22%, black 74%, rgba(0,0,0,0.52) 85%, rgba(0,0,0,0.14) 94%, transparent 100%)',
+        }}
+      >
         {/* Instant 0ms LQIP preview */}
         <img
           src={COUNTDOWN_LANDSCAPE_LQIP}

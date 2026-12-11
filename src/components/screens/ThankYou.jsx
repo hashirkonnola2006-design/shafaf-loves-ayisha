@@ -12,9 +12,20 @@ export function ThankYou() {
   const { couple, screens } = INVITATION_CONFIG;
 
   return (
-    <section className="relative w-full h-full flex flex-col items-center justify-center bg-burgundy-velvet-fallback overflow-hidden select-none px-8">
-      {/* Full-bleed Widescreen/Portrait Velvet Backdrop (second fold composition) */}
-      <VelvetBackdrop variant={2} showGlow />
+    <section className="relative w-full h-full flex flex-col items-center justify-center bg-transparent overflow-hidden select-none px-8">
+      {/* Top-feathered Velvet Backdrop container dissolving cleanly out of the Cream Paper underneath */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-burgundy-velvet-fallback pointer-events-none"
+        style={{
+          maskImage:
+            'linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.14) 8%, rgba(0, 0, 0, 0.52) 17%, rgba(0, 0, 0, 0.88) 26%, black 34%, black 100%)',
+          WebkitMaskImage:
+            'linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.14) 8%, rgba(0, 0, 0, 0.52) 17%, rgba(0, 0, 0, 0.88) 26%, black 34%, black 100%)',
+        }}
+      >
+        <VelvetBackdrop variant={2} showGlow />
+      </div>
 
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}

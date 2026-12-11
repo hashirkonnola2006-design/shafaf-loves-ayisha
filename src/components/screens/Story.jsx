@@ -3,7 +3,6 @@ import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Play, X } from 'lucide-react';
 import { INVITATION_CONFIG } from '../../config';
-import { CreamPaperBackdrop } from '../common/CreamPaperBackdrop';
 
 const STORY_LQIP =
   'data:image/webp;base64,UklGRmoBAABXRUJQVlA4IF4BAAAwCACdASoYACoAPtFgo02oJaKiKrgMAQAaCWMAt7wJraGugXI/IZ8CDab4rRaAIrI6z2umzYynKFYviY8ZvwL/ceZRLdUr46RZAAD+4AkVmh9iOqx23jCKsxMz/ycmtoWqUoAbDHlf/nDV+StRyVnKpas2O0WeD9ta5TI5HVgrGmzv04xIiN3jA/iNmeHSBweFu+iwGNdrYCz1MLuD9L4yWrKSzCFHsJ7oAXCJJZrd6wFVWXlZB8FktJSeFvhJqeMx8uhZinZyVdV8oLRy2wZSWHMqdVQiMAF7HhhSi95lZVreF4594+iqdjHCr1MLp46iZxMOACjT7Qr1ympI3vYc7kUquYfQMZoavIHM+ifkUZrFxk2MJij7HYe0G6VRNDwbkw+aiHebM5lOsj2lw2KZGqWvInVkgF/Bq2Srw+t6yLfL2rq/bOUOr/sa/AhS5HCoPIa56RdSBVGzh2yAAA==';
@@ -20,36 +19,47 @@ export function Story() {
   const { couple, screens } = INVITATION_CONFIG;
 
   return (
-    <section className="relative w-full h-full flex flex-col items-center justify-center bg-[#EAE0D5] md:bg-cream-paper-fallback overflow-hidden select-none">
-      {/* Mobile-only (< md): Instant 0ms LQIP & Full-bleed Moorish Arch with Bougainvillea & Lantern */}
-      <img
-        src={STORY_LQIP}
-        alt=""
-        aria-hidden="true"
-        className="md:hidden absolute inset-0 w-full h-full object-cover object-center scale-105 blur-md pointer-events-none"
-      />
-
-      <img
-        src="/assets/arch-bougainvillea-lantern-800.webp"
-        decoding="async"
-        fetchPriority="high"
-        onLoad={() => setImgLoaded(true)}
-        onError={(e) => {
-          if (!e.currentTarget.dataset.fallback) {
-            e.currentTarget.dataset.fallback = '1';
-            e.currentTarget.src = '/assets/arch-bougainvillea-lantern.webp';
-          }
-        }}
-        alt="White carved Moorish archway with cascading magenta bougainvillea and hanging lantern"
-        className={`md:hidden absolute inset-0 w-full h-full object-cover object-center pointer-events-none transition-opacity duration-300 ${
-          imgLoaded ? 'opacity-100' : 'opacity-0'
-        }`}
-      />
-
+    <section className="relative w-full h-full flex flex-col items-center justify-center bg-transparent overflow-hidden select-none">
+      {/* Mobile-only (< md): Instant 0ms LQIP & Moorish Arch smoothly feathered at top & bottom */}
       <div
         aria-hidden="true"
-        className="md:hidden absolute inset-0 bg-gradient-to-b from-black/5 via-black/10 to-black/45 pointer-events-none"
-      />
+        className="md:hidden absolute inset-0 pointer-events-none overflow-hidden"
+        style={{
+          maskImage:
+            'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.75) 11%, black 20%, black 83%, rgba(0,0,0,0.72) 92%, transparent 100%)',
+          WebkitMaskImage:
+            'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.75) 11%, black 20%, black 83%, rgba(0,0,0,0.72) 92%, transparent 100%)',
+        }}
+      >
+        <img
+          src={STORY_LQIP}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover object-center scale-105 blur-md pointer-events-none"
+        />
+
+        <img
+          src="/assets/arch-bougainvillea-lantern-800.webp"
+          decoding="async"
+          fetchPriority="high"
+          onLoad={() => setImgLoaded(true)}
+          onError={(e) => {
+            if (!e.currentTarget.dataset.fallback) {
+              e.currentTarget.dataset.fallback = '1';
+              e.currentTarget.src = '/assets/arch-bougainvillea-lantern.webp';
+            }
+          }}
+          alt="White carved Moorish archway with cascading magenta bougainvillea and hanging lantern"
+          className={`absolute inset-0 w-full h-full object-cover object-center pointer-events-none transition-opacity duration-300 ${
+            imgLoaded ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-black/5 via-black/10 to-black/45 pointer-events-none"
+        />
+      </div>
 
       {/* Mobile Centered Glass Play Button & "Our Story" Label */}
       <motion.div
@@ -75,11 +85,7 @@ export function Story() {
         </span>
       </motion.div>
 
-      {/* Tablet & Desktop (md+): Responsive Cream Cotton Paper + Two-Column Editorial Spread */}
-      <div className="hidden md:block absolute inset-0 pointer-events-none">
-        <CreamPaperBackdrop />
-      </div>
-
+      {/* Tablet & Desktop (md+): Two-Column Editorial Spread over Shared Cotton Paper */}
       <img
         src="/assets/gypsophila-corner-800.webp"
         decoding="async"

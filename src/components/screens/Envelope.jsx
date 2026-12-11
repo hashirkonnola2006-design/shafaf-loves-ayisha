@@ -211,14 +211,21 @@ export function Envelope({ onNext, autoAdvanceToken = 0 }) {
         }
       }}
       aria-label="Opening wedding invitation envelope"
-      className="relative w-full h-full flex flex-col items-center justify-center overflow-hidden cursor-pointer select-none px-4"
-      style={{
-        background:
-          'radial-gradient(ellipse at 50% 42%, #6b1220 0%, #440812 52%, #2a0509 100%)',
-      }}
+      className="relative w-full h-full flex flex-col items-center justify-center overflow-hidden cursor-pointer select-none px-4 bg-transparent"
     >
-      {/* Full-bleed Widescreen/Portrait Velvet Backdrop + Lighting + 20s Sweep */}
-      <VelvetBackdrop variant={1} showGlow topFade />
+      {/* Full-bleed Widescreen/Portrait Velvet Backdrop + Lighting, bottom-feathered into Bismillah cotton paper */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none bg-burgundy-velvet-fallback"
+        style={{
+          maskImage:
+            'linear-gradient(to bottom, black 0%, black 75%, rgba(0,0,0,0.65) 85%, rgba(0,0,0,0.22) 94%, transparent 100%)',
+          WebkitMaskImage:
+            'linear-gradient(to bottom, black 0%, black 75%, rgba(0,0,0,0.65) 85%, rgba(0,0,0,0.22) 94%, transparent 100%)',
+        }}
+      >
+        <VelvetBackdrop variant={1} showGlow topFade />
+      </div>
 
       {/* Main Envelope & Botanical Props Assembly */}
       <motion.div

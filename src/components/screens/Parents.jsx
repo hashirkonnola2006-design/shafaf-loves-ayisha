@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { INVITATION_CONFIG } from '../../config';
-import { CreamPaperBackdrop } from '../common/CreamPaperBackdrop';
 
 /**
  * Refined upright gold-green olive-sprig ornament (~44px tall) for the Blessings center divider.
@@ -77,9 +76,7 @@ export function Parents() {
   const { parents } = INVITATION_CONFIG;
 
   return (
-    <section className="relative w-full h-full flex flex-col items-center justify-start pt-[114px] md:justify-center md:pt-0 bg-cream-paper-fallback overflow-hidden select-none px-6 md:px-12 lg:px-0">
-      {/* Paper Background (<1024px warm portrait cotton | 1024px+ fine even ivory grain) */}
-      <CreamPaperBackdrop />
+    <section className="relative w-full h-full flex flex-col items-center justify-start pt-[114px] md:justify-center md:pt-0 bg-transparent overflow-x-clip overflow-y-visible select-none px-6 md:px-12 lg:px-0">
 
       {/* ======================================================================= */}
       {/* MOBILE & TABLET (<1024px) LAYOUT — Unchanged                           */}

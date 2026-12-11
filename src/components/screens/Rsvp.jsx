@@ -3,7 +3,6 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Check } from 'lucide-react';
 import { INVITATION_CONFIG } from '../../config';
 import { rsvpService } from '../../services/wishesService';
-import { CreamPaperBackdrop } from '../common/CreamPaperBackdrop';
 
 /**
  * Screen 9: RSVP selection ("Yes, I will be there" / "Sorry, I can't attend").
@@ -28,9 +27,7 @@ export function Rsvp() {
   const [questionLine1, questionLine2] = screens.rsvp.question.split('\n');
 
   return (
-    <section className="relative w-full h-full flex flex-col items-center justify-start pt-[122px] md:justify-center md:pt-0 bg-cream-paper-fallback overflow-hidden select-none px-6 md:px-14">
-      {/* Responsive Cream Cotton Paper Background */}
-      <CreamPaperBackdrop />
+    <section className="relative w-full h-full flex flex-col items-center justify-start pt-[122px] md:justify-center md:pt-0 bg-transparent overflow-x-clip overflow-y-visible select-none px-6 md:px-14">
 
       {/* ======================================================================= */}
       {/* MOBILE & TABLET (<1024px) LAYOUT — Unchanged                           */}

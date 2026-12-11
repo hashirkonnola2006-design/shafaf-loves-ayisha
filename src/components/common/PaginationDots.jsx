@@ -17,7 +17,7 @@ export function PaginationDots({
 
   return (
     <div
-      className="fixed bottom-5 md:bottom-6 lg:top-[89dvh] lg:-translate-y-1/2 lg:bottom-auto left-0 right-0 z-30 flex items-center justify-center safe-bottom lg:pb-0 pointer-events-none"
+      className="absolute bottom-5 md:bottom-6 lg:top-[89%] lg:-translate-y-1/2 lg:bottom-auto left-0 right-0 z-20 flex items-center justify-center safe-bottom lg:pb-0 pointer-events-none"
       aria-label="Section progress"
     >
       <div className="flex items-center gap-2.5 lg:gap-[14px] pointer-events-auto">

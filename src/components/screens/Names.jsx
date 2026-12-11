@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { INVITATION_CONFIG } from '../../config';
-import { CreamPaperBackdrop } from '../common/CreamPaperBackdrop';
 
 /**
  * Tactile letterpress-embossed Mughal/Islamic cusped ogee arch:
@@ -167,37 +166,15 @@ export function Names() {
     <section
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setParallax({ x: 0, y: 0 })}
-      className="relative w-full h-full flex flex-col items-center justify-center overflow-hidden select-none px-6"
-      style={{
-        background: 'linear-gradient(165deg, #f3e9e0 0%, #efe2d6 100%)',
-      }}
+      className="relative w-full h-full flex flex-col items-center justify-center bg-transparent overflow-x-clip overflow-y-visible select-none px-6"
     >
-      {/* Responsive Cream Cotton Paper Texture */}
-      <CreamPaperBackdrop />
-
-      {/* SVG Paper-Grain Noise Overlay (~5% opacity) */}
-      <svg
-        aria-hidden="true"
-        className="absolute inset-0 w-full h-full opacity-[0.05] mix-blend-multiply pointer-events-none"
-      >
-        <filter id="paperGrain">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.82"
-            numOctaves="3"
-            stitchTiles="stitch"
-          />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#paperGrain)" />
-      </svg>
-
-      {/* Soft Ambient Bottom Vignette */}
+      {/* Subtle soft glow behind central Arch only (fades to transparent cleanly inside section bounds) */}
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse at 50% 35%, rgba(255,255,255,0.16) 0%, transparent 62%, rgba(120,80,70,0.09) 100%)',
+            'radial-gradient(ellipse at 50% 45%, rgba(255,255,255,0.14) 0%, transparent 56%)',
         }}
       />
 
