@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { INVITATION_CONFIG } from '../../config';
+import { BreakpointImage } from '../common/BreakpointImage';
 import { formatEventDetails } from '../../utils/eventDetails';
 
 /**
@@ -294,7 +295,8 @@ export function Names() {
           className="absolute bottom-[118px] md:bottom-[104px] -right-[14px] md:-right-[18px] w-[128px] h-[128px] md:w-[132px] md:h-[132px] object-contain rotate-[-24deg] opacity-95 sepia-[0.18] brightness-[1.02] pointer-events-none z-[7]"
         />
 
-        <img
+        <BreakpointImage
+          media="not all and (min-width: 64rem)"
           src="/assets/hydrangea-burgundy-800.webp"
           decoding="async"
           alt=""
@@ -316,7 +318,8 @@ export function Names() {
           alt=""
           className="absolute right-[4%] top-[6%] w-[44%] h-auto object-contain rotate-[-24deg] opacity-95 sepia-[0.18] brightness-[1.02] pointer-events-none z-[7]"
         />
-        <img
+        <BreakpointImage
+          media="(min-width: 64rem)"
           src="/assets/hydrangea-corner-desktop.webp"
           decoding="async"
           alt=""

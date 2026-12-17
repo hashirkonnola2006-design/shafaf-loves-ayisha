@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { INVITATION_CONFIG } from '../../config';
+import { BreakpointImage } from '../common/BreakpointImage';
 
 /**
  * Refined upright gold-green olive-sprig ornament (~44px tall) for the Blessings center divider.
@@ -209,7 +210,8 @@ export function Parents() {
           prefersReducedMotion ? '' : 'botanical-sway'
         }`}
       >
-        <img
+        <BreakpointImage
+          media="(min-width: 64rem)"
           src="/assets/parents-gypsophila-hydrangea.webp"
           decoding="async"
           alt=""
@@ -222,7 +224,8 @@ export function Parents() {
         aria-hidden="true"
         className="hidden lg:block absolute right-[-0.8%] bottom-[-2%] w-[clamp(220px,18vw,340px)] h-auto opacity-95 pointer-events-none z-[5]"
       >
-        <img
+        <BreakpointImage
+          media="(min-width: 64rem)"
           src="/assets/parents-embossed-sprig.webp"
           decoding="async"
           alt=""

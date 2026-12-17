@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Heart, Pencil, Send, X } from 'lucide-react';
 import { INVITATION_CONFIG } from '../../config';
+import { BreakpointImage } from '../common/BreakpointImage';
 import { makeSubmissionId, wishesService } from '../../services/wishesService';
 
 function WishesOliveSprig({ className = 'h-[36px] w-auto text-[#8a7a3a]' }) {
@@ -281,7 +282,8 @@ export function Wishes() {
           className="absolute -left-[4.5%] bottom-[11dvh] w-[clamp(160px,13.5vw,250px)] h-auto object-contain rotate-[14deg] opacity-90 sepia-[0.22] brightness-[0.96] drop-shadow-[4px_8px_12px_rgba(60,30,20,0.18)]"
         />
 
-        <img
+        <BreakpointImage
+          media="(min-width: 64rem)"
           src="/assets/wishes-fountain-pen.webp"
           decoding="async"
           alt=""

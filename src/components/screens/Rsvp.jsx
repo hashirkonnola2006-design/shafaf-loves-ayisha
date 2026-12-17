@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Check } from 'lucide-react';
 import { INVITATION_CONFIG } from '../../config';
+import { BreakpointImage } from '../common/BreakpointImage';
 import { rsvpService } from '../../services/wishesService';
 
 /**
@@ -184,7 +185,8 @@ export function Rsvp() {
       </svg>
 
       {/* Bottom-Left Lush Crisp Baby's-Breath Branch (true corner, grounded seamlessly on paper) */}
-      <img
+      <BreakpointImage
+        media="(min-width: 64rem)"
         src="/assets/rsvp-gypsophila-branch.webp"
         decoding="async"
         alt=""

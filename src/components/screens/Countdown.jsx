@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { INVITATION_CONFIG } from '../../config';
+import { BreakpointImage } from '../common/BreakpointImage';
 import { countdownFromTimestamp, eventTimestamp, TEMPLATE_COUNTDOWN_MS } from '../../utils/eventDetails';
 
 const COUNTDOWN_LANDSCAPE_LQIP =
@@ -58,7 +59,8 @@ export function Countdown({ active = true }) {
         aria-hidden="true"
         className="md:hidden absolute inset-0 pointer-events-none overflow-hidden"
       >
-        <img
+        <BreakpointImage
+          media="not all and (min-width: 64rem)"
           src="/assets/lantern-petals-800.webp"
           decoding="async"
           alt="Golden Moroccan lantern with lit candle and red rose petals against sunlit cream wall"
@@ -142,7 +144,8 @@ export function Countdown({ active = true }) {
           transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
           className="hidden md:block relative h-[420px] w-full rounded-t-[220px] rounded-b-[20px] overflow-hidden shadow-[0_18px_45px_rgba(65,18,24,0.16)] border border-[#C9A97E]/35"
         >
-          <img
+          <BreakpointImage
+            media="not all and (min-width: 64rem)"
             src="/assets/lantern-petals-800.webp"
             decoding="async"
             alt="Golden Moroccan lantern with lit candle and red rose petals"
@@ -174,7 +177,8 @@ export function Countdown({ active = true }) {
         />
 
         {/* High-Res 2560x1440 Sunlit Travertine Ledge, Moroccan Lantern & Crimson Petals */}
-        <img
+        <BreakpointImage
+          media="(min-width: 64rem)"
           src="/assets/countdown-lantern-landscape.webp"
           decoding="async"
           fetchPriority="high"

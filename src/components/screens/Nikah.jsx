@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ExternalLink, MapPin } from 'lucide-react';
 import { INVITATION_CONFIG } from '../../config';
+import { BreakpointImage } from '../common/BreakpointImage';
 import { formatEventDetails } from '../../utils/eventDetails';
 
 const NIKAH_LANDSCAPE_LQIP =
@@ -68,7 +69,8 @@ export function Nikah() {
         aria-hidden="true"
         className="md:hidden absolute inset-0 z-[5] pointer-events-none overflow-hidden"
       >
-        <img
+        <BreakpointImage
+          media="not all and (min-width: 64rem)"
           src="/assets/arch-building-800.webp"
           decoding="async"
           alt="White Moorish arched venue facade with tree on left"
@@ -142,7 +144,8 @@ export function Nikah() {
           transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
           className="hidden md:block relative h-[410px] w-full rounded-t-[220px] rounded-b-[20px] overflow-hidden shadow-[0_18px_45px_rgba(65,18,24,0.16)] border border-[#C9A97E]/35"
         >
-          <img
+          <BreakpointImage
+            media="not all and (min-width: 64rem)"
             src="/assets/arch-building-800.webp"
             decoding="async"
             alt="White Moorish arched venue facade with tree"
@@ -166,7 +169,8 @@ export function Nikah() {
         />
 
         {/* High-Resolution 2560x1440 Panoramic Moroccan Gateway, Courtyard Wall & Olive Branches */}
-        <img
+        <BreakpointImage
+          media="(min-width: 64rem)"
           src="/assets/nikah-arch-landscape.webp"
           decoding="async"
           fetchPriority="high"
