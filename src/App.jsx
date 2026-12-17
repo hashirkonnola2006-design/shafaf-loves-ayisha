@@ -4,7 +4,7 @@ import { INVITATION_CONFIG } from './config';
 import { HeaderBar } from './components/common/HeaderBar';
 import { DrawerMenu } from './components/common/DrawerMenu';
 import { CreamPaperBackdrop } from './components/common/CreamPaperBackdrop';
-import { VelvetBackdrop } from './components/common/VelvetBackdrop';
+import './opening.css';
 import { Cover } from './components/screens/Cover';
 import { Envelope } from './components/screens/Envelope';
 import { ambientAudio } from './utils/audioPlayer';
@@ -208,8 +208,8 @@ export default function App() {
         isDark={headerIsDark}
         rightDark={headerIsDark}
         mobileRightDark={mobileStoryTop}
-        hideLogo={headerScreen === 0}
-        isScrolled={isScrolled}
+        hideLogo={false}
+        isScrolled={isScrolled && headerScreen > 1}
         currentScreen={currentScreen}
         onNavigate={goToScreen}
         musicEnabled={musicEnabled}
@@ -225,8 +225,11 @@ export default function App() {
         className="fixed inset-0 w-screen h-[100dvh] overflow-y-auto overflow-x-hidden overscroll-y-contain"
       >
         <div className="relative isolate" data-opening-velvet>
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-burgundy-velvet-fallback">
-            <VelvetBackdrop variant={1} showGlow />
+          <div aria-hidden="true" className="opening-cloth">
+            <picture>
+              <source media="(min-width: 800px)" srcSet="/assets/velvet-landscape-1.webp" />
+              <img src="/assets/velvet-burgundy-1-800.webp" decoding="async" fetchPriority="high" alt="" />
+            </picture>
           </div>
           {sections.slice(0, 2).map(renderSection)}
         </div>

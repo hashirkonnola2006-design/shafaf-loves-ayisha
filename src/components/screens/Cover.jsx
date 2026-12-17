@@ -1,88 +1,23 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
 import { ChevronUp } from 'lucide-react';
 import { INVITATION_CONFIG } from '../../config';
 
-/**
- * Screen 1: Dark burgundy velvet cover with top-left gypsophila, monogram, and "Tap to Open".
- */
 export function Cover({ onNext }) {
-  const prefersReducedMotion = useReducedMotion();
   const { couple, screens } = INVITATION_CONFIG;
-
   return (
-    <section
-      onClick={onNext}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          onNext();
-        }
-      }}
-      aria-label="Wedding invitation cover. Tap to open."
-      className="relative w-full h-full flex flex-col items-center justify-center bg-transparent overflow-hidden cursor-pointer touch-manipulation select-none"
-    >
-      {/* Crisp top-left hanging Baby's-Breath spray (anchored to corner so visible at any aspect ratio) */}
-      <motion.img
-        src="/assets/gypsophila-sprig-velvet.webp"
-        decoding="async"
-        fetchPriority="high"
-        initial={prefersReducedMotion ? false : { opacity: 0, x: -10, y: -10 }}
-        animate={{ opacity: 1, x: 0, y: 0 }}
-        transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-        alt=""
-        aria-hidden="true"
-        className="absolute -top-5 -left-4 lg:-top-4 lg:-left-3 w-[185px] sm:w-[210px] md:w-[265px] lg:w-[clamp(230px,19vw,350px)] h-auto object-contain scale-y-[-1] rotate-[10deg] z-[4] pointer-events-none drop-shadow-[6px_14px_16px_rgba(14,2,5,0.68)]"
-      />
-
-      {/* Center Monogram & Subtitle */}
-      <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 flex flex-col items-center text-center px-6 -mt-8 md:mt-0"
-      >
-        <h1
-          className="font-serif-display text-[44px] md:text-[64px] lg:text-[clamp(64px,6vw,110px)] font-light leading-none tracking-[0.12em] text-[#f3e3d8] flex items-center gap-2.5 md:gap-4 lg:gap-5"
-          style={{ textShadow: '0 2px 26px rgba(255, 210, 185, 0.22)' }}
-        >
-          <span>{couple.groomInitial}</span>
-          <span className="font-extralight text-[40px] md:text-[56px] lg:text-[clamp(56px,5.2vw,96px)] text-[#f3e3d8]/75 scale-y-110">
-            |
-          </span>
-          <span>{couple.brideInitial}</span>
-        </h1>
-
-        <p className="font-caps text-[10px] md:text-[12px] lg:text-[13.5px] tracking-[0.28em] md:tracking-[0.34em] lg:tracking-[0.4em] text-[#E6D6C9]/90 uppercase mt-3.5 md:mt-5 lg:mt-6 pl-[0.28em] lg:pl-[0.4em]">
-          {screens.cover.subtitle}
-        </p>
-
-        <div className="w-7 md:w-12 lg:w-16 h-[1px] bg-[#E6D6C9]/55 mt-4 md:mt-5 lg:mt-6" />
-      </motion.div>
-
-      {/* Bottom Tap to Open prompt */}
-      <motion.div
-        animate={
-          prefersReducedMotion
-            ? {}
-            : {
-                y: [0, -5, 0],
-              }
-        }
-        transition={{
-          duration: 2.2,
-          repeat: Infinity,
-          ease: 'easeInOut',
-        }}
-        className="absolute bottom-11 lg:bottom-12 left-0 right-0 z-10 flex flex-col items-center safe-bottom pointer-events-none"
-      >
-        <ChevronUp className="w-4 h-4 lg:w-5 lg:h-5 stroke-[1.3] text-[#E6D6C9]/85" />
-        <span className="font-serif-display italic text-[13.5px] lg:text-[16px] tracking-[0.04em] text-[#F3E9E0]/90 mt-0.5">
-          {screens.cover.tapPrompt}
+    <button type="button" onClick={onNext} className="opening-cover" aria-label="Wedding invitation cover. Tap to Open.">
+      <img src="/assets/gypsophila-sprig-velvet.webp" decoding="async" alt="" className="opening-cover__sprig" />
+      <span className="opening-cover__title">
+        <span className="opening-monogram" aria-hidden="true">
+          <span>{couple.groomInitial}</span><i /><span>{couple.brideInitial}</span>
         </span>
-      </motion.div>
-    </section>
+        <span className="opening-cover__subtitle">{screens.cover.subtitle}</span>
+        <span className="opening-cover__rule" aria-hidden="true" />
+      </span>
+      <span className="opening-cover__prompt">
+        <ChevronUp size={19} strokeWidth={1.35} aria-hidden="true" />
+        {screens.cover.tapPrompt}
+      </span>
+    </button>
   );
 }
