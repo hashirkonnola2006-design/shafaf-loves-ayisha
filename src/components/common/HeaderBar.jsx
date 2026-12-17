@@ -12,7 +12,6 @@ import { INVITATION_CONFIG } from '../../config';
 export function HeaderBar({
   isDark = false,
   rightDark,
-  mobileRightDark = false,
   hideLogo = false,
   isScrolled = false,
   currentScreen = 0,
@@ -20,16 +19,13 @@ export function HeaderBar({
   musicEnabled = false,
   onToggleMusic,
   onOpenMenu,
+  menuOpen = false,
 }) {
   const leftIsDark = isDark;
   const rightIsDark = rightDark !== undefined ? rightDark : isDark;
 
   const textColor = leftIsDark ? 'text-[#F3E3D8]' : 'text-[#5a0f1e]';
-  const lineColor = rightIsDark
-    ? 'bg-[#F3E9E0]/90'
-    : mobileRightDark
-      ? 'bg-[#F3E9E0]/90 md:bg-[#5a0f1e]'
-      : 'bg-[#5a0f1e]';
+  const lineColor = rightIsDark ? 'bg-[#F3E9E0]/90' : 'bg-[#5a0f1e]';
 
   const linkInactiveClasses = isDark
     ? 'font-medium text-[#F3E3D8]/80 hover:text-[#F3E3D8] focus-visible:outline-[#F3E3D8]'
@@ -172,7 +168,9 @@ export function HeaderBar({
             onOpenMenu();
           }}
           aria-label="Open navigation menu"
-          className="lg:hidden pointer-events-auto p-2 -mr-2 rounded-full hover:opacity-70 transition-all active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9A97E] focus-visible:outline-offset-[3px]"
+          aria-expanded={menuOpen}
+          aria-controls={menuOpen ? 'invitation-menu' : undefined}
+          className="lg:hidden pointer-events-auto min-w-11 min-h-11 grid place-items-center -mr-2 rounded-full hover:opacity-70 transition-all active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9A97E] focus-visible:outline-offset-[3px]"
         >
           <span className="flex flex-col gap-[5px] w-[22px]">
             <span

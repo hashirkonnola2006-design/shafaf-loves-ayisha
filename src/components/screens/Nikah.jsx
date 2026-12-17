@@ -2,22 +2,10 @@ import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ExternalLink, MapPin } from 'lucide-react';
 import { INVITATION_CONFIG } from '../../config';
+import { formatEventDetails } from '../../utils/eventDetails';
 
 const NIKAH_LANDSCAPE_LQIP =
   'data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAwBgCdASooABcAPsFMoUunpCMhurZoAPAYCWUAtshQ37qFwvx9SgME+j+skBtSM/urql6lVr0o7XWAAP73DgJH/jMzFMO1FLlDpCvijxH3WNfVHswBVgWrqLFyRC4w3l9a7PIpxcAArle3p12pycdM0Z08++vJYwlylzv14ip8QNfrjYTgJXEmg3kLZoAA';
-
-function formatNikahDateParts(isoString) {
-  const date = new Date(isoString);
-  const weekday = date
-    .toLocaleDateString('en-US', { weekday: 'short' })
-    .toUpperCase();
-  const day = date.toLocaleDateString('en-US', { day: '2-digit' });
-  const month = date
-    .toLocaleDateString('en-US', { month: 'short' })
-    .toUpperCase();
-  const year = date.toLocaleDateString('en-US', { year: 'numeric' });
-  return { weekday, day, month, year };
-}
 
 /**
  * Crisp calendar outline SVG with 4x2 date dots matching the reference Nikah screen.
@@ -67,8 +55,9 @@ export function Nikah() {
   const prefersReducedMotion = useReducedMotion();
   const [desktopImgLoaded, setDesktopImgLoaded] = useState(false);
   const { eventDateISO, venue, screens } = INVITATION_CONFIG;
-  const { weekday, day, month, year } = formatNikahDateParts(eventDateISO);
-  const singleLineVenueName = venue.name.replace(/\n+/g, ' ');
+  const details = formatEventDetails(eventDateISO);
+  const { weekday, day, month, year } = details ?? {};
+  const singleLineVenueName = venue.name?.replace(/\n+/g, ' ');
 
   return (
     <section className="relative w-full h-full flex flex-col md:justify-center lg:block items-center justify-start pt-[74px] md:pt-8 lg:pt-0 bg-transparent overflow-hidden select-none">
@@ -101,34 +90,41 @@ export function Nikah() {
             {screens.nikah.title}
           </h2>
 
-          <div className="mt-4 md:mt-5 flex items-center justify-center gap-5 md:gap-6">
-            <span className="font-caps text-[13.5px] md:text-[15px] tracking-[0.18em] text-[#4E0E1A] font-medium">
-              {weekday}
-            </span>
-            <span className="w-[1px] h-11 md:h-14 bg-[#5A1220]/55" aria-hidden="true" />
-            <span className="font-serif-display text-[56px] md:text-[66px] leading-none font-normal text-[#4E0E1A] -mt-1">
-              {day}
-            </span>
-            <span className="w-[1px] h-11 md:h-14 bg-[#5A1220]/55" aria-hidden="true" />
-            <div className="font-caps text-[12.5px] md:text-[14px] leading-[1.3] tracking-[0.16em] text-[#4E0E1A] font-medium text-left">
-              <div>{month}</div>
-              <div>{year}</div>
-            </div>
-          </div>
+          {details ? (
+            <>
+              <div className="mt-4 md:mt-5 flex items-center justify-center gap-5 md:gap-6">
+                <span className="font-caps text-[13.5px] md:text-[15px] tracking-[0.18em] text-[#4E0E1A] font-medium">
+                  {weekday}
+                </span>
+                <span className="w-[1px] h-11 md:h-14 bg-[#5A1220]/55" aria-hidden="true" />
+                <span className="font-serif-display text-[56px] md:text-[66px] leading-none font-normal text-[#4E0E1A] -mt-1">
+                  {day}
+                </span>
+                <span className="w-[1px] h-11 md:h-14 bg-[#5A1220]/55" aria-hidden="true" />
+                <div className="font-caps text-[12.5px] md:text-[14px] leading-[1.3] tracking-[0.16em] text-[#4E0E1A] font-medium text-left">
+                  <div>{month}</div>
+                  <div>{year}</div>
+                </div>
+              </div>
+              <time dateTime={eventDateISO} className="mt-3 font-serif-display text-xl font-medium text-[#4E0E1A]">{details.time}</time>
+            </>
+          ) : (
+            <p className="mt-5 font-serif-display text-xl text-[#4E0E1A]">Date and time to be announced</p>
+          )}
 
           <div className="w-28 md:w-36 h-[1px] bg-[#5A1220]/55 my-5 md:my-6" />
 
           <MapPin className="w-[21px] h-[21px] text-[#4E0E1A] fill-[#4E0E1A]" />
 
           <p className="mt-2.5 font-serif-display text-[21px] md:text-[24px] leading-[1.28] text-[#4E0E1A] font-medium whitespace-pre-line">
-            {venue.name}
+            {venue.name || 'Venue to be announced'}
           </p>
 
           <p className="mt-0.5 font-serif-display text-[20px] md:text-[21px] leading-[1.28] text-[#4E0E1A] font-medium">
             {venue.location}
           </p>
 
-          <a
+          {venue.mapUrl && <a
             href={venue.mapUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -137,7 +133,7 @@ export function Nikah() {
           >
             <span>{venue.mapButtonLabel}</span>
             <ExternalLink className="w-4 h-4 stroke-[1.6]" />
-          </a>
+          </a>}
         </motion.div>
 
         <motion.div
@@ -206,40 +202,47 @@ export function Nikah() {
         </h2>
 
         {/* SAT | 28 | FEB 2026 */}
-        <div className="mt-5 flex items-center justify-center gap-[clamp(22px,2vw,34px)]">
-          <span className="font-caps text-[clamp(14px,1.25vw,19px)] tracking-[0.22em] text-[#5a0f1e] font-medium">
-            {weekday}
-          </span>
-          <span
-            className="w-[1px] h-[clamp(56px,5.2vw,76px)] bg-[#5A1220]/55"
-            aria-hidden="true"
-          />
-          <span className="font-serif-display text-[clamp(62px,5.4vw,88px)] leading-none font-normal text-[#5a0f1e] -mt-1.5">
-            {day}
-          </span>
-          <span
-            className="w-[1px] h-[clamp(56px,5.2vw,76px)] bg-[#5A1220]/55"
-            aria-hidden="true"
-          />
-          <div className="font-caps text-[clamp(13px,1.15vw,18px)] leading-[1.35] tracking-[0.2em] text-[#5a0f1e] font-medium text-left">
-            <div>{month}</div>
-            <div>{year}</div>
-          </div>
-        </div>
+        {details ? (
+          <>
+            <div className="mt-5 flex items-center justify-center gap-[clamp(22px,2vw,34px)]">
+              <span className="font-caps text-[clamp(14px,1.25vw,19px)] tracking-[0.22em] text-[#5a0f1e] font-medium">
+                {weekday}
+              </span>
+              <span
+                className="w-[1px] h-[clamp(56px,5.2vw,76px)] bg-[#5A1220]/55"
+                aria-hidden="true"
+              />
+              <span className="font-serif-display text-[clamp(62px,5.4vw,88px)] leading-none font-normal text-[#5a0f1e] -mt-1.5">
+                {day}
+              </span>
+              <span
+                className="w-[1px] h-[clamp(56px,5.2vw,76px)] bg-[#5A1220]/55"
+                aria-hidden="true"
+              />
+              <div className="font-caps text-[clamp(13px,1.15vw,18px)] leading-[1.35] tracking-[0.2em] text-[#5a0f1e] font-medium text-left">
+                <div>{month}</div>
+                <div>{year}</div>
+              </div>
+            </div>
+            <time dateTime={eventDateISO} className="mt-3 font-serif-display text-xl font-medium text-[#4E0E1A]">{details.time}</time>
+          </>
+        ) : (
+          <p className="mt-5 font-serif-display text-xl text-[#4E0E1A]">Date and time to be announced</p>
+        )}
 
         <div className="w-[clamp(130px,12vw,180px)] h-[1px] bg-[#5A1220]/55 my-[clamp(18px,2.2dvh,28px)]" />
 
         <MapPin className="w-6 h-6 text-[#5a0f1e] fill-[#5a0f1e]" />
 
         <p className="mt-3 font-serif-display text-[clamp(22px,2vw,34px)] leading-[1.25] text-[#5a0f1e] font-medium whitespace-nowrap">
-          {singleLineVenueName}
+          {singleLineVenueName || 'Venue to be announced'}
         </p>
 
         <p className="mt-1 font-serif-display text-[clamp(17px,1.45vw,23px)] leading-[1.3] text-[#5a0f1e] font-medium">
           {venue.location}
         </p>
 
-        <a
+        {venue.mapUrl && <a
           href={venue.mapUrl}
           target="_blank"
           rel="noopener noreferrer"
@@ -248,7 +251,7 @@ export function Nikah() {
         >
           <span>{venue.mapButtonLabel}</span>
           <ExternalLink className="w-[17px] h-[17px] stroke-[1.6]" />
-        </a>
+        </a>}
       </motion.div>
     </section>
   );

@@ -12,20 +12,14 @@ export const INVITATION_CONFIG = {
     connector: '&',
   },
 
-  /**
-   * ISO 8601 date string driving both the Nikah date display and the live Countdown.
-   * When countdownDemoWhenPast is true and eventDateISO is in the past, the countdown
-   * runs a live rolling target (87d 12h 34m 56s) so the widget stays active for previewing.
-   */
-  eventDateISO: '2026-02-28T11:00:00+05:30',
-  countdownDemoWhenPast: true,
+  // Leave unset until the hosts confirm the date and time. A configured ISO date must include its offset.
+  eventDateISO: null,
 
   venue: {
-    name: 'Grand Crescent\nConvention Centre',
-    location: 'Perinthalmanna, Kerala',
+    name: null,
+    location: null,
     mapButtonLabel: 'View on Map',
-    mapUrl:
-      'https://www.google.com/maps/search/?api=1&query=Grand+Crescent+Convention+Centre+Perinthalmanna+Kerala',
+    mapUrl: null,
   },
 
   parents: {

@@ -158,7 +158,6 @@ export default function App() {
   };
 
   const headerIsDark = DARK_SCREEN_INDICES.has(headerScreen);
-  const mobileStoryTop = headerScreen === 9;
 
   const sections = [
     { id: 'cover', overflowClass: 'overflow-hidden', render: () => <Cover onNext={handleTapCover} /> },
@@ -209,13 +208,13 @@ export default function App() {
       <HeaderBar
         isDark={headerIsDark}
         rightDark={headerIsDark}
-        mobileRightDark={mobileStoryTop}
         hideLogo={false}
         isScrolled={isScrolled && headerScreen > 1}
         currentScreen={currentScreen}
         onNavigate={goToScreen}
         musicEnabled={musicEnabled}
         onToggleMusic={handleToggleMusic}
+        menuOpen={menuOpen}
         onOpenMenu={() => { setMenuLoaded(true); setMenuOpen(true); }}
       />
 

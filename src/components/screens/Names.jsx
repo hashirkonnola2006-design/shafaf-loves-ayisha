@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { INVITATION_CONFIG } from '../../config';
+import { formatEventDetails } from '../../utils/eventDetails';
 
 /**
  * Tactile letterpress-embossed Mughal/Islamic cusped ogee arch:
@@ -133,7 +134,9 @@ function MughalCuspedArch({ prefersReducedMotion }) {
  */
 export function Names() {
   const prefersReducedMotion = useReducedMotion();
-  const { couple, screens } = INVITATION_CONFIG;
+  const { couple, screens, eventDateISO, venue } = INVITATION_CONFIG;
+  const event = formatEventDetails(eventDateISO);
+  const shortVenue = venue.name?.replace(/\s+/g, ' ');
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
@@ -216,6 +219,10 @@ export function Names() {
             {couple.brideName}
           </motion.h2>
         </div>
+        <p className="mt-6 lg:mt-8 max-w-[275px] sm:max-w-none font-serif-display text-[17px] md:text-[20px] leading-snug text-[#5a0f1e]">
+          {event ? <time dateTime={eventDateISO}>{event.shortDate} &middot; {event.time}</time> : 'Nikah details to be announced'}
+          {shortVenue && <span> &middot; {shortVenue}</span>}
+        </p>
       </div>
 
       {/* Bottom-left soft diagonal window leaf shadow (~8% opacity) */}

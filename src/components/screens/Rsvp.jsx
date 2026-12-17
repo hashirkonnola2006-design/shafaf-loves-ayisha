@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Check } from 'lucide-react';
 import { INVITATION_CONFIG } from '../../config';
@@ -14,12 +14,65 @@ import { rsvpService } from '../../services/wishesService';
 export function Rsvp() {
   const prefersReducedMotion = useReducedMotion();
   const { screens } = INVITATION_CONFIG;
-  const [choice, setChoice] = useState(() => rsvpService.get());
+  const [receipt, setReceipt] = useState(() => rsvpService.get());
+  const [name, setName] = useState(receipt?.name || '');
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+  const inFlight = useRef(false);
+  const choice = receipt?.status;
 
-  const handleSelect = (status) => {
-    setChoice(status);
-    rsvpService.set(status);
+  const handleSelect = async (status) => {
+    if (inFlight.current) return;
+    const guest = name.trim();
+    if (!guest) {
+      setError('Enter your name before choosing a response.');
+      return;
+    }
+    inFlight.current = true;
+    setSaving(true);
+    setError('');
+    try {
+      setReceipt(await rsvpService.set(status, guest));
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      inFlight.current = false;
+      setSaving(false);
+    }
   };
+
+  const nameField = (
+    <label className="mt-6 block w-full max-w-[305px] text-left text-[#4E0E1A]">
+      <span className="block text-[16px]">Your name <span className="text-[14px]">? visible only to the hosts</span></span>
+      <input
+        autoComplete="name"
+        maxLength={80}
+        value={name}
+        disabled={saving}
+        onChange={(event) => { setName(event.target.value); setError(''); }}
+        className="mt-1 min-h-[44px] w-full rounded-lg border border-[#52141E]/45 bg-[#FAF4EF]/35 px-3 text-[16px] outline-none focus:border-[#52141E] focus:ring-1 focus:ring-[#52141E]"
+      />
+    </label>
+  );
+
+  const anotherGuest = choice && !saving && !error && (
+    <button type="button"
+      onClick={() => {
+        rsvpService.startAnother();
+        setReceipt(null);
+        setName('');
+      }}
+      className="mt-3 min-h-[34px] text-[15px] text-[#4E0E1A] underline underline-offset-2"
+    >
+      RSVP for another guest
+    </button>
+  );
+
+  const submissionState = (saving || error) && (
+    <p className="mt-3 text-[16px] text-[#4E0E1A]" role={error ? 'alert' : 'status'}>
+      {error || 'Sending your RSVP?'}
+    </p>
+  );
 
   const isYes = choice === 'yes';
   const isNo = choice === 'no';
@@ -46,12 +99,14 @@ export function Rsvp() {
           {screens.rsvp.question}
         </p>
 
-        <div className="mt-10 md:mt-11 w-full max-w-[305px] md:max-w-[540px] flex flex-col md:flex-row gap-4 md:gap-5">
+        {nameField}
+        <div className="mt-4 w-full max-w-[305px] md:max-w-[540px] flex flex-col md:flex-row gap-4 md:gap-5">
           <button
             type="button"
+            disabled={saving}
             onClick={() => handleSelect('yes')}
             aria-pressed={isYes}
-            className={`w-full py-3 px-6 rounded-full font-serif-display text-[18.5px] tracking-[0.02em] inline-flex items-center justify-center gap-3 transition-all active:scale-[0.98] ${
+            className={`w-full py-3 px-6 rounded-full font-serif-display text-[18.5px] tracking-[0.02em] inline-flex items-center justify-center gap-3 transition-all disabled:opacity-65 active:scale-[0.98] ${
               isYes
                 ? 'bg-[#52141E] text-[#F3E9E0] ring-2 ring-[#C9A97E] ring-offset-2 ring-offset-[#EFE4DA] shadow-[0_8px_18px_rgba(63,11,22,0.28)]'
                 : 'bg-[#52141E] hover:bg-[#661826] text-[#F3E9E0] shadow-[0_6px_14px_rgba(63,11,22,0.18)]'
@@ -63,9 +118,10 @@ export function Rsvp() {
 
           <button
             type="button"
+            disabled={saving}
             onClick={() => handleSelect('no')}
             aria-pressed={isNo}
-            className={`w-full py-3 px-6 rounded-full font-serif-display text-[18.5px] tracking-[0.02em] inline-flex items-center justify-center gap-2.5 transition-all active:scale-[0.98] ${
+            className={`w-full py-3 px-6 rounded-full font-serif-display text-[18.5px] tracking-[0.02em] inline-flex items-center justify-center gap-2.5 transition-all disabled:opacity-65 active:scale-[0.98] ${
               isNo
                 ? 'bg-[#52141E]/12 border-[1.5px] border-[#52141E] text-[#4E0E1A] ring-2 ring-[#6B1626]/25 ring-offset-2 ring-offset-[#EFE4DA]'
                 : 'border-[1.2px] border-[#52141E]/85 bg-[#FAF4EF]/15 hover:bg-[#52141E]/6 text-[#4E0E1A]'
@@ -76,10 +132,12 @@ export function Rsvp() {
           </button>
         </div>
 
+        {submissionState}
         <AnimatePresence mode="wait">
-          {choice && (
+          {choice && !saving && !error && (
             <motion.p
               key={choice}
+              role="status"
               initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
@@ -90,6 +148,7 @@ export function Rsvp() {
             </motion.p>
           )}
         </AnimatePresence>
+        {anotherGuest}
       </motion.div>
 
       <img
@@ -168,12 +227,14 @@ export function Rsvp() {
         </p>
 
         {/* Sleek Side-by-Side Pills */}
-        <div className="mt-10 flex items-center justify-center gap-5">
+        {nameField}
+        <div className="mt-4 flex items-center justify-center gap-5">
           <button
             type="button"
+            disabled={saving}
             onClick={() => handleSelect('yes')}
             aria-pressed={isYes}
-            className={`w-[clamp(220px,18vw,280px)] py-3.5 px-7 rounded-full font-serif-display text-[clamp(17px,1.3vw,20px)] tracking-[0.02em] inline-flex items-center justify-center gap-3 transition-all active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5a0f1e] focus-visible:outline-offset-[3px] ${
+            className={`w-[clamp(220px,18vw,280px)] py-3.5 px-7 rounded-full font-serif-display text-[clamp(17px,1.3vw,20px)] tracking-[0.02em] inline-flex items-center justify-center gap-3 transition-all disabled:opacity-65 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5a0f1e] focus-visible:outline-offset-[3px] ${
               isYes
                 ? 'bg-[#52141E] text-[#F3E9E0] shadow-[0_8px_20px_rgba(63,11,22,0.26)]'
                 : 'bg-[#52141E]/95 hover:bg-[#52141E] text-[#F3E9E0] shadow-[0_6px_16px_rgba(63,11,22,0.18)]'
@@ -185,9 +246,10 @@ export function Rsvp() {
 
           <button
             type="button"
+            disabled={saving}
             onClick={() => handleSelect('no')}
             aria-pressed={isNo}
-            className={`w-[clamp(220px,18vw,280px)] py-3.5 px-7 rounded-full font-serif-display text-[clamp(17px,1.3vw,20px)] tracking-[0.02em] inline-flex items-center justify-center gap-2.5 transition-all active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5a0f1e] focus-visible:outline-offset-[3px] ${
+            className={`w-[clamp(220px,18vw,280px)] py-3.5 px-7 rounded-full font-serif-display text-[clamp(17px,1.3vw,20px)] tracking-[0.02em] inline-flex items-center justify-center gap-2.5 transition-all disabled:opacity-65 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5a0f1e] focus-visible:outline-offset-[3px] ${
               isNo
                 ? 'bg-[#52141E]/12 border-[1.4px] border-[#52141E] text-[#4E0E1A]'
                 : 'border-[1.2px] border-[#52141E]/80 bg-transparent hover:bg-[#52141E]/[0.06] text-[#4E0E1A]'
@@ -199,10 +261,12 @@ export function Rsvp() {
         </div>
 
         {/* Italic Confirmation Note */}
+        {submissionState}
         <AnimatePresence mode="wait">
-          {choice && (
+          {choice && !saving && !error && (
             <motion.p
               key={choice}
+              role="status"
               initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
@@ -213,6 +277,7 @@ export function Rsvp() {
             </motion.p>
           )}
         </AnimatePresence>
+        {anotherGuest}
       </motion.div>
     </section>
   );

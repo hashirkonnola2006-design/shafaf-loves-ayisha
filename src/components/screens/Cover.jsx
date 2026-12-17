@@ -18,8 +18,7 @@ export function Cover({ onNext }) {
         <span className="opening-cover__rule" aria-hidden="true" />
       </span>
       <span className="opening-cover__prompt">
-        <ChevronUp size={19} strokeWidth={1.35} aria-hidden="true" />
-        {screens.cover.tapPrompt}
+        <span className="opening-cover__cta"><ChevronUp size={17} strokeWidth={1.5} aria-hidden="true" /> {screens.cover.tapPrompt}</span>
       </span>
     </button>
   );

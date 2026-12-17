@@ -1,38 +1,10 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { INVITATION_CONFIG } from '../../config';
-
-const DEMO_DURATION_MS =
-  ((87 * 24 + 12) * 60 * 60 + 34 * 60 + 56) * 1000;
+import { countdownState, eventTimestamp } from '../../utils/eventDetails';
 
 const COUNTDOWN_LANDSCAPE_LQIP =
   'data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAACQBQCdASooABcAPtFipk0oJiOiKqoBABoJZwCzgB8mOAVzWn4D8G2FetDlaA7DweBaqx9DYAD+7vlIXjh8bh6ZoSo2hyv7+B+sR/ZPWdnHvstrBUDs85jX95idJ05VruAorxBFKqS0oGiDa6+Us1UHWC7Jpo9PRBHN1TEqC8AAAA==';
-
-function resolveTargetTimestamp(isoString, demoWhenPast) {
-  const configured = new Date(isoString).getTime();
-  if (!Number.isNaN(configured) && configured > Date.now()) {
-    return configured;
-  }
-  if (demoWhenPast) {
-    return Date.now() + DEMO_DURATION_MS;
-  }
-  return configured;
-}
-
-function getRemainingTime(targetMs) {
-  const diff = Math.max(0, targetMs - Date.now());
-  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((diff / (1000 * 60)) % 60);
-  const seconds = Math.floor((diff / 1000) % 60);
-
-  return {
-    days: String(days).padStart(2, '0'),
-    hours: String(hours).padStart(2, '0'),
-    minutes: String(minutes).padStart(2, '0'),
-    seconds: String(seconds).padStart(2, '0'),
-  };
-}
 
 /**
  * Screen 7: Live ticking Countdown.
@@ -44,22 +16,25 @@ function getRemainingTime(targetMs) {
 export function Countdown({ active = true }) {
   const prefersReducedMotion = useReducedMotion();
   const [desktopImgLoaded, setDesktopImgLoaded] = useState(false);
-  const { eventDateISO, countdownDemoWhenPast, screens } = INVITATION_CONFIG;
+  const { eventDateISO, screens } = INVITATION_CONFIG;
 
-  const targetMs = useMemo(
-    () => resolveTargetTimestamp(eventDateISO, countdownDemoWhenPast),
-    [eventDateISO, countdownDemoWhenPast]
-  );
-
-  const [timeLeft, setTimeLeft] = useState(() => getRemainingTime(targetMs));
+  const targetMs = eventTimestamp(eventDateISO);
+  const [clock, setClock] = useState(() => countdownState(eventDateISO));
 
   useEffect(() => {
-    if (!active) return undefined;
-    const tick = () => setTimeLeft(getRemainingTime(targetMs));
+    if (!active || targetMs === null) return undefined;
+    let timer;
+    const tick = () => {
+      const next = countdownState(eventDateISO);
+      setClock(next);
+      if (next.status === 'running') timer = setTimeout(tick, Math.min(1000, Math.max(1, targetMs - Date.now())));
+    };
     tick();
-    const interval = setInterval(tick, 1000);
-    return () => clearInterval(interval);
-  }, [active, targetMs]);
+    return () => clearTimeout(timer);
+  }, [active, eventDateISO, targetMs]);
+
+  const timeLeft = clock.remaining ?? {};
+  const fallback = clock.status === 'pending' ? 'Countdown begins once the Nikah date is confirmed.' : 'Alhamdulillah, the Nikah time has arrived.';
 
   const boxes = [
     { key: 'days', value: timeLeft.days, label: screens.countdown.labels.days },
@@ -127,7 +102,7 @@ export function Countdown({ active = true }) {
             Until we gather in joy and barakah, inshaAllah
           </p>
 
-          <div className="grid grid-cols-4 md:grid-cols-2 gap-3 md:gap-4 w-full max-w-[340px] md:max-w-[360px] mt-10 md:mt-8">
+          {clock.status === 'running' ? <div className="grid grid-cols-4 md:grid-cols-2 gap-3 md:gap-4 w-full max-w-[340px] md:max-w-[360px] mt-10 md:mt-8">
             {boxes.map((box) => (
               <div
                 key={box.key}
@@ -158,7 +133,7 @@ export function Countdown({ active = true }) {
                 </span>
               </div>
             ))}
-          </div>
+          </div> : <p className="mt-6 px-4 text-center font-serif-display text-xl text-[#5a0f1e]">{fallback}</p>}
         </motion.div>
 
         <motion.div
@@ -237,7 +212,7 @@ export function Countdown({ active = true }) {
         </p>
 
         {/* Four Open Ticking Cormorant Garamond Units */}
-        <div className="grid grid-cols-4 gap-[clamp(28px,3.2vw,54px)] mt-[clamp(26px,4.5dvh,48px)]">
+        {clock.status === 'running' ? <div className="grid grid-cols-4 gap-[clamp(28px,3.2vw,54px)] mt-[clamp(26px,4.5dvh,48px)]">
           {boxes.map((box) => (
             <div key={box.key} className="flex flex-col items-center justify-center">
               <div className="relative h-[clamp(52px,4.6vw,76px)] flex items-center justify-center overflow-hidden">
@@ -263,7 +238,7 @@ export function Countdown({ active = true }) {
               </span>
             </div>
           ))}
-        </div>
+        </div> : <p className="mt-6 px-4 text-center font-serif-display text-xl text-[#5a0f1e]">{fallback}</p>}
       </motion.div>
     </section>
   );

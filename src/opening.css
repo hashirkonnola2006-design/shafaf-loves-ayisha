@@ -123,3 +123,11 @@
   .invitation-drawer { animation: invitation-drawer-in .23s ease-out both; }
 }
 @keyframes invitation-drawer-in { from { opacity: 0; transform: translateX(16px); } }
+
+.opening-cover__cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 21px; border: 1px solid #ebd2bd9c; border-radius: 999px;
+  background: #2d1015ab; color: #f7e9dd;
+}
+.opening-cover:focus-visible .opening-cover__cta,
+.opening-cover:hover .opening-cover__cta { background: #51232b; border-color: #f7e9dd; }

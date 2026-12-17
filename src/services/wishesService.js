@@ -1,74 +1,82 @@
-import { INVITATION_CONFIG } from '../config';
+const RSVP_ID = 'sa_invitation_rsvp_id';
+const RSVP_RECEIPT = 'sa_invitation_rsvp_receipt';
+const LIKES_KEY = 'sa_invitation_wish_likes';
 
-const STORAGE_KEY = 'sa_wedding_wishes_v1';
-const RSVP_STORAGE_KEY = 'sa_wedding_rsvp_v1';
+function load(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+}
 
-/**
- * Clean persistence layer for Guest Wishes.
- * Uses localStorage by default; swap implementation here for Firebase / Supabase.
- */
+function save(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* Optional device storage only. */ }
+}
+
+export function makeSubmissionId() {
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6] & 15) | 64;
+  bytes[8] = (bytes[8] & 63) | 128;
+  const text = Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+  return [text.slice(0, 8), text.slice(8, 12), text.slice(12, 16), text.slice(16, 20), text.slice(20)].join('-');
+}
+
+async function guestRequest(body) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12500);
+  let response;
+  try {
+    response = await fetch('/api/guest', {
+      signal: controller.signal,
+      ...(body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}),
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || (body && result.saved !== true)) {
+      throw new Error(result.error || 'Could not confirm. Please try again.');
+    }
+    return result;
+  } catch (error) {
+    if (error.name === 'AbortError' || error instanceof TypeError) {
+      throw new Error('Connection interrupted. Please try again.');
+    }
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export const wishesService = {
   async list() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          return parsed;
-        }
-      }
-    } catch {
-      // Ignore storage errors and fall back to defaults
-    }
-    return INVITATION_CONFIG.screens.wishes.defaultWishes;
+    const { wishes } = await guestRequest();
+    if (!Array.isArray(wishes)) throw new Error('Could not load wishes.');
+    const likes = load(LIKES_KEY, {});
+    return wishes.map((wish) => ({
+      ...wish, liked: likes[wish.id] === true,
+    }));
   },
-
-  async add({ name, message }) {
-    const existing = await this.list();
-    const newWish = {
-      id: `wish-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-      name: name?.trim() || 'Guest',
-      message: message.trim(),
-      liked: false,
-      createdAt: new Date().toISOString(),
-    };
-    const updated = [newWish, ...existing];
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-    } catch {
-      // Ignore storage quota errors
-    }
-    return updated;
+  async add({ id, name, message }) {
+    await guestRequest({ kind: 'wish', id, name, message });
   },
-
-  async toggleLike(id) {
-    const existing = await this.list();
-    const updated = existing.map((w) =>
-      w.id === id ? { ...w, liked: !w.liked } : w
-    );
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-    } catch {
-      // Ignore storage quota errors
-    }
-    return updated;
+  toggleLike(id, current) {
+    const likes = load(LIKES_KEY, {});
+    const liked = !current;
+    save(LIKES_KEY, { ...likes, [id]: liked });
+    return liked;
   },
 };
 
+let pageId;
 export const rsvpService = {
-  get() {
-    try {
-      return localStorage.getItem(RSVP_STORAGE_KEY);
-    } catch {
-      return null;
-    }
+  get() { return load(RSVP_RECEIPT, null); },
+  startAnother() {
+    pageId = makeSubmissionId();
+    save(RSVP_ID, pageId);
+    save(RSVP_RECEIPT, null);
   },
-  set(status) {
-    try {
-      localStorage.setItem(RSVP_STORAGE_KEY, status);
-    } catch {
-      // Ignore storage errors
-    }
-    return status;
+  async set(status, name) {
+    pageId = pageId || load(RSVP_ID, null) || makeSubmissionId();
+    save(RSVP_ID, pageId);
+    const result = await guestRequest({ kind: 'rsvp', id: pageId, name, status });
+    if (result.status !== status) throw new Error('Your RSVP was not confirmed. Please try again.');
+    const receipt = { status, name };
+    save(RSVP_RECEIPT, receipt);
+    return receipt;
   },
 };
