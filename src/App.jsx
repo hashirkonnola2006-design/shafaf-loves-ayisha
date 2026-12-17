@@ -166,6 +166,8 @@ export default function App() {
 
   const headerIsDark = DARK_SCREEN_INDICES.has(headerScreen);
 
+  // Same-paper sections share the existing ivory backdrop. Only draw a divider
+  // where the adjoining artwork changes at that breakpoint.
   const sections = [
     { id: 'cover', overflowClass: 'overflow-hidden', render: () => <Cover onNext={handleTapCover} /> },
     {
@@ -178,16 +180,16 @@ export default function App() {
         />
       ),
     },
-    { id: 'bismillah', overflowClass: 'overflow-hidden z-[3]', render: () => <Bismillah /> },
+    { id: 'bismillah', divider: 'block', overflowClass: 'overflow-hidden z-[3]', render: () => <Bismillah /> },
     { id: 'names', overflowClass: 'overflow-hidden z-[5]', render: () => <Names /> },
     { id: 'parents', overflowClass: 'overflow-hidden z-[4]', render: () => <Parents /> },
-    { id: 'nikah', overflowClass: 'overflow-hidden z-[2]', render: () => <Nikah /> },
-    { id: 'countdown', overflowClass: 'overflow-hidden z-[2]', render: () => <Countdown active={Math.abs(currentScreen - 6) <= 1} /> },
-    { id: 'wishes', overflowClass: 'overflow-hidden z-[4]', render: () => <Wishes /> },
+    { id: 'nikah', divider: 'hidden lg:block', overflowClass: 'overflow-hidden z-[2]', render: () => <Nikah /> },
+    { id: 'countdown', divider: 'block md:hidden lg:block', overflowClass: 'overflow-hidden z-[2]', render: () => <Countdown active={Math.abs(currentScreen - 6) <= 1} /> },
+    { id: 'wishes', divider: 'block md:hidden lg:block', overflowClass: 'overflow-hidden z-[4]', render: () => <Wishes /> },
     { id: 'rsvp', overflowClass: 'overflow-hidden z-[4]', render: () => <Rsvp /> },
-    { id: 'story', overflowClass: 'overflow-hidden z-[2]', render: () => <Story /> },
-    { id: 'dua', overflowClass: 'overflow-hidden z-[3]', render: () => <Dua /> },
-    { id: 'thankyou', overflowClass: 'overflow-hidden z-[5]', render: () => <ThankYou /> },
+    { id: 'story', divider: 'block md:hidden', overflowClass: 'overflow-hidden z-[2]', render: () => <Story /> },
+    { id: 'dua', divider: 'block md:hidden', overflowClass: 'overflow-hidden z-[3]', render: () => <Dua /> },
+    { id: 'thankyou', divider: 'block', overflowClass: 'overflow-hidden z-[5]', render: () => <ThankYou /> },
   ];
 
   const renderSection = (section, idx) => (
@@ -200,8 +202,12 @@ export default function App() {
       }}
       className={`relative w-full shrink-0 ${section.id === 'wishes' ? 'h-auto min-h-[660px] supports-[height:100dvh]:min-h-[max(660px,100dvh)]' : 'h-screen supports-[height:100dvh]:h-[100dvh]'} ${idx > 1 ? 'min-h-[660px]' : ''} ${section.overflowClass}`}
     >
-      {idx > 1 && (
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-[#8a6556]/30" />
+      {section.divider && (
+        <div
+          aria-hidden="true"
+          data-section-divider
+          className={`pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-[#8a6556]/30 ${section.divider}`}
+        />
       )}
       {readyScreens.has(idx) && <Suspense fallback={null}>{section.render()}</Suspense>}
     </div>
