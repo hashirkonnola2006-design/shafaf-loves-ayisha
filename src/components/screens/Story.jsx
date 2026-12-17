@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Play, X } from 'lucide-react';
@@ -17,6 +17,43 @@ export function Story() {
   const [imgLoaded, setImgLoaded] = useState(false);
   const [videoError, setVideoError] = useState(false);
   const { couple, screens } = INVITATION_CONFIG;
+  const opener = useRef(null);
+  const closeButton = useRef(null);
+  const panel = useRef(null);
+
+  const openVideo = (event) => {
+    opener.current = event.currentTarget;
+    setVideoError(false);
+    setModalOpen(true);
+  };
+
+  useEffect(() => {
+    if (!modalOpen) return undefined;
+    closeButton.current?.focus({ preventScroll: true });
+    const keyboard = (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setModalOpen(false);
+        return;
+      }
+      const controls = panel.current?.querySelectorAll('button, video[controls]');
+      if (event.key !== 'Tab' || !controls?.length) return;
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener('keydown', keyboard);
+    return () => {
+      document.removeEventListener('keydown', keyboard);
+      opener.current?.focus({ preventScroll: true });
+    };
+  }, [modalOpen]);
 
   return (
     <section className="relative w-full h-full flex flex-col items-center justify-center bg-transparent overflow-hidden select-none">
@@ -64,10 +101,7 @@ export function Story() {
       >
         <button
           type="button"
-          onClick={() => {
-            setVideoError(false);
-            setModalOpen(true);
-          }}
+          onClick={openVideo}
           aria-label="Play Our Story video"
           className="w-[50px] h-[50px] rounded-full bg-white/18 backdrop-blur-md border border-[#F3E9E0]/80 flex items-center justify-center text-[#F3E9E0] shadow-[0_8px_24px_rgba(0,0,0,0.28)] hover:scale-105 hover:bg-white/25 active:scale-95 transition-all"
         >
@@ -112,10 +146,7 @@ export function Story() {
 
           <button
             type="button"
-            onClick={() => {
-              setVideoError(false);
-              setModalOpen(true);
-            }}
+            onClick={openVideo}
             className="mt-8 px-7 py-3 rounded-full bg-[#5A1220] hover:bg-[#6B1626] text-[#F3E9E0] font-serif-display text-[17.5px] tracking-[0.04em] inline-flex items-center gap-3 shadow-[0_8px_20px_rgba(63,11,22,0.22)] active:scale-[0.98] transition-all"
           >
             <Play className="w-4 h-4 fill-[#F3E9E0] text-[#F3E9E0]" />
@@ -152,10 +183,7 @@ export function Story() {
           />
           <button
             type="button"
-            onClick={() => {
-              setVideoError(false);
-              setModalOpen(true);
-            }}
+            onClick={openVideo}
             aria-label="Play Our Story video"
             className="absolute bottom-14 left-1/2 -translate-x-1/2 w-[58px] h-[58px] rounded-full bg-white/22 backdrop-blur-md border border-[#F3E9E0]/85 flex items-center justify-center text-[#F3E9E0] shadow-[0_8px_24px_rgba(0,0,0,0.3)] hover:scale-105 hover:bg-white/30 active:scale-95 transition-all"
           >
@@ -181,12 +209,17 @@ export function Story() {
                   animate={{ scale: 1, opacity: 1 }}
                   exit={prefersReducedMotion ? { opacity: 0 } : { scale: 0.94, opacity: 0 }}
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  ref={panel}
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label="Our Story video"
                   onClick={(e) => e.stopPropagation()}
                   className="relative w-full md:max-w-[660px] rounded-[16px] overflow-hidden bg-[#26070E] border border-[#C9A97E]/30 shadow-2xl"
                 >
                   <button
                     type="button"
                     onClick={() => setModalOpen(false)}
+                    ref={closeButton}
                     aria-label="Close video"
                     className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-black/60 text-[#F3E9E0] flex items-center justify-center hover:bg-black/80 transition-colors"
                   >
@@ -206,6 +239,7 @@ export function Story() {
                       src={screens.story.videoSrc}
                       poster={screens.story.posterSrc}
                       controls
+                      tabIndex={0}
                       autoPlay
                       playsInline
                       onError={() => setVideoError(true)}

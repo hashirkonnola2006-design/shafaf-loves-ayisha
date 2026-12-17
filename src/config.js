@@ -12,14 +12,17 @@ export const INVITATION_CONFIG = {
     connector: '&',
   },
 
-  // Leave unset until the hosts confirm the date and time. A configured ISO date must include its offset.
-  eventDateISO: null,
+  // Leave template mode on for samples. For a real invite, set it to false,
+  // replace the event details below, and configure server-only guest storage.
+  templateMode: true,
+  eventDateISO: '2026-02-28T11:00:00+05:30',
 
   venue: {
-    name: null,
-    location: null,
+    name: 'Grand Crescent\nConvention Centre',
+    location: 'Perinthalmanna, Kerala',
     mapButtonLabel: 'View on Map',
-    mapUrl: null,
+    mapUrl:
+      'https://www.google.com/maps/search/?api=1&query=Grand+Crescent+Convention+Centre+Perinthalmanna+Kerala',
   },
 
   parents: {

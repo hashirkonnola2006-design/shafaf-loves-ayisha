@@ -13,7 +13,7 @@ import { rsvpService } from '../../services/wishesService';
  */
 export function Rsvp() {
   const prefersReducedMotion = useReducedMotion();
-  const { screens } = INVITATION_CONFIG;
+  const { screens, templateMode } = INVITATION_CONFIG;
   const [receipt, setReceipt] = useState(() => rsvpService.get());
   const [name, setName] = useState(receipt?.name || '');
   const [saving, setSaving] = useState(false);
@@ -43,7 +43,7 @@ export function Rsvp() {
 
   const nameField = (
     <label className="mt-6 block w-full max-w-[305px] text-left text-[#4E0E1A]">
-      <span className="block text-[16px]">Your name <span className="text-[14px]">? visible only to the hosts</span></span>
+      <span className="block text-[16px]">Your name <span className="text-[14px]">{templateMode ? " (demo only)" : " (visible only to the hosts)"}</span></span>
       <input
         autoComplete="name"
         maxLength={80}
@@ -70,7 +70,7 @@ export function Rsvp() {
 
   const submissionState = (saving || error) && (
     <p className="mt-3 text-[16px] text-[#4E0E1A]" role={error ? 'alert' : 'status'}>
-      {error || 'Sending your RSVP?'}
+      {error || (templateMode ? 'Previewing your RSVP...' : 'Sending your RSVP...')}
     </p>
   );
 
@@ -144,7 +144,7 @@ export function Rsvp() {
               transition={{ duration: 0.3 }}
               className="mt-4 md:mt-6 font-serif-display italic text-[14.5px] md:text-[17px] text-[#4E0E1A]/90 max-w-[260px] md:max-w-[440px]"
             >
-              {isYes ? screens.rsvp.yesConfirmation : screens.rsvp.noConfirmation}
+              {templateMode ? (isYes ? "Demo: Yes. Nothing was sent." : "Demo: No. Nothing was sent.") : (isYes ? screens.rsvp.yesConfirmation : screens.rsvp.noConfirmation)}
             </motion.p>
           )}
         </AnimatePresence>
@@ -273,7 +273,7 @@ export function Rsvp() {
               transition={{ duration: 0.3 }}
               className="mt-7 font-serif-display italic text-[clamp(16px,1.3vw,20px)] text-[#5a0f1e]/90 whitespace-nowrap"
             >
-              {isYes ? screens.rsvp.yesConfirmation : screens.rsvp.noConfirmation}
+              {templateMode ? (isYes ? "Demo: Yes. Nothing was sent." : "Demo: No. Nothing was sent.") : (isYes ? screens.rsvp.yesConfirmation : screens.rsvp.noConfirmation)}
             </motion.p>
           )}
         </AnimatePresence>

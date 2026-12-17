@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { INVITATION_CONFIG } from '../../config';
-import { countdownState, eventTimestamp } from '../../utils/eventDetails';
+import { countdownFromTimestamp, eventTimestamp, TEMPLATE_COUNTDOWN_MS } from '../../utils/eventDetails';
 
 const COUNTDOWN_LANDSCAPE_LQIP =
   'data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAACQBQCdASooABcAPtFipk0oJiOiKqoBABoJZwCzgB8mOAVzWn4D8G2FetDlaA7DweBaqx9DYAD+7vlIXjh8bh6ZoSo2hyv7+B+sR/ZPWdnHvstrBUDs85jX95idJ05VruAorxBFKqS0oGiDa6+Us1UHWC7Jpo9PRBHN1TEqC8AAAA==';
@@ -16,22 +16,22 @@ const COUNTDOWN_LANDSCAPE_LQIP =
 export function Countdown({ active = true }) {
   const prefersReducedMotion = useReducedMotion();
   const [desktopImgLoaded, setDesktopImgLoaded] = useState(false);
-  const { eventDateISO, screens } = INVITATION_CONFIG;
+  const { eventDateISO, screens, templateMode } = INVITATION_CONFIG;
 
-  const targetMs = eventTimestamp(eventDateISO);
-  const [clock, setClock] = useState(() => countdownState(eventDateISO));
+  const [targetMs] = useState(() => templateMode ? Date.now() + TEMPLATE_COUNTDOWN_MS : eventTimestamp(eventDateISO));
+  const [clock, setClock] = useState(() => countdownFromTimestamp(targetMs));
 
   useEffect(() => {
     if (!active || targetMs === null) return undefined;
     let timer;
     const tick = () => {
-      const next = countdownState(eventDateISO);
+      const next = countdownFromTimestamp(targetMs);
       setClock(next);
       if (next.status === 'running') timer = setTimeout(tick, Math.min(1000, Math.max(1, targetMs - Date.now())));
     };
     tick();
     return () => clearTimeout(timer);
-  }, [active, eventDateISO, targetMs]);
+  }, [active, targetMs]);
 
   const timeLeft = clock.remaining ?? {};
   const fallback = clock.status === 'pending' ? 'Countdown begins once the Nikah date is confirmed.' : 'Alhamdulillah, the Nikah time has arrived.';
@@ -95,11 +95,11 @@ export function Countdown({ active = true }) {
           className="flex flex-col items-center text-center w-full px-6 md:px-0"
         >
           <h2 className="font-serif-display text-[32px] md:text-[38px] font-normal tracking-[0.02em] text-[#4E0E1A]">
-            {screens.countdown.title}
+            {templateMode ? 'Sample Countdown' : screens.countdown.title}
           </h2>
 
-          <p className="hidden md:block mt-2 font-serif-display italic text-[18px] text-[#8A6F6A]">
-            Until we gather in joy and barakah, inshaAllah
+          <p className={`mt-2 font-serif-display italic text-[18px] text-[#8A6F6A] ${templateMode ? '' : 'hidden md:block'}`}>
+            {templateMode ? 'A preview timer, not the event date shown.' : 'Until we gather in joy and barakah, inshaAllah'}
           </p>
 
           {clock.status === 'running' ? <div className="grid grid-cols-4 md:grid-cols-2 gap-3 md:gap-4 w-full max-w-[340px] md:max-w-[360px] mt-10 md:mt-8">
@@ -204,11 +204,11 @@ export function Countdown({ active = true }) {
         className="hidden lg:flex absolute left-[33%] -translate-x-1/2 top-[clamp(165px,30dvh,315px)] z-10 flex-col items-center text-center"
       >
         <h2 className="font-serif-display font-medium text-[clamp(42px,3.6vw,60px)] tracking-[0.01em] text-[#5a0f1e] leading-none whitespace-nowrap">
-          {screens.countdown.title}
+          {templateMode ? 'Sample Countdown' : screens.countdown.title}
         </h2>
 
         <p className="mt-3 font-serif-display italic text-[clamp(18px,1.5vw,25px)] text-[#5a0f1e]/85 whitespace-nowrap">
-          Until we gather in joy and barakah, inshaAllah
+          {templateMode ? 'A preview timer, not the event date shown.' : 'Until we gather in joy and barakah, inshaAllah'}
         </p>
 
         {/* Four Open Ticking Cormorant Garamond Units */}

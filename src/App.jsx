@@ -102,7 +102,14 @@ export default function App() {
     };
     measure();
     window.addEventListener('resize', measure);
+    // The Wishes card can grow with long messages, form feedback, or larger text.
+    let observer;
+    if (typeof ResizeObserver !== 'undefined' && sectionRefs.current[7]) {
+      observer = new ResizeObserver(measure);
+      observer.observe(sectionRefs.current[7]);
+    }
     return () => {
+      observer?.disconnect();
       window.removeEventListener('resize', measure);
       if (rafRef.current !== null) window.cancelAnimationFrame(rafRef.current);
     };
@@ -191,7 +198,7 @@ export default function App() {
       ref={(el) => {
         sectionRefs.current[idx] = el;
       }}
-      className={`relative w-full h-screen supports-[height:100dvh]:h-[100dvh] shrink-0 ${idx > 1 ? 'min-h-[660px]' : ''} ${section.overflowClass}`}
+      className={`relative w-full shrink-0 ${section.id === 'wishes' ? 'h-auto min-h-[660px] supports-[height:100dvh]:min-h-[max(660px,100dvh)]' : 'h-screen supports-[height:100dvh]:h-[100dvh]'} ${idx > 1 ? 'min-h-[660px]' : ''} ${section.overflowClass}`}
     >
       {idx > 1 && (
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-[#8a6556]/30" />

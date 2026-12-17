@@ -1,6 +1,11 @@
+import { INVITATION_CONFIG } from '../config.js';
+
 const RSVP_ID = 'sa_invitation_rsvp_id';
 const RSVP_RECEIPT = 'sa_invitation_rsvp_receipt';
 const LIKES_KEY = 'sa_invitation_wish_likes';
+const { templateMode, screens } = INVITATION_CONFIG;
+let demoReceipt = null;
+let demoWishes = [];
 
 function load(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
@@ -44,7 +49,9 @@ async function guestRequest(body) {
 
 export const wishesService = {
   async list() {
-    const { wishes } = await guestRequest();
+    const { wishes } = templateMode
+      ? { wishes: [...demoWishes, ...screens.wishes.defaultWishes] }
+      : await guestRequest();
     if (!Array.isArray(wishes)) throw new Error('Could not load wishes.');
     const likes = load(LIKES_KEY, {});
     return wishes.map((wish) => ({
@@ -52,6 +59,12 @@ export const wishesService = {
     }));
   },
   async add({ id, name, message }) {
+    if (templateMode) {
+      if (!demoWishes.some((wish) => wish.id === id)) {
+        demoWishes = [{ id, name: name || 'Guest', message }, ...demoWishes].slice(0, 20);
+      }
+      return;
+    }
     await guestRequest({ kind: 'wish', id, name, message });
   },
   toggleLike(id, current) {
@@ -64,13 +77,15 @@ export const wishesService = {
 
 let pageId;
 export const rsvpService = {
-  get() { return load(RSVP_RECEIPT, null); },
+  get() { return templateMode ? demoReceipt : load(RSVP_RECEIPT, null); },
   startAnother() {
+    if (templateMode) { demoReceipt = null; return; }
     pageId = makeSubmissionId();
     save(RSVP_ID, pageId);
     save(RSVP_RECEIPT, null);
   },
   async set(status, name) {
+    if (templateMode) { demoReceipt = { status, name }; return demoReceipt; }
     pageId = pageId || load(RSVP_ID, null) || makeSubmissionId();
     save(RSVP_ID, pageId);
     const result = await guestRequest({ kind: 'rsvp', id: pageId, name, status });

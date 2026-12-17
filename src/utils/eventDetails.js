@@ -1,4 +1,5 @@
 export const EVENT_TIME_ZONE = 'Asia/Kolkata';
+export const TEMPLATE_COUNTDOWN_MS = (87 * 86400 + 12 * 3600 + 34 * 60 + 56) * 1000;
 
 const dayFormat = new Intl.DateTimeFormat('en-IN', {
   timeZone: EVENT_TIME_ZONE, weekday: 'short', day: '2-digit', month: 'short', year: 'numeric',
@@ -28,7 +29,10 @@ export function formatEventDetails(iso) {
 }
 
 export function countdownState(iso, now = Date.now()) {
-  const target = eventTimestamp(iso);
+  return countdownFromTimestamp(eventTimestamp(iso), now);
+}
+
+export function countdownFromTimestamp(target, now = Date.now()) {
   if (target === null) return { status: 'pending', remaining: null };
   const realDiff = target - now;
   if (realDiff <= 0) return { status: 'started', remaining: null };

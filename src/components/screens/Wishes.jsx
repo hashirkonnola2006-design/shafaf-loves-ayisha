@@ -35,7 +35,7 @@ function WishesOliveSprig({ className = 'h-[36px] w-auto text-[#8a7a3a]' }) {
  */
 export function Wishes() {
   const prefersReducedMotion = useReducedMotion();
-  const { screens } = INVITATION_CONFIG;
+  const { screens, templateMode } = INVITATION_CONFIG;
 
   const [wishes, setWishes] = useState([]);
   const [message, setMessage] = useState('');
@@ -112,7 +112,8 @@ export function Wishes() {
       setMessage('');
       setGuestName('');
       setIsFocused(false);
-      setFeedback({ text: 'Wish received. It will appear here after the hosts approve it.' });
+      if (templateMode) setWishes(await wishesService.list());
+      setFeedback({ text: templateMode ? 'Sample wish shown below. Nothing was sent.' : 'Wish received. It will appear here after the hosts approve it.' });
     } catch (error) {
       setFeedback({ text: error.message, error: true });
     } finally {
@@ -131,7 +132,7 @@ export function Wishes() {
   const formFeedback = (
     <>
       <p className="mt-2 text-center text-[14px] leading-snug text-[#4E0E1A]/80">
-        Approved wishes and the name you enter may appear on the invitation.
+        {templateMode ? 'Template preview. Sample wishes are only shown on this page and are not sent.' : 'Approved wishes and the name you enter may appear on the invitation.'}
       </p>
       {feedback && <p className="mt-2 text-center text-[16px] text-[#4E0E1A]" role={feedback.error ? 'alert' : 'status'}>{feedback.text}</p>}
     </>
@@ -145,7 +146,7 @@ export function Wishes() {
   const visibleWishes = wishes.slice(0, 3);
 
   return (
-    <section className="relative w-full h-full flex flex-col md:justify-center items-center justify-start pt-[78px] md:pt-10 lg:pt-0 bg-transparent overflow-x-clip overflow-y-visible select-none px-6 md:px-10">
+    <section className="relative w-full min-h-[inherit] flex flex-col md:justify-center items-center justify-start pt-[78px] pb-9 md:pt-10 lg:py-0 bg-transparent overflow-x-clip overflow-y-visible select-none px-6 md:px-10">
 
       {/* ======================================================================= */}
       {/* MOBILE & TABLET (<1024px) LAYOUT — Scrollable Navigation Unlocked       */}
