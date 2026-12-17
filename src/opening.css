@@ -118,3 +118,8 @@
   [data-play="true"] .mail-card { animation: none; transform: translateY(-68%); }
   [data-play="true"] .mail-seal, [data-play="true"] .opening-mail__progress i, .opening-mail__replay[data-ready="true"] { animation-duration: .01ms; animation-delay: 0s; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .invitation-drawer { animation: invitation-drawer-in .23s ease-out both; }
+}
+@keyframes invitation-drawer-in { from { opacity: 0; transform: translateX(16px); } }

@@ -1,14 +1,13 @@
 import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
 import { INVITATION_CONFIG } from './config';
 import { HeaderBar } from './components/common/HeaderBar';
-import { DrawerMenu } from './components/common/DrawerMenu';
 import { CreamPaperBackdrop } from './components/common/CreamPaperBackdrop';
 import './opening.css';
 import { Cover } from './components/screens/Cover';
 import { Envelope } from './components/screens/Envelope';
 import { ambientAudio } from './utils/audioPlayer';
 
+const DrawerMenu = lazy(() => import('./components/common/DrawerMenu').then((m) => ({ default: m.DrawerMenu })));
 const Bismillah = lazy(() => import('./components/screens/Bismillah').then((m) => ({ default: m.Bismillah })));
 const Names = lazy(() => import('./components/screens/Names').then((m) => ({ default: m.Names })));
 const Parents = lazy(() => import('./components/screens/Parents').then((m) => ({ default: m.Parents })));
@@ -24,12 +23,13 @@ const DARK_SCREEN_INDICES = new Set([0, 1, 11]);
 const TOTAL_SCREENS = 12;
 
 export default function App() {
-  const prefersReducedMotion = useReducedMotion();
+
   const [currentScreen, setCurrentScreen] = useState(0);
   const [readyScreens, setReadyScreens] = useState(() => new Set([0, 1]));
   const [headerScreen, setHeaderScreen] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [menuLoaded, setMenuLoaded] = useState(false);
   const [musicEnabled, setMusicEnabled] = useState(
     INVITATION_CONFIG.audio.enabledByDefault
   );
@@ -38,6 +38,8 @@ export default function App() {
   const scrollContainerRef = useRef(null);
   const sectionRefs = useRef([]);
   const rafRef = useRef(null);
+  const geometryRef = useRef(null);
+  const activeIndices = useRef([0, 0, false]);
 
   // Keep section geometry stable; load the current screen and its neighbours only.
   // Keep previously opened screens mounted so wishes and RSVP input are preserved.
@@ -51,39 +53,30 @@ export default function App() {
     });
   }, []);
 
-  // Sync active section & header dark-light contrast as the user scrolls continuously
+  // All section bounds stay stable between resizes. Scrolling reads cached
+  // numbers instead of measuring 12 DOM nodes and scheduling React each frame.
   const syncActiveSection = useCallback(() => {
     const container = scrollContainerRef.current;
-    if (!container) return;
-
-    const vh = container.clientHeight || window.innerHeight;
-    const centerY = vh * 0.5;
-    const topSampleY = 44;
-
-    let bestCenterIdx = 0;
-    let bestCenterDist = Infinity;
-    let topIdx = 0;
-
-    for (let i = 0; i < TOTAL_SCREENS; i++) {
-      const el = sectionRefs.current[i];
-      if (!el) continue;
-      const rect = el.getBoundingClientRect();
-      const mid = rect.top + rect.height * 0.5;
-      const dist = Math.abs(mid - centerY);
-      if (dist < bestCenterDist) {
-        bestCenterDist = dist;
-        bestCenterIdx = i;
-      }
-      if (rect.top <= topSampleY && rect.bottom > topSampleY) {
-        topIdx = i;
-      }
+    const geometry = geometryRef.current;
+    if (!container || !geometry) return;
+    const y = container.scrollTop;
+    const center = y + geometry.viewport / 2;
+    const header = y + 44;
+    const nearest = (position) => {
+      const idx = geometry.ends.findIndex((end) => position < end);
+      return idx === -1 ? TOTAL_SCREENS - 1 : idx;
+    };
+    const visible = nearest(center);
+    const top = nearest(header);
+    const scrolled = y > 28;
+    const previous = activeIndices.current;
+    if (visible !== previous[0]) {
+      loadNearbyScreens(visible);
+      setCurrentScreen(visible);
     }
-
-    loadNearbyScreens(bestCenterIdx);
-    setCurrentScreen((prev) => (prev === bestCenterIdx ? prev : bestCenterIdx));
-    setHeaderScreen((prev) => (prev === topIdx ? prev : topIdx));
-    const scrolledNow = container.scrollTop > 28;
-    setIsScrolled((prev) => (prev === scrolledNow ? prev : scrolledNow));
+    if (top !== previous[1]) setHeaderScreen(top);
+    if (scrolled !== previous[2]) setIsScrolled(scrolled);
+    activeIndices.current = [visible, top, scrolled];
   }, [loadNearbyScreens]);
 
   const handleScroll = useCallback(() => {
@@ -95,16 +88,25 @@ export default function App() {
   }, [syncActiveSection]);
 
   useEffect(() => {
-    syncActiveSection();
-    window.addEventListener('resize', syncActiveSection);
+    const measure = () => {
+      const container = scrollContainerRef.current;
+      if (!container) return;
+      const viewport = container.clientHeight || window.innerHeight;
+      const top = container.getBoundingClientRect().top;
+      const scroll = container.scrollTop;
+      geometryRef.current = {
+        viewport,
+        ends: sectionRefs.current.map((el) => el.getBoundingClientRect().bottom - top + scroll),
+      };
+      syncActiveSection();
+    };
+    measure();
+    window.addEventListener('resize', measure);
     return () => {
-      window.removeEventListener('resize', syncActiveSection);
-      if (rafRef.current !== null) {
-        window.cancelAnimationFrame(rafRef.current);
-      }
+      window.removeEventListener('resize', measure);
+      if (rafRef.current !== null) window.cancelAnimationFrame(rafRef.current);
     };
   }, [syncActiveSection]);
-
   // Close drawer with Escape
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -126,14 +128,14 @@ export default function App() {
         container.scrollTop += targetEl.getBoundingClientRect().top - container.getBoundingClientRect().top;
       } else if (targetEl) {
         targetEl.scrollIntoView({
-          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
           block: 'start',
         });
       }
       loadNearbyScreens(clamped);
       setCurrentScreen(clamped);
     },
-    [prefersReducedMotion, loadNearbyScreens]
+    [loadNearbyScreens]
   );
 
   const handleTapCover = useCallback(() => {
@@ -190,7 +192,7 @@ export default function App() {
       ref={(el) => {
         sectionRefs.current[idx] = el;
       }}
-      className={`relative w-full h-screen supports-[height:100dvh]:h-[100dvh] min-h-[660px] shrink-0 ${section.overflowClass}`}
+      className={`relative w-full h-screen supports-[height:100dvh]:h-[100dvh] shrink-0 ${idx > 1 ? 'min-h-[660px]' : ''} ${section.overflowClass}`}
     >
       {idx > 1 && (
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-[#8a6556]/30" />
@@ -200,7 +202,7 @@ export default function App() {
   );
 
   return (
-    <div className="fixed inset-0 w-screen h-[100dvh] overflow-clip bg-[#2a0509]">
+    <div className="fixed inset-0 w-screen h-screen supports-[height:100dvh]:h-[100dvh] overflow-clip bg-[#2a0509]">
       {/* Ivory paper backdrop behind individual sections */}
       <CreamPaperBackdrop />
 
@@ -214,7 +216,7 @@ export default function App() {
         onNavigate={goToScreen}
         musicEnabled={musicEnabled}
         onToggleMusic={handleToggleMusic}
-        onOpenMenu={() => setMenuOpen(true)}
+        onOpenMenu={() => { setMenuLoaded(true); setMenuOpen(true); }}
       />
 
       {/* Continuous vertical scroll experience across all 12 full-bleed sections */}
@@ -222,13 +224,13 @@ export default function App() {
         id="invitation-scroll"
         ref={scrollContainerRef}
         onScroll={handleScroll}
-        className="fixed inset-0 w-screen h-[100dvh] overflow-y-auto overflow-x-hidden overscroll-y-contain"
+        className="fixed inset-0 w-screen h-screen supports-[height:100dvh]:h-[100dvh] overflow-y-auto overflow-x-hidden overscroll-y-contain"
       >
         <div className="relative isolate" data-opening-velvet>
           <div aria-hidden="true" className="opening-cloth">
             <picture>
               <source media="(min-width: 800px)" srcSet="/assets/velvet-landscape-1.webp" />
-              <img src="/assets/velvet-burgundy-1-800.webp" decoding="async" fetchPriority="high" alt="" />
+              <img src="/assets/opening-velvet-mobile.webp" decoding="async" fetchPriority="high" alt="" />
             </picture>
           </div>
           {sections.slice(0, 2).map(renderSection)}
@@ -236,7 +238,7 @@ export default function App() {
         {sections.slice(2).map((section, idx) => renderSection(section, idx + 2))}
       </main>
 
-      <DrawerMenu
+      {menuLoaded && <Suspense fallback={null}><DrawerMenu
         isOpen={menuOpen}
         onClose={() => setMenuOpen(false)}
         currentScreen={currentScreen}
@@ -244,7 +246,7 @@ export default function App() {
         musicEnabled={musicEnabled}
         onToggleMusic={handleToggleMusic}
         availableScreensCount={TOTAL_SCREENS}
-      />
+      /></Suspense>}
     </div>
   );
 }

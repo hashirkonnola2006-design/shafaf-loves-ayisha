@@ -1,5 +1,4 @@
 import React from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, Volume2, VolumeX, X } from 'lucide-react';
 import { INVITATION_CONFIG } from '../../config';
 import { OliveLeafIcon } from './OliveLeafIcon';
@@ -17,19 +16,11 @@ export function DrawerMenu({
   onToggleMusic,
   availableScreensCount,
 }) {
-  const prefersReducedMotion = useReducedMotion();
-
+  if (!isOpen) return null;
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.nav
-          aria-label="Invitation sections"
-          initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: 48 }}
-          animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, x: 0 }}
-          exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: 48 }}
-          transition={{ duration: prefersReducedMotion ? 0.15 : 0.36, ease: [0.22, 1, 0.36, 1] }}
+      <nav aria-label="Invitation sections"
           onClick={(e) => e.stopPropagation()}
-          className="absolute inset-0 z-50 w-full h-full bg-cream-paper-fallback text-[#4E0E1A] flex flex-col justify-between overflow-hidden select-none"
+          className="invitation-drawer absolute inset-0 z-50 w-full h-full bg-cream-paper-fallback text-[#4E0E1A] flex flex-col justify-between overflow-hidden select-none"
         >
           {/* Cream Cotton Paper Texture */}
           <img
@@ -81,18 +72,7 @@ export function DrawerMenu({
                 const num = String(idx + 1).padStart(2, '0');
 
                 return (
-                  <motion.li
-                    key={item.id}
-                    initial={
-                      prefersReducedMotion ? false : { opacity: 0, x: 14 }
-                    }
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{
-                      delay: prefersReducedMotion ? 0 : 0.04 + idx * 0.025,
-                      duration: 0.32,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                  >
+                  <li key={item.id}>
                     <button
                       type="button"
                       disabled={!isReady}
@@ -121,7 +101,7 @@ export function DrawerMenu({
                         <OliveLeafIcon className="w-10 h-5 text-[#4E0E1A]/85 ml-2.5 shrink-0" />
                       )}
                     </button>
-                  </motion.li>
+                  </li>
                 );
               })}
             </ul>
@@ -168,8 +148,6 @@ export function DrawerMenu({
               </span>
             </button>
           </div>
-        </motion.nav>
-      )}
-    </AnimatePresence>
+        </nav>
   );
 }

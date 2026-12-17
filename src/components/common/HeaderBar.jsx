@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
 import { Volume2, VolumeX } from 'lucide-react';
 import { INVITATION_CONFIG } from '../../config';
 
@@ -22,7 +21,6 @@ export function HeaderBar({
   onToggleMusic,
   onOpenMenu,
 }) {
-  const prefersReducedMotion = useReducedMotion();
   const leftIsDark = isDark;
   const rightIsDark = rightDark !== undefined ? rightDark : isDark;
 
@@ -54,10 +52,7 @@ export function HeaderBar({
     : 'bg-transparent border-b border-transparent';
 
   return (
-    <motion.header
-      initial={prefersReducedMotion ? false : { opacity: 0, y: -6 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.55, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
+    <header
       className={`fixed top-0 left-0 right-0 z-30 flex items-center justify-between px-6 safe-top pt-4 pb-3 md:px-10 md:pt-5 md:pb-4 lg:py-4 lg:px-12 pointer-events-none transition-colors duration-300 ${scrolledBarClasses}`}
     >
       {/* Left: Couple Monogram (hidden on Cover screen since center hero already features it) */}
@@ -110,13 +105,7 @@ export function HeaderBar({
             >
               <span>{item.label}</span>
               {isActive && (
-                <motion.span
-                  layoutId="desktopNavUnderline"
-                  transition={
-                    prefersReducedMotion
-                      ? { duration: 0.01 }
-                      : { type: 'spring', stiffness: 380, damping: 32 }
-                  }
+                <span
                   className={`absolute left-0 right-0 -bottom-[6px] h-[2px] rounded-full ${underlineBg}`}
                 />
               )}
@@ -198,6 +187,6 @@ export function HeaderBar({
           </span>
         </button>
       </div>
-    </motion.header>
+    </header>
   );
 }

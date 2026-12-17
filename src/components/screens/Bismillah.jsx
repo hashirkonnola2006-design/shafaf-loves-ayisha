@@ -1,21 +1,16 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
 import { INVITATION_CONFIG } from '../../config';
 
 /**
  * Screen 3: Bismillah calligraphy, English translation, divider, and bottom gypsophila branches.
  */
 export function Bismillah() {
-  const prefersReducedMotion = useReducedMotion();
   const { screens } = INVITATION_CONFIG;
 
   return (
     <section className="relative w-full h-full flex flex-col items-center justify-start pt-[205px] md:justify-center md:pt-0 bg-transparent overflow-x-clip overflow-y-visible select-none px-8">
       {/* Centered Calligraphy & Translation */}
-      <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      <div
         className="relative z-10 flex flex-col items-center text-center md:-mt-8 max-w-[540px] lg:max-w-[720px]"
       >
         <p
@@ -31,11 +26,11 @@ export function Bismillah() {
         </p>
 
         <div className="w-7 md:w-16 lg:w-20 h-[1px] bg-[#6B1626]/45 mt-6 md:mt-8" />
-      </motion.div>
+      </div>
 
       {/* Bottom-left Gypsophila branch (true corner on desktop, scaled ~1.3x) */}
       <img
-        src="/assets/gypsophila-corner-800.webp"
+        src="/assets/gypsophila-corner-800.webp" srcSet="/assets/opening-corner-mobile.webp 380w, /assets/gypsophila-corner-800.webp 800w" sizes="(max-width: 767px) 165px, 360px"
         decoding="async"
         alt=""
         aria-hidden="true"
@@ -44,7 +39,7 @@ export function Bismillah() {
 
       {/* Bottom-right Gypsophila branch (true corner on desktop, scaled ~1.3x) */}
       <img
-        src="/assets/gypsophila-corner-800.webp"
+        src="/assets/gypsophila-corner-800.webp" srcSet="/assets/opening-corner-mobile.webp 380w, /assets/gypsophila-corner-800.webp 800w" sizes="(max-width: 767px) 165px, 360px"
         decoding="async"
         alt=""
         aria-hidden="true"
