@@ -136,6 +136,8 @@ export default function App() {
     goToScreen(1);
   }, [goToScreen]);
 
+  const handleEnvelopeNext = useCallback(() => goToScreen(2), [goToScreen]);
+
   const handleToggleMusic = () => {
     setMusicEnabled((prev) => {
       const next = !prev;
@@ -159,25 +161,25 @@ export default function App() {
       render: () => (
         <Envelope
           autoAdvanceToken={envelopeAutoToken}
-          onNext={() => goToScreen(2)}
+          onNext={handleEnvelopeNext}
         />
       ),
     },
-    { id: 'bismillah', overflowClass: 'overflow-x-clip overflow-y-visible z-[3]', render: () => <Bismillah /> },
-    { id: 'names', overflowClass: 'overflow-x-clip overflow-y-visible z-[5]', render: () => <Names /> },
-    { id: 'parents', overflowClass: 'overflow-x-clip overflow-y-visible z-[4]', render: () => <Parents /> },
+    { id: 'bismillah', overflowClass: 'overflow-hidden z-[3]', render: () => <Bismillah /> },
+    { id: 'names', overflowClass: 'overflow-hidden z-[5]', render: () => <Names /> },
+    { id: 'parents', overflowClass: 'overflow-hidden z-[4]', render: () => <Parents /> },
     { id: 'nikah', overflowClass: 'overflow-hidden z-[2]', render: () => <Nikah /> },
     { id: 'countdown', overflowClass: 'overflow-hidden z-[2]', render: () => <Countdown active={Math.abs(currentScreen - 6) <= 1} /> },
-    { id: 'wishes', overflowClass: 'overflow-x-clip overflow-y-visible z-[4]', render: () => <Wishes /> },
-    { id: 'rsvp', overflowClass: 'overflow-x-clip overflow-y-visible z-[4]', render: () => <Rsvp /> },
+    { id: 'wishes', overflowClass: 'overflow-hidden z-[4]', render: () => <Wishes /> },
+    { id: 'rsvp', overflowClass: 'overflow-hidden z-[4]', render: () => <Rsvp /> },
     { id: 'story', overflowClass: 'overflow-hidden z-[2]', render: () => <Story /> },
-    { id: 'dua', overflowClass: 'overflow-x-clip overflow-y-visible z-[3]', render: () => <Dua /> },
+    { id: 'dua', overflowClass: 'overflow-hidden z-[3]', render: () => <Dua /> },
     { id: 'thankyou', overflowClass: 'overflow-hidden z-[5]', render: () => <ThankYou /> },
   ];
 
   return (
     <div className="fixed inset-0 w-screen h-[100dvh] overflow-clip bg-[#2a0509]">
-      {/* Single Seamless Shared Cream Stationery Surface beneath transparent cream sections */}
+      {/* Ivory paper backdrop behind individual sections */}
       <CreamPaperBackdrop />
 
       <HeaderBar
@@ -212,6 +214,9 @@ export default function App() {
             }}
             className={`relative w-full h-[100dvh] min-h-[660px] shrink-0 ${section.overflowClass}`}
           >
+            {idx > 0 && (
+              <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-[#8a6556]/30" />
+            )}
             {readyScreens.has(idx) && <Suspense fallback={null}>{section.render()}</Suspense>}
           </div>
         ))}

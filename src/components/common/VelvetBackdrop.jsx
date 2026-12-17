@@ -23,8 +23,6 @@ const VELVET_VARIANTS = {
 export function VelvetBackdrop({
   variant = 1,
   showGlow = true,
-  topFade = false,
-  bottomFade = false,
 }) {
   const [loaded, setLoaded] = useState(false);
   const asset = VELVET_VARIANTS[variant] || VELVET_VARIANTS[1];
@@ -89,28 +87,6 @@ export function VelvetBackdrop({
             'radial-gradient(ellipse at 50% 50%, transparent 42%, rgba(0, 0, 0, 0.55) 100%)',
         }}
       />
-
-      {topFade && (
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-[130px] pointer-events-none"
-          style={{
-            background:
-              'linear-gradient(to bottom, #160205 0%, rgba(22, 2, 5, 0.72) 42%, transparent 100%)',
-          }}
-        />
-      )}
-
-      {bottomFade && (
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-[130px] pointer-events-none"
-          style={{
-            background:
-              'linear-gradient(to top, #160205 0%, rgba(22, 2, 5, 0.72) 42%, transparent 100%)',
-          }}
-        />
-      )}
     </>
   );
 }

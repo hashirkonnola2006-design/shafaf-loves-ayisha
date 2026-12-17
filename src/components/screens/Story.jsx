@@ -24,12 +24,6 @@ export function Story() {
       <div
         aria-hidden="true"
         className="md:hidden absolute inset-0 pointer-events-none overflow-hidden"
-        style={{
-          maskImage:
-            'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.75) 11%, black 20%, black 83%, rgba(0,0,0,0.72) 92%, transparent 100%)',
-          WebkitMaskImage:
-            'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.75) 11%, black 20%, black 83%, rgba(0,0,0,0.72) 92%, transparent 100%)',
-        }}
       >
         <img
           src={STORY_LQIP}

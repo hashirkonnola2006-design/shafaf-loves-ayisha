@@ -82,12 +82,6 @@ export function Countdown({ active = true }) {
       <div
         aria-hidden="true"
         className="md:hidden absolute inset-0 pointer-events-none overflow-hidden"
-        style={{
-          maskImage:
-            'linear-gradient(to bottom, black 0%, black 85%, rgba(0,0,0,0.68) 93%, transparent 100%)',
-          WebkitMaskImage:
-            'linear-gradient(to bottom, black 0%, black 85%, rgba(0,0,0,0.68) 93%, transparent 100%)',
-        }}
       >
         <img
           src="/assets/lantern-petals-800.webp"
@@ -195,12 +189,6 @@ export function Countdown({ active = true }) {
       {/* ======================================================================= */}
       <div
         className="hidden lg:block absolute inset-0 pointer-events-none"
-        style={{
-          maskImage:
-            'linear-gradient(to bottom, black 0%, black 74%, rgba(0,0,0,0.52) 85%, rgba(0,0,0,0.14) 94%, transparent 100%)',
-          WebkitMaskImage:
-            'linear-gradient(to bottom, black 0%, black 74%, rgba(0,0,0,0.52) 85%, rgba(0,0,0,0.14) 94%, transparent 100%)',
-        }}
       >
         {/* Instant 0ms LQIP preview */}
         <img

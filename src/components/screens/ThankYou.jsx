@@ -17,12 +17,6 @@ export function ThankYou() {
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-burgundy-velvet-fallback pointer-events-none"
-        style={{
-          maskImage:
-            'linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.14) 8%, rgba(0, 0, 0, 0.52) 17%, rgba(0, 0, 0, 0.88) 26%, black 34%, black 100%)',
-          WebkitMaskImage:
-            'linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.14) 8%, rgba(0, 0, 0, 0.52) 17%, rgba(0, 0, 0, 0.88) 26%, black 34%, black 100%)',
-        }}
       >
         <VelvetBackdrop variant={2} showGlow />
       </div>

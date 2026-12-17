@@ -78,12 +78,6 @@ export function Nikah() {
       <div
         aria-hidden="true"
         className="md:hidden absolute inset-0 z-[5] pointer-events-none overflow-hidden"
-        style={{
-          maskImage:
-            'linear-gradient(to bottom, transparent 58%, rgba(0,0,0,0.45) 68%, black 78%, black 100%)',
-          WebkitMaskImage:
-            'linear-gradient(to bottom, transparent 58%, rgba(0,0,0,0.45) 68%, black 78%, black 100%)',
-        }}
       >
         <img
           src="/assets/arch-building-800.webp"
@@ -166,12 +160,6 @@ export function Nikah() {
       {/* ======================================================================= */}
       <div
         className="hidden lg:block absolute inset-0 pointer-events-none"
-        style={{
-          maskImage:
-            'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 7%, rgba(0,0,0,0.88) 14%, black 22%, black 100%)',
-          WebkitMaskImage:
-            'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 7%, rgba(0,0,0,0.88) 14%, black 22%, black 100%)',
-        }}
       >
         {/* Instant 0ms blurred LQIP sky & courtyard preview */}
         <img

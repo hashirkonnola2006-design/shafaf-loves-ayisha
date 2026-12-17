@@ -47,10 +47,6 @@ export function Dua() {
         alt=""
         aria-hidden="true"
         className="hidden lg:block absolute bottom-0 -left-6 w-[clamp(260px,20vw,340px)] h-auto object-contain opacity-75 sepia-[0.22] pointer-events-none"
-        style={{
-          maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
-          WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
-        }}
       />
       <img
         src="/assets/gypsophila-corner-800.webp"
@@ -58,10 +54,6 @@ export function Dua() {
         alt=""
         aria-hidden="true"
         className="hidden lg:block absolute bottom-0 -right-6 w-[clamp(230px,18vw,300px)] h-auto object-contain scale-x-[-1] opacity-65 sepia-[0.22] pointer-events-none"
-        style={{
-          maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
-          WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
-        }}
       />
     </section>
   );

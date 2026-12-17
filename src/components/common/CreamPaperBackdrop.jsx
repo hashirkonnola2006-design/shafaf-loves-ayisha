@@ -25,12 +25,6 @@ export function CreamPaperBackdrop() {
         alt=""
         aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover object-center opacity-80 lg:opacity-[0.10] pointer-events-none"
-        style={{
-          maskImage:
-            'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.85) 14%, black 24%, black 76%, rgba(0,0,0,0.85) 86%, transparent 100%)',
-          WebkitMaskImage:
-            'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.85) 14%, black 24%, black 76%, rgba(0,0,0,0.85) 86%, transparent 100%)',
-        }}
       />
 
       {/* Subtle Left & Right Horizontal Vignette only (keeps top/bottom boundaries 100% seamless) */}

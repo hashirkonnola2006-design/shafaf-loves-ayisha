@@ -77,10 +77,6 @@ function MughalCuspedArch({ prefersReducedMotion }) {
       <div
         aria-hidden="true"
         className="hidden lg:block absolute left-1/2 -translate-x-1/2 top-[clamp(108px,13.8vh,148px)] w-[clamp(520px,48vw,900px)] h-[73dvh] overflow-hidden z-[4] pointer-events-none"
-        style={{
-          maskImage: 'linear-gradient(to bottom, #000 78%, transparent 100%)',
-          WebkitMaskImage: 'linear-gradient(to bottom, #000 78%, transparent 100%)',
-        }}
       >
         <motion.svg
           initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.985 }}

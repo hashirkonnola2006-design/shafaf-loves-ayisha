@@ -53,19 +53,20 @@ function BlindEmbossedEnvelopeFlorals() {
 export function Envelope({ onNext, autoAdvanceToken = 0 }) {
   const prefersReducedMotion = useReducedMotion();
   const [replayCount, setReplayCount] = useState(0);
-  const [stage, setStage] = useState('unboxing'); // 'unboxing' | 'lifting'
   const sectionRef = useRef(null);
-  const isInView = useInView(sectionRef, { once: true, amount: 0.42 });
+  const isInView = useInView(sectionRef, { once: true, amount: 0.65 });
   const advanceTimerRef = useRef(null);
   const grainId = useId();
   const { couple, screens } = INVITATION_CONFIG;
-  const openDurationSec = Math.max(2.85, (screens.envelope.autoAdvanceMs || 2500) / 1000);
+  const openDurationSec = Math.max(2.65, (screens.envelope.autoAdvanceMs || 2500) / 1000);
 
   // Motion values driving the continuous 60fps physical rig
   const flapDeg = useMotionValue(prefersReducedMotion ? 180 : 0);
-  const cardYPct = useMotionValue(prefersReducedMotion ? -17 : 45);
+  const cardYPct = useMotionValue(prefersReducedMotion ? -101 : 145);
   const waxOpacity = useMotionValue(prefersReducedMotion ? 0 : 1);
   const waxScale = useMotionValue(1);
+  const waxY = useMotionValue(0);
+  const waxRotation = useMotionValue(0);
   const crackProgress = useMotionValue(prefersReducedMotion ? 1 : 0);
   const barProgress = useMotionValue(prefersReducedMotion ? 100 : 0);
 
@@ -73,31 +74,22 @@ export function Envelope({ onNext, autoAdvanceToken = 0 }) {
   const flapZIndex = useTransform(flapDeg, (deg) => (deg >= 89 ? 8 : 24));
   const topVelvetShadowOpacity = useTransform(flapDeg, [45, 165], [0, 1]);
   const topVelvetShadowScale = useTransform(flapDeg, [45, 180], [0.45, 1]);
-  const closedFlapShade = useTransform(
-    flapDeg,
-    [0, 88],
-    ['brightness(0.92) contrast(1.04) sepia(0.08)', 'brightness(0.72) contrast(1.06) sepia(0.1)']
-  );
-  const openLinerShade = useTransform(
-    flapDeg,
-    [90, 180],
-    ['brightness(0.76) contrast(1.04) sepia(0.08)', 'brightness(0.89) contrast(1.04) sepia(0.08)']
-  );
   const cardTopTransform = useTransform(cardYPct, (v) => `${v}%`);
-  const cardRiseScale = useTransform(cardYPct, [45, -17], [0.97, 1]);
-  const barWidthPct = useTransform(barProgress, (v) => `${v}%`);
+  const barScale = useTransform(barProgress, [0, 100], [0, 1]);
   const replayHintOpacity = useTransform(barProgress, [92, 100], [0, 0.72]);
 
-  const hasStarted = isInView || autoAdvanceToken > 0 || replayCount > 0;
+  const hasStarted = isInView || replayCount > 0;
 
   useEffect(() => {
     if (!hasStarted) return undefined;
 
     if (prefersReducedMotion) {
       flapDeg.set(180);
-      cardYPct.set(-17);
+      cardYPct.set(-101);
       waxOpacity.set(0);
       waxScale.set(1);
+    waxY.set(0);
+    waxRotation.set(0);
       crackProgress.set(1);
       barProgress.set(100);
       return undefined;
@@ -105,47 +97,34 @@ export function Envelope({ onNext, autoAdvanceToken = 0 }) {
 
     // Reset neatly to sealed start state
     flapDeg.set(0);
-    cardYPct.set(45);
+    cardYPct.set(145);
     waxOpacity.set(1);
     waxScale.set(1);
+    waxY.set(0);
+    waxRotation.set(0);
     crackProgress.set(0);
     barProgress.set(0);
 
     const anims = [
-      // Synchronized subtle progress line
-      animate(barProgress, 100, {
-        duration: openDurationSec,
-        ease: 'linear',
+      animate(barProgress, 100, { duration: openDurationSec, ease: 'linear' }),
+      animate(crackProgress, 1, { delay: 0.13, duration: 0.36, ease: 'easeOut' }),
+      animate(waxScale, [1, 1.035, 0.96], { delay: 0.36, duration: 0.38, ease: 'easeOut' }),
+      animate(waxY, 9, { delay: 0.42, duration: 0.32, ease: 'easeIn' }),
+      animate(waxRotation, 11, { delay: 0.42, duration: 0.32, ease: 'easeOut' }),
+      animate(waxOpacity, 0, { delay: 0.52, duration: 0.22, ease: 'easeOut' }),
+      // Lift on the paper fold, then settle behind the pocket.
+      animate(flapDeg, [0, 8, 105, 176], {
+        delay: 0.55,
+        duration: 1.04,
+        times: [0, 0.18, 0.63, 1],
+        ease: [[0.4, 0, 0.9, 1], [0.4, 0, 0.45, 1], [0.15, 0.65, 0.35, 1]],
       }),
-      // Phase 1: Hairline crack fractures across glossy wax seal
-      animate(crackProgress, 1, {
-        delay: 0.2,
-        duration: 0.38,
-        ease: [0.22, 1, 0.36, 1],
-      }),
-      // Wax seal pops slightly & detaches cleanly to release flap tip
-      animate(waxScale, [1, 1.09, 0.88], {
-        delay: 0.48,
-        duration: 0.36,
-        times: [0, 0.45, 1],
-        ease: 'easeOut',
-      }),
-      animate(waxOpacity, 0, {
-        delay: 0.56,
-        duration: 0.28,
-        ease: 'easeOut',
-      }),
-      // Phase 2: Heavy cotton flap unfolds smoothly through 3D space (0deg -> +180deg)
-      animate(flapDeg, 180, {
-        delay: 0.66,
-        duration: 1.25,
-        ease: [0.42, 0, 0.2, 1],
-      }),
-      // Phase 3: Cream gold-bordered invitation card glides smoothly up out of pocket
-      animate(cardYPct, -17, {
-        delay: 1.56,
-        duration: 1.24,
-        ease: [0.22, 1, 0.36, 1],
+      // Slide the card through the pocket only after the flap clears it.
+      animate(cardYPct, [145, 48, -101], {
+        delay: 1.34,
+        duration: 1.22,
+        times: [0, 0.35, 1],
+        ease: [[0.3, 0, 0.65, 1], [0.18, 0.58, 0.35, 1]],
       }),
     ];
 
@@ -164,34 +143,30 @@ export function Envelope({ onNext, autoAdvanceToken = 0 }) {
     replayCount,
     waxOpacity,
     waxScale,
+    waxY,
+    waxRotation,
   ]);
 
   // Auto-advance cleanly into Bismillah ONLY when launched via Cover ("Tap to Open")
   useEffect(() => {
-    if (!autoAdvanceToken) return undefined;
+    if (!autoAdvanceToken || !hasStarted) return undefined;
 
-    const settleMs = prefersReducedMotion ? 180 : Math.round(openDurationSec * 1000 + 260);
     advanceTimerRef.current = setTimeout(() => {
-      setStage('lifting');
-      advanceTimerRef.current = setTimeout(() => {
-        setStage('unboxing');
-        onNext?.();
-      }, prefersReducedMotion ? 100 : 480);
-    }, settleMs);
+      const bounds = sectionRef.current?.getBoundingClientRect();
+      if (!bounds) return;
+      const visible = Math.min(bounds.bottom, window.innerHeight) - Math.max(bounds.top, 0);
+      if (visible >= bounds.height * 0.45) onNext?.();
+    }, prefersReducedMotion ? 260 : Math.round(openDurationSec * 1000 + 420));
 
-    return () => {
-      if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
-    };
-  }, [autoAdvanceToken, onNext, openDurationSec, prefersReducedMotion]);
-
-  const isLifting = stage === 'lifting';
+    return () => clearTimeout(advanceTimerRef.current);
+  }, [autoAdvanceToken, hasStarted, onNext, openDurationSec, prefersReducedMotion]);
 
   const handleEnvelopeTap = (e) => {
     // Allow replaying the physical opening animation on tap when desired,
     // or advance smoothly when user clicks the revealed card area
     if (e.target.closest?.('[data-replay-envelope]')) {
       e.stopPropagation();
-      setStage('unboxing');
+      clearTimeout(advanceTimerRef.current);
       setReplayCount((c) => c + 1);
       return;
     }
@@ -205,6 +180,7 @@ export function Envelope({ onNext, autoAdvanceToken = 0 }) {
       role="button"
       tabIndex={0}
       onKeyDown={(e) => {
+        if (e.target !== e.currentTarget) return;
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           onNext?.();
@@ -213,37 +189,16 @@ export function Envelope({ onNext, autoAdvanceToken = 0 }) {
       aria-label="Opening wedding invitation envelope"
       className="relative w-full h-full flex flex-col items-center justify-center overflow-hidden cursor-pointer select-none px-4 bg-transparent"
     >
-      {/* Full-bleed Widescreen/Portrait Velvet Backdrop + Lighting, bottom-feathered into Bismillah cotton paper */}
+      {/* Full-bleed Widescreen/Portrait Velvet Backdrop + Lighting, with a defined edge above the next section */}
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none bg-burgundy-velvet-fallback"
-        style={{
-          maskImage:
-            'linear-gradient(to bottom, black 0%, black 75%, rgba(0,0,0,0.65) 85%, rgba(0,0,0,0.22) 94%, transparent 100%)',
-          WebkitMaskImage:
-            'linear-gradient(to bottom, black 0%, black 75%, rgba(0,0,0,0.65) 85%, rgba(0,0,0,0.22) 94%, transparent 100%)',
-        }}
       >
-        <VelvetBackdrop variant={1} showGlow topFade />
+        <VelvetBackdrop variant={1} showGlow />
       </div>
 
       {/* Main Envelope & Botanical Props Assembly */}
-      <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 flex flex-col items-center w-full mt-5 md:mt-10 lg:mt-14"
-      >
-        <motion.div
-          animate={
-            isLifting && !prefersReducedMotion
-              ? { opacity: 0, y: -16, scale: 1.03 }
-              : { opacity: 1, y: 0, scale: 1 }
-          }
-          transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
-          className="relative flex flex-col items-center w-full"
-        >
+      <div className="relative z-10 flex flex-col items-center w-full mt-5 md:mt-10 lg:mt-14">
         {/* 3D Perspective Container for the Hinged Cotton Envelope (NO filter or overflow-hidden on this wrapper!) */}
         <div
           className="relative w-[78%] max-w-[335px] md:max-w-[365px] lg:max-w-none lg:w-[clamp(360px,28vw,490px)] aspect-[320/220]"
@@ -256,7 +211,6 @@ export function Envelope({ onNext, autoAdvanceToken = 0 }) {
             style={{
               background:
                 'radial-gradient(ellipse at 52% 62%, rgba(8, 1, 2, 0.92) 0%, rgba(16, 2, 5, 0.72) 44%, rgba(28, 4, 8, 0.3) 64%, transparent 78%)',
-              filter: 'blur(12px)',
             }}
           />
 
@@ -269,7 +223,6 @@ export function Envelope({ onNext, autoAdvanceToken = 0 }) {
               scaleY: topVelvetShadowScale,
               background:
                 'radial-gradient(ellipse at 52% 72%, rgba(8, 1, 2, 0.90) 0%, rgba(16, 2, 5, 0.68) 46%, transparent 76%)',
-              filter: 'blur(13px)',
             }}
           />
 
@@ -278,8 +231,7 @@ export function Envelope({ onNext, autoAdvanceToken = 0 }) {
             aria-hidden="true"
             className="absolute inset-0 translate-x-[6px] translate-y-[10px] rounded-[3px] z-[6] pointer-events-none"
             style={{
-              background: 'rgba(10, 1, 3, 0.85)',
-              filter: 'blur(14px)',
+              boxShadow: '4px 9px 13px rgba(10, 1, 3, 0.55)',
             }}
           />
 
@@ -344,7 +296,6 @@ export function Envelope({ onNext, autoAdvanceToken = 0 }) {
               style={{
                 backfaceVisibility: 'hidden',
                 WebkitBackfaceVisibility: 'hidden',
-                filter: closedFlapShade,
               }}
             >
               <svg
@@ -382,7 +333,6 @@ export function Envelope({ onNext, autoAdvanceToken = 0 }) {
                 transformOrigin: '50% 50%',
                 backfaceVisibility: 'hidden',
                 WebkitBackfaceVisibility: 'hidden',
-                filter: openLinerShade,
               }}
             >
               <svg
@@ -444,7 +394,7 @@ export function Envelope({ onNext, autoAdvanceToken = 0 }) {
             <motion.div
               style={{
                 y: cardTopTransform,
-                scale: cardRiseScale,
+                willChange: 'transform',
                 background:
                   'linear-gradient(148deg, #EFE2CE 0%, #E7D5BC 60%, #DBC5A7 100%)',
               }}
@@ -499,15 +449,6 @@ export function Envelope({ onNext, autoAdvanceToken = 0 }) {
             }}
           >
             <defs>
-              <filter id={`${grainId}-cottonGrain`}>
-                <feTurbulence
-                  type="fractalNoise"
-                  baseFrequency="0.88"
-                  numOctaves="3"
-                  stitchTiles="stitch"
-                />
-                <feColorMatrix type="saturate" values="0" />
-              </filter>
               <linearGradient id={`${grainId}-leftFold`} x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stopColor="#EFE1CD" />
                 <stop offset="100%" stopColor="#DECBAE" />
@@ -542,13 +483,6 @@ export function Envelope({ onNext, autoAdvanceToken = 0 }) {
               strokeWidth="0.85"
             />
 
-            <rect
-              width="320"
-              height="220"
-              filter={`url(#${grainId}-cottonGrain)`}
-              opacity="0.085"
-              style={{ mixBlendMode: 'multiply' }}
-            />
           </svg>
 
           {/* Tone-on-Tone Blind-Embossed Corner Florals */}
@@ -575,6 +509,8 @@ export function Envelope({ onNext, autoAdvanceToken = 0 }) {
             style={{
               opacity: waxOpacity,
               scale: waxScale,
+              y: waxY,
+              rotate: waxRotation,
             }}
             className="absolute left-1/2 -translate-x-1/2 top-[41%] w-[21%] aspect-square z-[26] pointer-events-none"
           >
@@ -604,8 +540,8 @@ export function Envelope({ onNext, autoAdvanceToken = 0 }) {
           </p>
           <div className="w-[240px] md:w-[280px] lg:w-[clamp(260px,20vw,360px)] h-[3px] rounded-full bg-white/[0.18] overflow-hidden mt-4">
             <motion.div
-              style={{ width: barWidthPct }}
-              className="h-full rounded-full bg-[#F3E7D6] shadow-[0_0_10px_rgba(243,231,214,0.55)]"
+              style={{ scaleX: barScale, transformOrigin: 'left center' }}
+              className="w-full h-full rounded-full bg-[#F3E7D6] shadow-[0_0_10px_rgba(243,231,214,0.55)]"
             />
           </div>
           <motion.button
@@ -617,8 +553,7 @@ export function Envelope({ onNext, autoAdvanceToken = 0 }) {
             Replay Opening
           </motion.button>
         </div>
-        </motion.div>
-      </motion.div>
+      </div>
     </section>
   );
 }
