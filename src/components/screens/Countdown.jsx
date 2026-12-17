@@ -41,7 +41,7 @@ function getRemainingTime(targetMs) {
  * Desktop (1024px+): full-bleed widescreen sunlit plaster wall, continuous travertine stone ledge,
  * Moroccan filigree lantern, scattered crimson rose petals, and open Cormorant Garamond digits.
  */
-export function Countdown() {
+export function Countdown({ active = true }) {
   const prefersReducedMotion = useReducedMotion();
   const [desktopImgLoaded, setDesktopImgLoaded] = useState(false);
   const { eventDateISO, countdownDemoWhenPast, screens } = INVITATION_CONFIG;
@@ -54,11 +54,12 @@ export function Countdown() {
   const [timeLeft, setTimeLeft] = useState(() => getRemainingTime(targetMs));
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setTimeLeft(getRemainingTime(targetMs));
-    }, 1000);
+    if (!active) return undefined;
+    const tick = () => setTimeLeft(getRemainingTime(targetMs));
+    tick();
+    const interval = setInterval(tick, 1000);
     return () => clearInterval(interval);
-  }, [targetMs]);
+  }, [active, targetMs]);
 
   const boxes = [
     { key: 'days', value: timeLeft.days, label: screens.countdown.labels.days },
@@ -77,15 +78,15 @@ export function Countdown() {
 
   return (
     <section className="relative w-full h-full flex flex-col md:justify-center lg:block items-center justify-start pt-[112px] md:pt-8 lg:pt-0 bg-transparent overflow-hidden select-none">
-      {/* Mobile Sunlit Lantern & Cream Wall Scene feathered softly top/bottom */}
+      {/* Mobile Sunlit Lantern & Cream Wall Scene with a clean top edge */}
       <div
         aria-hidden="true"
         className="md:hidden absolute inset-0 pointer-events-none overflow-hidden"
         style={{
           maskImage:
-            'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.72) 12%, black 22%, black 85%, rgba(0,0,0,0.68) 93%, transparent 100%)',
+            'linear-gradient(to bottom, black 0%, black 85%, rgba(0,0,0,0.68) 93%, transparent 100%)',
           WebkitMaskImage:
-            'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.72) 12%, black 22%, black 85%, rgba(0,0,0,0.68) 93%, transparent 100%)',
+            'linear-gradient(to bottom, black 0%, black 85%, rgba(0,0,0,0.68) 93%, transparent 100%)',
         }}
       >
         <img
@@ -196,9 +197,9 @@ export function Countdown() {
         className="hidden lg:block absolute inset-0 pointer-events-none"
         style={{
           maskImage:
-            'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 7%, rgba(0,0,0,0.88) 14%, black 22%, black 74%, rgba(0,0,0,0.52) 85%, rgba(0,0,0,0.14) 94%, transparent 100%)',
+            'linear-gradient(to bottom, black 0%, black 74%, rgba(0,0,0,0.52) 85%, rgba(0,0,0,0.14) 94%, transparent 100%)',
           WebkitMaskImage:
-            'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 7%, rgba(0,0,0,0.88) 14%, black 22%, black 74%, rgba(0,0,0,0.52) 85%, rgba(0,0,0,0.14) 94%, transparent 100%)',
+            'linear-gradient(to bottom, black 0%, black 74%, rgba(0,0,0,0.52) 85%, rgba(0,0,0,0.14) 94%, transparent 100%)',
         }}
       >
         {/* Instant 0ms LQIP preview */}

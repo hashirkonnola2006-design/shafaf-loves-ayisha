@@ -1,5 +1,4 @@
-import React, { useId, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import React, { useState } from 'react';
 
 const VELVET_VARIANTS = {
   1: {
@@ -18,8 +17,7 @@ const VELVET_VARIANTS = {
  * Full-bleed dark burgundy velvet backdrop:
  * - Responsive <picture> serving 2560x1440 widescreen WebP on desktop (1024px+) and portrait WebP on mobile/tablet
  * - Instant blurred inline LQIP placeholder that cross-fades out once the full WebP loads
- * - SVG feTurbulence velvet pile overlay + fine anti-banding dithering grain
- * - Radial corner vignette, warm centered ambient glow behind hero monogram, and 20s slow light sweep
+ * - Radial corner vignette, warm centered ambient glow behind hero monogram, and soft ambient lighting
  * - Full-viewport 24px inset subtle hairline on desktop (1024px+)
  */
 export function VelvetBackdrop({
@@ -28,9 +26,7 @@ export function VelvetBackdrop({
   topFade = false,
   bottomFade = false,
 }) {
-  const prefersReducedMotion = useReducedMotion();
   const [loaded, setLoaded] = useState(false);
-  const filterId = useId();
   const asset = VELVET_VARIANTS[variant] || VELVET_VARIANTS[1];
 
   return (
@@ -72,23 +68,6 @@ export function VelvetBackdrop({
         />
       </picture>
 
-      {/* Ultra-Subtle Anti-Banding Micro-Dither (never overpowers fine silk velvet pile) */}
-      <svg
-        aria-hidden="true"
-        className="absolute inset-0 w-full h-full opacity-[0.022] mix-blend-overlay pointer-events-none"
-      >
-        <filter id={filterId}>
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.95"
-            numOctaves="2"
-            stitchTiles="stitch"
-          />
-          <feColorMatrix type="saturate" values="0" />
-        </filter>
-        <rect width="100%" height="100%" filter={`url(#${filterId})`} />
-      </svg>
-
       {/* Soft Center Warm Glow behind Monogram / Envelope */}
       {showGlow && (
         <div
@@ -97,20 +76,6 @@ export function VelvetBackdrop({
           style={{
             background:
               'radial-gradient(circle at 50% 48%, rgba(255, 190, 170, 0.10) 0%, transparent 48%)',
-          }}
-        />
-      )}
-
-      {/* Slow 20s Ease-in-out Ambient Velvet Light Sweep */}
-      {!prefersReducedMotion && (
-        <motion.div
-          aria-hidden="true"
-          animate={{ x: ['-42%', '42%', '-42%'], opacity: [0.14, 0.24, 0.14] }}
-          transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -inset-y-1/4 -left-1/2 w-[150%] pointer-events-none"
-          style={{
-            background:
-              'linear-gradient(112deg, transparent 34%, rgba(255, 210, 185, 0.11) 50%, transparent 66%)',
           }}
         />
       )}

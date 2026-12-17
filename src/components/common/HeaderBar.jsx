@@ -49,8 +49,8 @@ export function HeaderBar({
 
   const scrolledBarClasses = isScrolled
     ? isDark
-      ? 'bg-[#220307]/75 backdrop-blur-md border-b border-[#F3E3D8]/10 shadow-[0_6px_24px_rgba(12,1,3,0.28)]'
-      : 'bg-[#F3E9DF]/85 backdrop-blur-md border-b border-[#5a0f1e]/10 shadow-[0_6px_22px_rgba(65,18,24,0.06)]'
+      ? 'bg-[#220307]/95 lg:bg-[#220307]/75 lg:backdrop-blur-md border-b border-[#F3E3D8]/10 shadow-[0_6px_24px_rgba(12,1,3,0.28)]'
+      : 'bg-[#F3E9DF]/95 lg:bg-[#F3E9DF]/85 lg:backdrop-blur-md border-b border-[#5a0f1e]/10 shadow-[0_6px_22px_rgba(65,18,24,0.06)]'
     : 'bg-transparent border-b border-transparent';
 
   return (

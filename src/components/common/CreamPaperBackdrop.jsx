@@ -1,4 +1,4 @@
-import React, { useId } from 'react';
+import React from 'react';
 
 /**
  * Seamless warm ivory stationery surface shared across continuous-scroll sections.
@@ -6,8 +6,6 @@ import React, { useId } from 'react';
  * with zero vertical vignette seams between adjacent cream sections.
  */
 export function CreamPaperBackdrop() {
-  const filterId = useId();
-
   return (
     <>
       {/* Unified Edge-to-Edge Ivory Cotton Base (horizontal warmth only — zero vertical seams!) */}
@@ -26,7 +24,7 @@ export function CreamPaperBackdrop() {
         decoding="async"
         alt=""
         aria-hidden="true"
-        className="lg:hidden absolute inset-0 w-full h-full object-cover object-center opacity-80 pointer-events-none"
+        className="absolute inset-0 w-full h-full object-cover object-center opacity-80 lg:opacity-[0.10] pointer-events-none"
         style={{
           maskImage:
             'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.85) 14%, black 24%, black 76%, rgba(0,0,0,0.85) 86%, transparent 100%)',
@@ -34,23 +32,6 @@ export function CreamPaperBackdrop() {
             'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.85) 14%, black 24%, black 76%, rgba(0,0,0,0.85) 86%, transparent 100%)',
         }}
       />
-
-      {/* Fine Seamless Cotton Fiber Grain across all viewports */}
-      <svg
-        aria-hidden="true"
-        className="absolute inset-0 w-full h-full opacity-[0.048] mix-blend-multiply pointer-events-none"
-      >
-        <filter id={filterId}>
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.9"
-            numOctaves="2"
-            stitchTiles="stitch"
-          />
-          <feColorMatrix type="saturate" values="0" />
-        </filter>
-        <rect width="100%" height="100%" filter={`url(#${filterId})`} />
-      </svg>
 
       {/* Subtle Left & Right Horizontal Vignette only (keeps top/bottom boundaries 100% seamless) */}
       <div

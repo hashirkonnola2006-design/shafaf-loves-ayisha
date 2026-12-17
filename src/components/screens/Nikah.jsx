@@ -59,7 +59,7 @@ function NikahCalendarIcon({ className = 'w-[34px] h-[34px]' }) {
 
 /**
  * Screen 6: Nikah date, venue, Google Maps pill button.
- * Mobile (<768px): vertical with masked bottom Moorish arch.
+ * Mobile (<768px): vertical with a Moorish arch and clean lower edge.
  * Tablet (768-1023px): two-column editorial spread with arched architectural frame.
  * Desktop (1024px+): full-bleed widescreen carved Moroccan gateway & sunlit cream morning sky panorama.
  */
@@ -74,15 +74,15 @@ export function Nikah() {
     <section className="relative w-full h-full flex flex-col md:justify-center lg:block items-center justify-start pt-[74px] md:pt-8 lg:pt-0 bg-transparent overflow-hidden select-none">
       {/* MOBILE & TABLET (<1024px) LAYOUT */}
 
-      {/* Mobile-only Bottom White Moorish Arch Crest & Tree (soft bottom edge blend) */}
+      {/* Mobile-only Bottom White Moorish Arch Crest & Tree (clean bottom edge) */}
       <div
         aria-hidden="true"
         className="md:hidden absolute inset-0 z-[5] pointer-events-none overflow-hidden"
         style={{
           maskImage:
-            'linear-gradient(to bottom, transparent 58%, rgba(0,0,0,0.45) 68%, black 78%, black 92%, transparent 100%)',
+            'linear-gradient(to bottom, transparent 58%, rgba(0,0,0,0.45) 68%, black 78%, black 100%)',
           WebkitMaskImage:
-            'linear-gradient(to bottom, transparent 58%, rgba(0,0,0,0.45) 68%, black 78%, black 92%, transparent 100%)',
+            'linear-gradient(to bottom, transparent 58%, rgba(0,0,0,0.45) 68%, black 78%, black 100%)',
         }}
       >
         <img
@@ -168,9 +168,9 @@ export function Nikah() {
         className="hidden lg:block absolute inset-0 pointer-events-none"
         style={{
           maskImage:
-            'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 7%, rgba(0,0,0,0.88) 14%, black 22%, black 72%, rgba(0,0,0,0.55) 84%, rgba(0,0,0,0.16) 93%, transparent 100%)',
+            'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 7%, rgba(0,0,0,0.88) 14%, black 22%, black 100%)',
           WebkitMaskImage:
-            'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 7%, rgba(0,0,0,0.88) 14%, black 22%, black 72%, rgba(0,0,0,0.55) 84%, rgba(0,0,0,0.16) 93%, transparent 100%)',
+            'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 7%, rgba(0,0,0,0.88) 14%, black 22%, black 100%)',
         }}
       >
         {/* Instant 0ms blurred LQIP sky & courtyard preview */}

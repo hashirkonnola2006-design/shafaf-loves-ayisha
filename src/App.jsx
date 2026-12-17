@@ -1,24 +1,23 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { INVITATION_CONFIG } from './config';
 import { HeaderBar } from './components/common/HeaderBar';
 import { DrawerMenu } from './components/common/DrawerMenu';
-import { PaginationDots } from './components/common/PaginationDots';
 import { CreamPaperBackdrop } from './components/common/CreamPaperBackdrop';
 import { Cover } from './components/screens/Cover';
 import { Envelope } from './components/screens/Envelope';
-import { Bismillah } from './components/screens/Bismillah';
-import { Names } from './components/screens/Names';
-import { Parents } from './components/screens/Parents';
-import { Nikah } from './components/screens/Nikah';
-import { Countdown } from './components/screens/Countdown';
-import { Wishes } from './components/screens/Wishes';
-import { Rsvp } from './components/screens/Rsvp';
-import { Story } from './components/screens/Story';
-import { Dua } from './components/screens/Dua';
-import { ThankYou } from './components/screens/ThankYou';
 import { ambientAudio } from './utils/audioPlayer';
-import { prefetchUpcomingScreens } from './utils/preloadAssets';
+
+const Bismillah = lazy(() => import('./components/screens/Bismillah').then((m) => ({ default: m.Bismillah })));
+const Names = lazy(() => import('./components/screens/Names').then((m) => ({ default: m.Names })));
+const Parents = lazy(() => import('./components/screens/Parents').then((m) => ({ default: m.Parents })));
+const Nikah = lazy(() => import('./components/screens/Nikah').then((m) => ({ default: m.Nikah })));
+const Countdown = lazy(() => import('./components/screens/Countdown').then((m) => ({ default: m.Countdown })));
+const Wishes = lazy(() => import('./components/screens/Wishes').then((m) => ({ default: m.Wishes })));
+const Rsvp = lazy(() => import('./components/screens/Rsvp').then((m) => ({ default: m.Rsvp })));
+const Story = lazy(() => import('./components/screens/Story').then((m) => ({ default: m.Story })));
+const Dua = lazy(() => import('./components/screens/Dua').then((m) => ({ default: m.Dua })));
+const ThankYou = lazy(() => import('./components/screens/ThankYou').then((m) => ({ default: m.ThankYou })));
 
 const DARK_SCREEN_INDICES = new Set([0, 1, 11]);
 const TOTAL_SCREENS = 12;
@@ -26,6 +25,7 @@ const TOTAL_SCREENS = 12;
 export default function App() {
   const prefersReducedMotion = useReducedMotion();
   const [currentScreen, setCurrentScreen] = useState(0);
+  const [readyScreens, setReadyScreens] = useState(() => new Set([0, 1]));
   const [headerScreen, setHeaderScreen] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -38,9 +38,17 @@ export default function App() {
   const sectionRefs = useRef([]);
   const rafRef = useRef(null);
 
-  useEffect(() => {
-    return prefetchUpcomingScreens(currentScreen);
-  }, [currentScreen]);
+  // Keep section geometry stable; load the current screen and its neighbours only.
+  // Keep previously opened screens mounted so wishes and RSVP input are preserved.
+  const loadNearbyScreens = useCallback((screenIndex) => {
+    setReadyScreens((previous) => {
+      const next = new Set(previous);
+      for (let i = Math.max(0, screenIndex - 1); i <= Math.min(TOTAL_SCREENS - 1, screenIndex + 1); i++) {
+        next.add(i);
+      }
+      return next.size === previous.size ? previous : next;
+    });
+  }, []);
 
   // Sync active section & header dark-light contrast as the user scrolls continuously
   const syncActiveSection = useCallback(() => {
@@ -70,11 +78,12 @@ export default function App() {
       }
     }
 
+    loadNearbyScreens(bestCenterIdx);
     setCurrentScreen((prev) => (prev === bestCenterIdx ? prev : bestCenterIdx));
     setHeaderScreen((prev) => (prev === topIdx ? prev : topIdx));
     const scrolledNow = container.scrollTop > 28;
     setIsScrolled((prev) => (prev === scrolledNow ? prev : scrolledNow));
-  }, []);
+  }, [loadNearbyScreens]);
 
   const handleScroll = useCallback(() => {
     if (rafRef.current !== null) return;
@@ -116,9 +125,10 @@ export default function App() {
           block: 'start',
         });
       }
+      loadNearbyScreens(clamped);
       setCurrentScreen(clamped);
     },
-    [prefersReducedMotion]
+    [prefersReducedMotion, loadNearbyScreens]
   );
 
   const handleTapCover = useCallback(() => {
@@ -157,7 +167,7 @@ export default function App() {
     { id: 'names', overflowClass: 'overflow-x-clip overflow-y-visible z-[5]', render: () => <Names /> },
     { id: 'parents', overflowClass: 'overflow-x-clip overflow-y-visible z-[4]', render: () => <Parents /> },
     { id: 'nikah', overflowClass: 'overflow-hidden z-[2]', render: () => <Nikah /> },
-    { id: 'countdown', overflowClass: 'overflow-hidden z-[2]', render: () => <Countdown /> },
+    { id: 'countdown', overflowClass: 'overflow-hidden z-[2]', render: () => <Countdown active={Math.abs(currentScreen - 6) <= 1} /> },
     { id: 'wishes', overflowClass: 'overflow-x-clip overflow-y-visible z-[4]', render: () => <Wishes /> },
     { id: 'rsvp', overflowClass: 'overflow-x-clip overflow-y-visible z-[4]', render: () => <Rsvp /> },
     { id: 'story', overflowClass: 'overflow-hidden z-[2]', render: () => <Story /> },
@@ -202,13 +212,7 @@ export default function App() {
             }}
             className={`relative w-full h-[100dvh] min-h-[660px] shrink-0 ${section.overflowClass}`}
           >
-            {section.render()}
-            <PaginationDots
-              screenIndex={idx}
-              onNavigate={goToScreen}
-              isDark={DARK_SCREEN_INDICES.has(idx)}
-              mobileDark={idx === 9}
-            />
+            {readyScreens.has(idx) && <Suspense fallback={null}>{section.render()}</Suspense>}
           </div>
         ))}
       </main>

@@ -18,8 +18,9 @@
       href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap"
       rel="stylesheet"
     />
-    <!-- Preload only Screen 1 single lightweight WebP for instant First Paint -->
-    <link rel="preload" as="image" href="/assets/cover-velvet-florals-800.webp" />
+    <!-- Preload the same responsive velvet image the cover actually uses. -->
+    <link rel="preload" as="image" href="/assets/velvet-landscape-1.webp" media="(min-width: 1024px), (min-width: 768px) and (orientation: landscape)" />
+    <link rel="preload" as="image" href="/assets/velvet-burgundy-1-800.webp" media="(max-width: 767.98px), (max-width: 1023.98px) and (orientation: portrait)" />
   </head>
   <body class="antialiased selection:bg-[#5A1220]/20 selection:text-[#5A1220]">
     <div id="root"></div>
