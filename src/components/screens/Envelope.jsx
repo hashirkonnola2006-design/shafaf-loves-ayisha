@@ -9,7 +9,6 @@ import {
 } from 'framer-motion';
 import { INVITATION_CONFIG } from '../../config';
 import { OliveLeafIcon } from '../common/OliveLeafIcon';
-import { VelvetBackdrop } from '../common/VelvetBackdrop';
 
 /**
  * Tactile 3D cotton-paper blind-embossed botanical reliefs for the lower-left and
@@ -46,8 +45,7 @@ function BlindEmbossedEnvelopeFlorals() {
  * launched from Cover:
  * 1. Closed cream cotton envelope sealed with glossy scalloped wax seal.
  * 2. Hairline wax fracture & delicate unsealing shimmer.
- * 3. Real CSS 3D hinged flap (0deg -> +180deg) unfolding out toward the viewer to reveal
- *    its etched vintage gold botanical liner while expanding velvet compression shadow.
+ * 3. The hinged flap folds upward to reveal the botanical liner.
  * 4. Double-gold-bordered "S | A" card gliding upward out of the blind-embossed V-pocket.
  */
 export function Envelope({ onNext, autoAdvanceToken = 0 }) {
@@ -58,7 +56,7 @@ export function Envelope({ onNext, autoAdvanceToken = 0 }) {
   const advanceTimerRef = useRef(null);
   const grainId = useId();
   const { couple, screens } = INVITATION_CONFIG;
-  const openDurationSec = Math.max(2.65, (screens.envelope.autoAdvanceMs || 2500) / 1000);
+  const openDurationSec = 1.58;
 
   // Motion values driving the continuous 60fps physical rig
   const flapDeg = useMotionValue(prefersReducedMotion ? 180 : 0);
@@ -72,13 +70,15 @@ export function Envelope({ onNext, autoAdvanceToken = 0 }) {
 
   // Derived real-time 3D visibility, z-index handoff & dynamic shadows
   const flapZIndex = useTransform(flapDeg, (deg) => (deg >= 89 ? 8 : 24));
-  const topVelvetShadowOpacity = useTransform(flapDeg, [45, 165], [0, 1]);
-  const topVelvetShadowScale = useTransform(flapDeg, [45, 180], [0.45, 1]);
+  // Project the hinge to a 2D scale. WebKit need not composite 3D SVG backfaces.
+  const flapScaleY = useTransform(flapDeg, (deg) => Math.cos(deg * Math.PI / 180));
+  const outerFaceOpacity = useTransform(flapDeg, [87, 90], [1, 0]);
+  const linerOpacity = useTransform(flapDeg, [90, 93], [0, 1]);
   const cardTopTransform = useTransform(cardYPct, (v) => `${v}%`);
   const barScale = useTransform(barProgress, [0, 100], [0, 1]);
   const replayHintOpacity = useTransform(barProgress, [92, 100], [0, 0.72]);
 
-  const hasStarted = isInView || replayCount > 0;
+  const hasStarted = autoAdvanceToken > 0 || isInView || replayCount > 0;
 
   useEffect(() => {
     if (!hasStarted) return undefined;
@@ -107,22 +107,22 @@ export function Envelope({ onNext, autoAdvanceToken = 0 }) {
 
     const anims = [
       animate(barProgress, 100, { duration: openDurationSec, ease: 'linear' }),
-      animate(crackProgress, 1, { delay: 0.13, duration: 0.36, ease: 'easeOut' }),
-      animate(waxScale, [1, 1.035, 0.96], { delay: 0.36, duration: 0.38, ease: 'easeOut' }),
-      animate(waxY, 9, { delay: 0.42, duration: 0.32, ease: 'easeIn' }),
-      animate(waxRotation, 11, { delay: 0.42, duration: 0.32, ease: 'easeOut' }),
-      animate(waxOpacity, 0, { delay: 0.52, duration: 0.22, ease: 'easeOut' }),
+      animate(crackProgress, 1, { delay: 0.02, duration: 0.15, ease: 'easeOut' }),
+      animate(waxScale, [1, 1.035, 0.96], { delay: 0.10, duration: 0.23, ease: 'easeOut' }),
+      animate(waxY, 9, { delay: 0.13, duration: 0.22, ease: 'easeIn' }),
+      animate(waxRotation, 11, { delay: 0.13, duration: 0.22, ease: 'easeOut' }),
+      animate(waxOpacity, 0, { delay: 0.16, duration: 0.19, ease: 'easeOut' }),
       // Lift on the paper fold, then settle behind the pocket.
       animate(flapDeg, [0, 8, 105, 176], {
-        delay: 0.55,
-        duration: 1.04,
+        delay: 0.20,
+        duration: 0.68,
         times: [0, 0.18, 0.63, 1],
         ease: [[0.4, 0, 0.9, 1], [0.4, 0, 0.45, 1], [0.15, 0.65, 0.35, 1]],
       }),
       // Slide the card through the pocket only after the flap clears it.
       animate(cardYPct, [145, 48, -101], {
-        delay: 1.34,
-        duration: 1.22,
+        delay: 0.76,
+        duration: 0.79,
         times: [0, 0.35, 1],
         ease: [[0.3, 0, 0.65, 1], [0.18, 0.58, 0.35, 1]],
       }),
@@ -156,7 +156,7 @@ export function Envelope({ onNext, autoAdvanceToken = 0 }) {
       if (!bounds) return;
       const visible = Math.min(bounds.bottom, window.innerHeight) - Math.max(bounds.top, 0);
       if (visible >= bounds.height * 0.45) onNext?.();
-    }, prefersReducedMotion ? 260 : Math.round(openDurationSec * 1000 + 420));
+    }, prefersReducedMotion ? 260 : Math.round(openDurationSec * 1000 + 320));
 
     return () => clearTimeout(advanceTimerRef.current);
   }, [autoAdvanceToken, hasStarted, onNext, openDurationSec, prefersReducedMotion]);
@@ -187,22 +187,13 @@ export function Envelope({ onNext, autoAdvanceToken = 0 }) {
         }
       }}
       aria-label="Opening wedding invitation envelope"
-      className="relative w-full h-full flex flex-col items-center justify-center overflow-hidden cursor-pointer select-none px-4 bg-transparent"
+      className="relative w-full h-full flex flex-col items-center justify-center overflow-hidden cursor-pointer touch-manipulation select-none px-4 bg-transparent"
     >
-      {/* Full-bleed Widescreen/Portrait Velvet Backdrop + Lighting, with a defined edge above the next section */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none bg-burgundy-velvet-fallback"
-      >
-        <VelvetBackdrop variant={1} showGlow />
-      </div>
-
       {/* Main Envelope & Botanical Props Assembly */}
       <div className="relative z-10 flex flex-col items-center w-full mt-5 md:mt-10 lg:mt-14">
-        {/* 3D Perspective Container for the Hinged Cotton Envelope (NO filter or overflow-hidden on this wrapper!) */}
+        {/* Cotton envelope with a lightweight, top-hinged flap */}
         <div
           className="relative w-[78%] max-w-[335px] md:max-w-[365px] lg:max-w-none lg:w-[clamp(360px,28vw,490px)] aspect-[320/220]"
-          style={{ perspective: '1200px' }}
         >
           {/* Base Velvet Pocket Shadow under Envelope Body */}
           <div
@@ -211,18 +202,6 @@ export function Envelope({ onNext, autoAdvanceToken = 0 }) {
             style={{
               background:
                 'radial-gradient(ellipse at 52% 62%, rgba(8, 1, 2, 0.92) 0%, rgba(16, 2, 5, 0.72) 44%, rgba(28, 4, 8, 0.3) 64%, transparent 78%)',
-            }}
-          />
-
-          {/* Dynamic Upper Velvet Shadow expanding cleanly behind Opening Top Flap */}
-          <motion.div
-            aria-hidden="true"
-            className="absolute -inset-x-[10%] -top-[65%] bottom-[45%] z-[4] pointer-events-none origin-bottom"
-            style={{
-              opacity: topVelvetShadowOpacity,
-              scaleY: topVelvetShadowScale,
-              background:
-                'radial-gradient(ellipse at 52% 72%, rgba(8, 1, 2, 0.90) 0%, rgba(16, 2, 5, 0.68) 46%, transparent 76%)',
             }}
           />
 
@@ -279,24 +258,20 @@ export function Envelope({ onNext, autoAdvanceToken = 0 }) {
             className="absolute -bottom-[26%] right-[3%] w-[22px] h-[22px] object-contain -rotate-[22deg] z-[5] pointer-events-none brightness-[0.82] contrast-[1.06] sepia-[0.12] drop-shadow-[3px_6px_5px_rgba(8,1,2,0.88)]"
           />
 
-          {/* 3D HINGED ENVELOPE FLAP (rotates cleanly 0deg closed -> +180deg open upward around top edge) */}
+          {/* Collapse and unfold around the top crease without 3D layers. */}
           <motion.div
             aria-hidden="true"
             className="absolute top-0 left-0 right-0 h-[60%] pointer-events-none"
             style={{
               zIndex: flapZIndex,
-              rotateX: flapDeg,
+              scaleY: flapScaleY,
               transformOrigin: '50% 0%',
-              transformStyle: 'preserve-3d',
             }}
           >
             {/* OUTER CLOSED PAPER FACE (visible when 0deg .. 89deg) */}
             <motion.div
               className="absolute inset-0"
-              style={{
-                backfaceVisibility: 'hidden',
-                WebkitBackfaceVisibility: 'hidden',
-              }}
+              style={{ opacity: outerFaceOpacity }}
             >
               <svg
                 viewBox="0 0 320 132"
@@ -325,15 +300,10 @@ export function Envelope({ onNext, autoAdvanceToken = 0 }) {
               </svg>
             </motion.div>
 
-            {/* INNER BOTANICAL GOLD LINER FACE (pre-rotated 180deg, revealed upright at +180deg!) */}
+            {/* Inverted liner face, revealed once the flap passes the fold. */}
             <motion.div
               className="absolute inset-0"
-              style={{
-                transform: 'rotateX(180deg)',
-                transformOrigin: '50% 50%',
-                backfaceVisibility: 'hidden',
-                WebkitBackfaceVisibility: 'hidden',
-              }}
+              style={{ opacity: linerOpacity, transform: 'scaleY(-1)' }}
             >
               <svg
                 viewBox="0 0 320 132"

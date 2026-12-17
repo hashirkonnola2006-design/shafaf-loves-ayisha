@@ -2,7 +2,6 @@ import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ChevronUp } from 'lucide-react';
 import { INVITATION_CONFIG } from '../../config';
-import { VelvetBackdrop } from '../common/VelvetBackdrop';
 
 /**
  * Screen 1: Dark burgundy velvet cover with top-left gypsophila, monogram, and "Tap to Open".
@@ -23,11 +22,8 @@ export function Cover({ onNext }) {
         }
       }}
       aria-label="Wedding invitation cover. Tap to open."
-      className="relative w-full h-full flex flex-col items-center justify-center bg-burgundy-velvet-fallback overflow-hidden cursor-pointer select-none"
+      className="relative w-full h-full flex flex-col items-center justify-center bg-transparent overflow-hidden cursor-pointer touch-manipulation select-none"
     >
-      {/* Full-bleed Widescreen/Portrait Velvet Backdrop + Lighting + 20s Sweep */}
-      <VelvetBackdrop variant={1} showGlow />
-
       {/* Crisp top-left hanging Baby's-Breath spray (anchored to corner so visible at any aspect ratio) */}
       <motion.img
         src="/assets/gypsophila-sprig-velvet.webp"

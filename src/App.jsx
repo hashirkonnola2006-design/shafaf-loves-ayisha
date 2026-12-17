@@ -4,6 +4,7 @@ import { INVITATION_CONFIG } from './config';
 import { HeaderBar } from './components/common/HeaderBar';
 import { DrawerMenu } from './components/common/DrawerMenu';
 import { CreamPaperBackdrop } from './components/common/CreamPaperBackdrop';
+import { VelvetBackdrop } from './components/common/VelvetBackdrop';
 import { Cover } from './components/screens/Cover';
 import { Envelope } from './components/screens/Envelope';
 import { ambientAudio } from './utils/audioPlayer';
@@ -116,10 +117,14 @@ export default function App() {
   }, [menuOpen]);
 
   const goToScreen = useCallback(
-    (targetIndex) => {
+    (targetIndex, immediate = false) => {
       const clamped = Math.max(0, Math.min(TOTAL_SCREENS - 1, targetIndex));
       const targetEl = sectionRefs.current[clamped];
-      if (targetEl) {
+      if (targetEl && immediate && scrollContainerRef.current) {
+        // A direct scroll offset avoids the async smooth-scroll handoff on iOS.
+        const container = scrollContainerRef.current;
+        container.scrollTop += targetEl.getBoundingClientRect().top - container.getBoundingClientRect().top;
+      } else if (targetEl) {
         targetEl.scrollIntoView({
           behavior: prefersReducedMotion ? 'auto' : 'smooth',
           block: 'start',
@@ -133,7 +138,7 @@ export default function App() {
 
   const handleTapCover = useCallback(() => {
     setEnvelopeAutoToken((t) => t + 1);
-    goToScreen(1);
+    goToScreen(1, true);
   }, [goToScreen]);
 
   const handleEnvelopeNext = useCallback(() => goToScreen(2), [goToScreen]);
@@ -177,6 +182,23 @@ export default function App() {
     { id: 'thankyou', overflowClass: 'overflow-hidden z-[5]', render: () => <ThankYou /> },
   ];
 
+  const renderSection = (section, idx) => (
+    <div
+      key={section.id}
+      id={`section-${section.id}`}
+      data-screen-index={idx}
+      ref={(el) => {
+        sectionRefs.current[idx] = el;
+      }}
+      className={`relative w-full h-screen supports-[height:100dvh]:h-[100dvh] min-h-[660px] shrink-0 ${section.overflowClass}`}
+    >
+      {idx > 1 && (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-[#8a6556]/30" />
+      )}
+      {readyScreens.has(idx) && <Suspense fallback={null}>{section.render()}</Suspense>}
+    </div>
+  );
+
   return (
     <div className="fixed inset-0 w-screen h-[100dvh] overflow-clip bg-[#2a0509]">
       {/* Ivory paper backdrop behind individual sections */}
@@ -200,26 +222,15 @@ export default function App() {
         id="invitation-scroll"
         ref={scrollContainerRef}
         onScroll={handleScroll}
-        className={`fixed inset-0 w-screen h-[100dvh] overflow-y-auto overflow-x-hidden overscroll-y-contain ${
-          prefersReducedMotion ? '' : 'scroll-smooth'
-        }`}
+        className="fixed inset-0 w-screen h-[100dvh] overflow-y-auto overflow-x-hidden overscroll-y-contain"
       >
-        {sections.map((section, idx) => (
-          <div
-            key={section.id}
-            id={`section-${section.id}`}
-            data-screen-index={idx}
-            ref={(el) => {
-              sectionRefs.current[idx] = el;
-            }}
-            className={`relative w-full h-[100dvh] min-h-[660px] shrink-0 ${section.overflowClass}`}
-          >
-            {idx > 0 && (
-              <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-[#8a6556]/30" />
-            )}
-            {readyScreens.has(idx) && <Suspense fallback={null}>{section.render()}</Suspense>}
+        <div className="relative isolate" data-opening-velvet>
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-burgundy-velvet-fallback">
+            <VelvetBackdrop variant={1} showGlow />
           </div>
-        ))}
+          {sections.slice(0, 2).map(renderSection)}
+        </div>
+        {sections.slice(2).map((section, idx) => renderSection(section, idx + 2))}
       </main>
 
       <DrawerMenu
