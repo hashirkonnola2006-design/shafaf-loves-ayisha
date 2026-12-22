@@ -33,7 +33,7 @@ export default function App() {
   const [musicEnabled, setMusicEnabled] = useState(
     INVITATION_CONFIG.audio.enabledByDefault
   );
-  const [envelopeAutoToken, setEnvelopeAutoToken] = useState(0);
+  const [envelopeOpened, setEnvelopeOpened] = useState(false);
 
   const scrollContainerRef = useRef(null);
   const sectionRefs = useRef([]);
@@ -64,7 +64,7 @@ export default function App() {
     const header = y + 44;
     const nearest = (position) => {
       const idx = geometry.ends.findIndex((end) => position < end);
-      return idx === -1 ? TOTAL_SCREENS - 1 : idx;
+      return idx === -1 ? Math.max(0, geometry.ends.length - 1) : idx;
     };
     const visible = nearest(center);
     const top = nearest(header);
@@ -96,7 +96,7 @@ export default function App() {
       const scroll = container.scrollTop;
       geometryRef.current = {
         viewport,
-        ends: sectionRefs.current.map((el) => el.getBoundingClientRect().bottom - top + scroll),
+        ends: sectionRefs.current.filter(Boolean).map((el) => el.getBoundingClientRect().bottom - top + scroll),
       };
       syncActiveSection();
     };
@@ -112,8 +112,9 @@ export default function App() {
       observer?.disconnect();
       window.removeEventListener('resize', measure);
       if (rafRef.current !== null) window.cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
     };
-  }, [syncActiveSection]);
+  }, [syncActiveSection, envelopeOpened]);
   // Close drawer with Escape
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -127,7 +128,7 @@ export default function App() {
 
   const goToScreen = useCallback(
     (targetIndex, immediate = false) => {
-      const clamped = Math.max(0, Math.min(TOTAL_SCREENS - 1, targetIndex));
+      const clamped = Math.max(0, Math.min(envelopeOpened ? TOTAL_SCREENS - 1 : 1, targetIndex));
       const targetEl = sectionRefs.current[clamped];
       if (targetEl && immediate && scrollContainerRef.current) {
         // A direct scroll offset avoids the async smooth-scroll handoff on iOS.
@@ -142,15 +143,39 @@ export default function App() {
       loadNearbyScreens(clamped);
       setCurrentScreen(clamped);
     },
-    [loadNearbyScreens]
+    [loadNearbyScreens, envelopeOpened]
   );
 
   const handleTapCover = useCallback(() => {
-    setEnvelopeAutoToken((t) => t + 1);
     goToScreen(1, true);
+    sectionRefs.current[1]?.querySelector('.opening-mail__envelope')?.focus({ preventScroll: true });
   }, [goToScreen]);
 
-  const handleEnvelopeNext = useCallback(() => goToScreen(2), [goToScreen]);
+  const handleEnvelopeNext = useCallback(() => {
+    if (envelopeOpened) {
+      goToScreen(2);
+      sectionRefs.current[2]?.focus({ preventScroll: true });
+      return;
+    }
+    loadNearbyScreens(2);
+    setEnvelopeOpened(true);
+  }, [envelopeOpened, goToScreen, loadNearbyScreens]);
+
+  // Mount the invitation only after the opening animation finishes. Until then
+  // the actual scroll boundary is the envelope, rather than a touch-event trap.
+  useEffect(() => {
+    if (!envelopeOpened) return;
+    const target = sectionRefs.current[2];
+    if (!target) return;
+    const frame = requestAnimationFrame(() => {
+      target.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        block: 'start',
+      });
+      target.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [envelopeOpened]);
 
   const handleToggleMusic = () => {
     setMusicEnabled((prev) => {
@@ -175,7 +200,6 @@ export default function App() {
       overflowClass: 'overflow-hidden',
       render: () => (
         <Envelope
-          autoAdvanceToken={envelopeAutoToken}
           onNext={handleEnvelopeNext}
         />
       ),
@@ -197,6 +221,7 @@ export default function App() {
       key={section.id}
       id={`section-${section.id}`}
       data-screen-index={idx}
+      tabIndex={idx === 2 ? -1 : undefined}
       ref={(el) => {
         sectionRefs.current[idx] = el;
       }}
@@ -228,6 +253,7 @@ export default function App() {
         musicEnabled={musicEnabled}
         onToggleMusic={handleToggleMusic}
         menuOpen={menuOpen}
+        invitationLocked={!envelopeOpened}
         onOpenMenu={() => { setMenuLoaded(true); setMenuOpen(true); }}
       />
 
@@ -247,7 +273,7 @@ export default function App() {
           </div>
           {sections.slice(0, 2).map(renderSection)}
         </div>
-        {sections.slice(2).map((section, idx) => renderSection(section, idx + 2))}
+        {envelopeOpened && sections.slice(2).map((section, idx) => renderSection(section, idx + 2))}
       </main>
 
       {menuLoaded && <Suspense fallback={null}><DrawerMenu

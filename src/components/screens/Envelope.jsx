@@ -1,41 +1,44 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { INVITATION_CONFIG } from '../../config';
 import { OliveLeafIcon } from '../common/OliveLeafIcon';
 
-export function Envelope({ onNext, autoAdvanceToken = 0 }) {
-  const sectionRef = useRef(null);
-  const timerRef = useRef(null);
-  const [inView, setInView] = useState(false);
-  const [replay, setReplay] = useState(0);
+export function Envelope({ onNext }) {
+  const [phase, setPhase] = useState('sealed');
+  const [run, setRun] = useState(0);
   const { couple, screens } = INVITATION_CONFIG;
-  const started = inView || autoAdvanceToken > 0 || replay > 0;
+  const opening = phase === 'opening' || phase === 'replaying';
+  const started = phase !== 'sealed';
+
+  const startOpening = () => {
+    if (opening) return;
+    if (phase === 'opened') {
+      onNext?.();
+      return;
+    }
+    // Warm the first page while the existing lightweight CSS animation plays.
+    import('./Bismillah').catch(() => {});
+    setRun((count) => count + 1);
+    setPhase('opening');
+  };
 
   useEffect(() => {
-    if (!sectionRef.current || !('IntersectionObserver' in window)) return undefined;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setInView(true);
-        observer.disconnect();
-      }
-    }, { threshold: 0.65 });
-    observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, []);
+    if (!opening) return undefined;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const timer = setTimeout(() => {
+      setPhase('opened');
+      if (phase === 'opening') onNext?.();
+    }, reduce ? 100 : 1950);
+    return () => clearTimeout(timer);
+  }, [opening, phase, onNext]);
 
-  useEffect(() => {
-    if (!autoAdvanceToken) return undefined;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    timerRef.current = setTimeout(() => {
-      const box = sectionRef.current?.getBoundingClientRect();
-      if (box && Math.min(box.bottom, window.innerHeight) - Math.max(box.top, 0) >= box.height * 0.45) onNext?.();
-    }, reduced ? 400 : 2290);
-    return () => clearTimeout(timerRef.current);
-  }, [autoAdvanceToken, onNext]);
+  const label = opening ? screens.envelope.openingLabel
+    : phase === 'opened' ? 'Continue to the invitation'
+    : 'Tap the seal to open';
 
   return (
-    <section className="opening-mail" ref={sectionRef} aria-label="Opening wedding invitation envelope">
-      <div className="opening-mail__scene" key={`${autoAdvanceToken}:${replay}`} data-play={started}>
-        <button type="button" className="opening-mail__envelope" onClick={onNext} aria-label="Continue to the invitation">
+    <section className="opening-mail" aria-label="Opening wedding invitation envelope">
+      <div className="opening-mail__scene" key={run} data-play={started}>
+        <button type="button" className="opening-mail__envelope" onClick={startOpening} disabled={opening} aria-label={phase === 'sealed' ? 'Open the envelope' : label}>
           <span className="mail-back" aria-hidden="true" />
           <span className="mail-flap mail-flap--inside" aria-hidden="true" />
           <span className="mail-card-slot" aria-hidden="true">
@@ -57,15 +60,21 @@ export function Envelope({ onNext, autoAdvanceToken = 0 }) {
           <span className="mail-flap mail-flap--closed" aria-hidden="true" />
           <img src="/assets/wax-seal.svg" alt="" className="mail-seal" />
         </button>
-        <div className="opening-mail__status">
-          <p>{screens.envelope.openingLabel}</p>
-          <span className="opening-mail__progress" aria-hidden="true"><i /></span>
+        <div className="opening-mail__status" aria-live="polite">
+          {opening ? (
+            <>
+              <p>{label}</p>
+              <span className="opening-mail__progress" aria-hidden="true"><i /></span>
+            </>
+          ) : (
+            <button type="button" className="opening-cover__cta opening-mail__cta" onClick={startOpening}>{label}</button>
+          )}
         </div>
       </div>
-      <button type="button" className="opening-mail__replay" data-replay-envelope="true" data-ready={started} onClick={() => {
-        clearTimeout(timerRef.current);
-        setReplay((count) => count + 1);
-      }}>Replay Opening</button>
+      {phase === 'opened' && <button type="button" className="opening-mail__replay" data-replay-envelope="true" data-ready="true" onClick={() => {
+        setRun((count) => count + 1);
+        setPhase('replaying');
+      }}>Replay Opening</button>}
     </section>
   );
 }

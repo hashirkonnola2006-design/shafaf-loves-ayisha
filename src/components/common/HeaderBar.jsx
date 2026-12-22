@@ -20,6 +20,7 @@ export function HeaderBar({
   onToggleMusic,
   onOpenMenu,
   menuOpen = false,
+  invitationLocked = false,
 }) {
   const leftIsDark = isDark;
   const rightIsDark = rightDark !== undefined ? rightDark : isDark;
@@ -77,7 +78,7 @@ export function HeaderBar({
       </div>
 
       {/* Center: Editorial Inline Navigation (1024px+ Desktop) */}
-      <nav
+      {!invitationLocked && <nav
         aria-label="Desktop section navigation"
         className="hidden lg:flex items-center gap-[1.5vw] xl:gap-[2.2vw] pointer-events-auto"
       >
@@ -108,7 +109,7 @@ export function HeaderBar({
             </button>
           );
         })}
-      </nav>
+      </nav>}
 
       {/* Right: Desktop Speaker Icon + SOUND OFF / SOUND ON | Mobile & Tablet Hamburger */}
       <div className="min-w-[84px] flex items-center justify-end">
@@ -121,7 +122,7 @@ export function HeaderBar({
             }}
             aria-label={musicEnabled ? 'Mute ambient sound' : 'Play ambient sound'}
             aria-pressed={musicEnabled}
-            className={`hidden lg:inline-flex items-center gap-2.5 pointer-events-auto transition-opacity duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[4px] rounded-sm select-none ${soundClasses}`}
+            className={`${invitationLocked ? 'inline-flex' : 'hidden lg:inline-flex'} min-h-11 items-center gap-2.5 pointer-events-auto transition-opacity duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[4px] rounded-sm select-none ${soundClasses}`}
           >
             {musicEnabled ? (
               <>
@@ -160,8 +161,8 @@ export function HeaderBar({
           </button>
         )}
 
-        {/* Mobile & Tablet (<1024px) Minimal Blended Hamburger Button */}
-        <button
+        {/* Keep section navigation unavailable until the envelope opens. */}
+        {!invitationLocked && <button
           type="button"
           onClick={(e) => {
             e.stopPropagation();
@@ -183,7 +184,7 @@ export function HeaderBar({
               className={`block h-[1.25px] w-full rounded-full transition-colors duration-300 ${lineColor}`}
             />
           </span>
-        </button>
+        </button>}
       </div>
     </header>
   );

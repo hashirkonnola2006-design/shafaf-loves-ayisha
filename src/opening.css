@@ -141,3 +141,19 @@
 }
 .opening-cover:focus-visible .opening-cover__cta,
 .opening-cover:hover .opening-cover__cta { background: #51232b; border-color: #f7e9dd; }
+
+/* The opening prompt is a real tap target, not just decorative text. */
+.opening-mail__cta { pointer-events: auto; font-size: clamp(17px, 4.8vw, 23px); cursor: pointer; }
+.opening-mail__cta:hover, .opening-mail__cta:focus-visible { background: #51232b; border-color: #f7e9dd; }
+.opening-mail__envelope:disabled { cursor: default; }
+.opening-mail__replay[data-ready="true"] { visibility: visible; animation: none; }
+#section-bismillah:focus { outline: none; }
+@media (max-height: 480px) and (orientation: landscape) {
+  .opening-mail__envelope { top: 30%; width: min(58svh, 310px); }
+  .opening-mail__status { bottom: 5%; }
+  .opening-mail__cta { min-height: 38px; font-size: 16px; }
+  .opening-mail__replay { left: auto; right: 2%; bottom: 4%; transform: none; }
+}
+
+.opening-cover__swipe-hint { font-size: 13px; line-height: 1.3; font-style: italic; opacity: .88; }
+@media (min-width: 1024px) and (pointer: fine) { .opening-cover__swipe-hint { display: none; } }

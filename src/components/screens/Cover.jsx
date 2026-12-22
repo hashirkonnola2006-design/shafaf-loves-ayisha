@@ -19,6 +19,7 @@ export function Cover({ onNext }) {
       </span>
       <span className="opening-cover__prompt">
         <span className="opening-cover__cta"><ChevronUp size={17} strokeWidth={1.5} aria-hidden="true" /> {screens.cover.tapPrompt}</span>
+        <span className="opening-cover__swipe-hint">or swipe up</span>
       </span>
     </button>
   );
