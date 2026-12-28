@@ -40,6 +40,8 @@ export interface InvitationConfig {
   introVideoUrl?: string;
   shareText: string;
   creditLine?: string;
+  /** Enable only after the guest storage endpoint is configured and verified. */
+  guestSubmissionsEnabled?: boolean;
 }
 
 export const invitationConfig: InvitationConfig = {
@@ -50,6 +52,7 @@ export const invitationConfig: InvitationConfig = {
   },
   eventDateISO: '2027-01-17T10:00:00+05:30',
   eventDurationHours: 6,
+  guestSubmissionsEnabled: false,
   dateDisplay: {
     day: '17',
     month: 'JAN',

@@ -6,18 +6,8 @@ import { EnvelopeSection } from './components/EnvelopeSection';
 import { BismillahSection } from './components/BismillahSection';
 import { HeroSection } from './components/HeroSection';
 
-const DateScratchSection = lazy(() =>
-  import('./components/DateScratchSection').then((m) => ({ default: m.DateScratchSection }))
-);
-const TimelineSection = lazy(() =>
-  import('./components/TimelineSection').then((m) => ({ default: m.TimelineSection }))
-);
-const CountdownSection = lazy(() =>
-  import('./components/CountdownSection').then((m) => ({ default: m.CountdownSection }))
-);
-const LocationFooterSection = lazy(() =>
-  import('./components/LocationFooterSection').then((m) => ({ default: m.LocationFooterSection }))
-);
+import { Blessings, Nikah, CountdownReference, WishesReference, RSVPReference, StoryReference } from './components/ReferenceSections';
+
 const DuaSection = lazy(() =>
   import('./components/DuaSection').then((m) => ({ default: m.DuaSection }))
 );
@@ -30,10 +20,12 @@ const NAV_LINKS = [
   { id: 'envelope', label: 'Envelope' },
   { id: 'bismillah', label: 'Bismillah' },
   { id: 'invitation', label: 'Invitation' },
-  { id: 'the-date', label: 'The Date' },
-  { id: 'event-details', label: 'Order of the Day' },
+  { id: 'parents', label: 'Blessings' },
+  { id: 'nikah', label: 'Nikah' },
   { id: 'countdown', label: 'Countdown' },
-  { id: 'location', label: 'Venue & Map' },
+  { id: 'wishes', label: 'Wishes' },
+  { id: 'rsvp', label: 'RSVP' },
+  { id: 'story', label: 'Our Story' },
   { id: 'dua', label: 'Dua' },
   { id: 'thank-you', label: 'Thank You' },
 ];
@@ -181,10 +173,12 @@ export default function App() {
         <BismillahSection />
         <HeroSection />
         <Suspense fallback={null}>
-          <DateScratchSection />
-          <TimelineSection />
-          <CountdownSection />
-          <LocationFooterSection />
+          <Blessings />
+          <Nikah />
+          <CountdownReference />
+          <WishesReference />
+          <RSVPReference />
+          <StoryReference />
           <DuaSection />
           <ThankYouSection />
         </Suspense>
