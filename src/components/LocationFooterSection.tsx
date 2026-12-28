@@ -76,7 +76,6 @@ export function LocationFooterSection() {
               <iframe
                 title={`Google Map location for ${invitationConfig.venueName}`}
                 src={mapEmbedSrc}
-                loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
                 className="venue-map-iframe"

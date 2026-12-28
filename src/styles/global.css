@@ -47,6 +47,8 @@ html {
   background-color: var(--velvet-base);
   color: var(--burgundy-ink);
   -webkit-tap-highlight-color: transparent;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 body {
@@ -58,6 +60,21 @@ body {
   background-color: var(--velvet-base);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.site-drawer::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.site-drawer {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 img {
@@ -78,24 +95,24 @@ img {
   position: relative;
   width: 100%;
   background-color: var(--velvet-base);
-  background-image:
-    radial-gradient(ellipse at 50% 24%, rgba(92, 22, 34, 0.36) 0%, rgba(42, 6, 12, 0.72) 100%),
-    url('/assets/velvet-burgundy-fold.webp');
-  background-size: cover, cover;
-  background-position: center top, center top;
-  background-repeat: no-repeat;
+  background-image: radial-gradient(ellipse at 50% 28%, #47101a 0%, #320810 58%, #24050a 100%);
   color: var(--ivory-ink);
 }
 
 .velvet-fold-layer {
   position: absolute;
-  inset: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 54%;
   z-index: 0;
   pointer-events: none;
   background-image: url('/assets/velvet-burgundy-fold.webp');
   background-size: cover;
   background-position: center bottom;
-  opacity: 0.94;
+  opacity: 0.92;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.35) 38%, #000 76%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.35) 38%, #000 76%);
 }
 
 .ivory-surface {
@@ -168,6 +185,7 @@ img {
 
 .site-header--burgundy {
   color: var(--ivory-ink);
+  text-shadow: 0 1px 12px rgba(24, 3, 7, 0.88), 0 0 6px rgba(24, 3, 7, 0.72);
 }
 
 .site-header--ivory {

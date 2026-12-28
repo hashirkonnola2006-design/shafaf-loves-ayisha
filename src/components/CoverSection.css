@@ -25,6 +25,8 @@
   pointer-events: none;
   z-index: 2;
   filter: drop-shadow(0 8px 18px rgba(18, 2, 5, 0.42));
+  -webkit-mask-image: radial-gradient(circle 54px at 36px 28px, rgba(0, 0, 0, 0.34) 0%, #000 78%);
+  mask-image: radial-gradient(circle 54px at 36px 28px, rgba(0, 0, 0, 0.34) 0%, #000 78%);
   will-change: transform;
 }
 

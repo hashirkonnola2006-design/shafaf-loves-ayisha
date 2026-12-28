@@ -17,27 +17,19 @@ export function CoverSection({ onTapToOpen }: CoverSectionProps) {
   useEffect(() => {
     const prefersReduced =
       typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
+    if (prefersReduced || !floraRef.current) return;
 
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '.cover-reveal',
-        { opacity: 0, y: 16 },
-        { opacity: 1, y: 0, duration: 0.9, stagger: 0.14, ease: 'power2.out', clearProps: 'transform' }
-      );
-
-      if (floraRef.current) {
-        gsap.to(floraRef.current, {
-          yPercent: 6,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
-          },
-        });
-      }
+      gsap.to(floraRef.current, {
+        yPercent: 6,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -56,7 +48,7 @@ export function CoverSection({ onTapToOpen }: CoverSectionProps) {
       className="cover-section velvet-surface"
       aria-label="Wedding invitation cover"
     >
-      {/* Draped velvet fold accent sweeping across lower half */}
+      {/* Soft velvet folds concentrated along lower half */}
       <div className="velvet-fold-layer" aria-hidden="true" />
 
       {/* Photographic white baby's breath cascading from upper-left */}
@@ -65,8 +57,8 @@ export function CoverSection({ onTapToOpen }: CoverSectionProps) {
         src="/assets/cover-babys-breath.webp"
         alt=""
         aria-hidden="true"
-        width={443}
-        height={820}
+        width={346}
+        height={640}
         fetchPriority="high"
         className="cover-babys-breath"
       />
@@ -85,7 +77,7 @@ export function CoverSection({ onTapToOpen }: CoverSectionProps) {
 
       <button
         type="button"
-        className="cover-tap-btn cover-reveal"
+        className="cover-tap-btn"
         onClick={handleOpenClick}
         aria-label="Tap to open envelope invitation"
       >

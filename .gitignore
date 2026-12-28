@@ -11,6 +11,9 @@ node_modules
 dist
 dist-ssr
 *.local
+screenshots
+design refernces
+Elegant Gold-Sealed Floral Invitation.png
 
 # Editor directories and files
 .vscode/*
