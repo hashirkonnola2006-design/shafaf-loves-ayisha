@@ -1,0 +1,330 @@
+.location-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding:
+    max(96px, calc(env(safe-area-inset-top) + 72px))
+    max(20px, env(safe-area-inset-right))
+    max(72px, calc(env(safe-area-inset-bottom) + 52px))
+    max(20px, env(safe-area-inset-left));
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.location-split-layout {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.location-details-col {
+  display: contents;
+}
+
+.venue-eyebrow {
+  order: 1;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(11px, 2.8vw, 14px);
+  letter-spacing: 0.28em;
+  padding-left: 0.28em;
+  text-transform: uppercase;
+  color: var(--burgundy-muted);
+}
+
+.venue-name {
+  order: 2;
+  margin-top: 8px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(42px, 11vw, 60px);
+  line-height: 1.06;
+  color: var(--burgundy-ink);
+  white-space: nowrap;
+}
+
+.venue-address {
+  order: 3;
+  margin-top: 10px;
+  max-width: 340px;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(17.5px, 4.5vw, 21px);
+  line-height: 1.4;
+  color: var(--burgundy-ink);
+  text-wrap: balance;
+}
+
+.venue-address-line {
+  display: inline;
+}
+
+.venue-divider {
+  order: 4;
+  display: block;
+  width: clamp(88px, 22vw, 110px);
+  height: 1px;
+  margin: clamp(16px, 2.6svh, 22px) auto;
+  background-color: var(--burgundy-hairline);
+}
+
+/* Framed Google Map (mobile: full width minus 20px margins, ~48svh) */
+.venue-map-col {
+  order: 5;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.venue-map-frame {
+  position: relative;
+  width: 100%;
+  height: clamp(250px, 48svh, 410px);
+  padding: 6px;
+  border: 1px solid rgba(71, 17, 27, 0.36);
+  border-radius: 4px;
+  background-color: var(--ivory-paper);
+}
+
+.venue-map-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(71, 17, 27, 0.16);
+  border-radius: 2px;
+  background-color: var(--ivory-paper-warm);
+}
+
+.venue-map-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* Mobile Touch-Scroll Guard */
+.venue-map-touch-shield {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.venue-map-touch-hint,
+.venue-map-lock-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 5px 11px;
+  border-radius: 2px;
+  background: rgba(243, 236, 228, 0.94);
+  border: 1px solid rgba(71, 17, 27, 0.4);
+  color: var(--burgundy-ink);
+  font-family: var(--font-serif);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.venue-map-lock-btn {
+  z-index: 4;
+  cursor: pointer;
+}
+
+.venue-datetime {
+  order: 6;
+  margin-top: clamp(20px, 3.2svh, 28px);
+}
+
+.venue-date {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(20px, 5vw, 24px);
+  line-height: 1.3;
+  color: var(--burgundy-ink);
+}
+
+.venue-time-range {
+  margin-top: 3px;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(19px, 4.8vw, 23px);
+  line-height: 1.3;
+  color: var(--burgundy-ink);
+}
+
+.venue-actions {
+  order: 7;
+  margin-top: clamp(20px, 3.4svh, 28px);
+  width: 100%;
+  max-width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.venue-btn-primary,
+.venue-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 2px;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(17px, 4.3vw, 20px);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.venue-btn-primary {
+  border: 1px solid var(--burgundy-ink);
+  background-color: var(--burgundy-ink);
+  color: var(--ivory-ink);
+}
+
+.venue-btn-primary:hover {
+  transform: translateY(-2px);
+  background-color: var(--burgundy-ink-deep);
+}
+
+.venue-btn-outline {
+  border: 1px solid var(--burgundy-hairline);
+  background-color: transparent;
+  color: var(--burgundy-ink);
+}
+
+.venue-btn-outline:hover {
+  transform: translateY(-2px);
+  border-color: var(--burgundy-ink);
+}
+
+@media (min-width: 900px) {
+  .location-section {
+    padding:
+      clamp(76px, 8svh, 96px)
+      clamp(32px, 5vw, 84px)
+      clamp(40px, 5svh, 64px);
+  }
+
+  .location-split-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 44fr) minmax(0, 46fr);
+    column-gap: clamp(36px, 5.5vw, 88px);
+    align-items: center;
+    text-align: left;
+    max-width: 1280px;
+  }
+
+  .venue-map-col {
+    order: initial;
+    justify-content: flex-start;
+  }
+
+  .venue-map-frame {
+    width: min(100%, 64svh, 580px);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    padding: 8px;
+  }
+
+  .venue-map-touch-shield,
+  .venue-map-lock-btn {
+    display: none;
+  }
+
+  .location-details-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    min-width: 0;
+  }
+
+  .venue-eyebrow,
+  .venue-name,
+  .venue-address,
+  .venue-divider,
+  .venue-datetime,
+  .venue-actions {
+    order: initial;
+  }
+
+  .venue-eyebrow {
+    font-size: clamp(12px, 1vw, 15px);
+    letter-spacing: 0.32em;
+    padding-left: 0;
+  }
+
+  .venue-name {
+    margin-top: 10px;
+    font-size: clamp(54px, 5.2vw, 82px);
+    line-height: 1.02;
+  }
+
+  .venue-address {
+    margin-top: 12px;
+    max-width: none;
+    font-size: clamp(19px, 1.55vw, 25px);
+    line-height: 1.38;
+    text-wrap: normal;
+  }
+
+  .venue-address-line {
+    display: block;
+  }
+
+  .venue-divider {
+    width: 110px;
+    margin: clamp(18px, 2.6svh, 28px) 0;
+  }
+
+  .venue-datetime {
+    margin-top: 0;
+  }
+
+  .venue-date {
+    font-size: clamp(20px, 1.65vw, 26px);
+  }
+
+  .venue-time-range {
+    font-size: clamp(20px, 1.65vw, 26px);
+  }
+
+  .venue-actions {
+    margin-top: clamp(24px, 3.6svh, 36px);
+    max-width: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .venue-btn-primary,
+  .venue-btn-outline {
+    width: auto;
+    padding: 13px 30px;
+    font-size: clamp(17px, 1.25vw, 20px);
+    white-space: nowrap;
+  }
+}

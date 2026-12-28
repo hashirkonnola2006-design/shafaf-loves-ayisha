@@ -1,0 +1,89 @@
+.bismillah-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding:
+    max(96px, calc(env(safe-area-inset-top) + 72px))
+    max(24px, env(safe-area-inset-right))
+    max(96px, calc(env(safe-area-inset-bottom) + 64px))
+    max(24px, env(safe-area-inset-left));
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.bismillah-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 680px;
+  margin-top: -4svh;
+}
+
+.bismillah-arabic {
+  font-family: var(--font-arabic-calligraphy);
+  font-weight: 700;
+  font-size: clamp(38px, 10.2vw, 68px);
+  line-height: 1.55;
+  color: var(--burgundy-ink);
+  letter-spacing: 0;
+  text-rendering: optimizeLegibility;
+}
+
+.bismillah-translation {
+  margin-top: clamp(22px, 4.2svh, 38px);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(20px, 5.2vw, 29px);
+  line-height: 1.48;
+  color: var(--burgundy-ink);
+}
+
+.bismillah-divider {
+  display: block;
+  width: clamp(92px, 24vw, 130px);
+  height: 1px;
+  margin-top: clamp(28px, 4.6svh, 42px);
+  background-color: var(--burgundy-ink);
+  opacity: 0.72;
+}
+
+/* Softly blurred baby's breath clusters at both bottom corners */
+.bismillah-flora {
+  position: absolute;
+  bottom: -4%;
+  height: auto;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.85;
+  will-change: transform;
+}
+
+.bismillah-flora--left {
+  left: -3%;
+  width: clamp(185px, 48vw, 340px);
+}
+
+.bismillah-flora--right {
+  right: -3%;
+  width: clamp(150px, 38vw, 260px);
+  transform: scaleX(-1);
+}
+
+@media (min-width: 768px) {
+  .bismillah-flora--left {
+    width: clamp(240px, 24vw, 380px);
+  }
+
+  .bismillah-flora--right {
+    width: clamp(190px, 19vw, 300px);
+  }
+}

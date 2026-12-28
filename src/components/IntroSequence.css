@@ -1,0 +1,353 @@
+.intro-overlay {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--shell-width);
+  height: var(--vh-full);
+  z-index: 70;
+  overflow: hidden;
+  background-color: #f6ead6;
+  opacity: 1;
+  transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.intro-overlay--exiting {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-video-wrap,
+.intro-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.intro-video,
+.intro-layer-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 50%;
+  user-select: none;
+  pointer-events: none;
+  display: block;
+}
+
+.intro-picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.intro-picture--cover {
+  z-index: 5;
+}
+
+.intro-picture:has(.intro-flap-front),
+.intro-picture:has(.intro-flap-back) {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.intro-picture:has(.intro-flap-back) {
+  transform: rotateX(180deg);
+}
+
+.intro-last-frame {
+  opacity: 0;
+  z-index: 3;
+}
+
+.intro-cover-still {
+  z-index: 5;
+}
+
+/* 3D perspective wrapper for the top triangular flap */
+.intro-flap-perspective {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  perspective: 1200px;
+  pointer-events: none;
+}
+
+.intro-flap-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 0%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.intro-flap-front,
+.intro-flap-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 50%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.intro-flap-back {
+  transform: rotateX(180deg);
+}
+
+/* Golden light along diagonal X-fold before opening */
+.intro-seam-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 232, 168, 0.92) 0%, rgba(246, 200, 108, 0.45) 14%, transparent 32%),
+    linear-gradient(43deg, transparent 48.2%, rgba(255, 224, 146, 0.72) 50%, transparent 51.8%),
+    linear-gradient(-43deg, transparent 48.2%, rgba(255, 224, 146, 0.72) 50%, transparent 51.8%);
+  mix-blend-mode: screen;
+}
+
+/* God-rays spilling upward from the pocket */
+.intro-god-rays {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 180%;
+  height: 140%;
+  transform: translate(-50%, -50%) scale(0.85);
+  z-index: 6;
+  opacity: 0;
+  pointer-events: none;
+  background:
+    conic-gradient(
+      from 200deg at 50% 56%,
+      transparent 0deg,
+      rgba(255, 240, 194, 0.55) 18deg,
+      transparent 34deg,
+      rgba(255, 226, 152, 0.42) 56deg,
+      transparent 76deg,
+      rgba(255, 244, 210, 0.65) 102deg,
+      transparent 130deg,
+      rgba(255, 222, 140, 0.4) 152deg,
+      transparent 180deg
+    ),
+    radial-gradient(circle at 50% 50%, rgba(255, 250, 234, 0.92) 0%, rgba(250, 214, 134, 0.55) 35%, transparent 68%);
+  filter: blur(10px);
+  mix-blend-mode: screen;
+}
+
+.intro-anamorphic-flare {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 110%;
+  height: 36px;
+  transform: translate(-50%, -50%) scaleX(0.4);
+  z-index: 7;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(255, 252, 242, 0.96) 0%, rgba(246, 212, 136, 0.58) 42%, transparent 74%);
+  filter: blur(6px);
+  mix-blend-mode: screen;
+}
+
+.intro-sun-sweep {
+  position: absolute;
+  top: -20%;
+  left: -25%;
+  width: 110%;
+  height: 110%;
+  z-index: 6;
+  opacity: 0.25;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 25% 20%, rgba(255, 244, 214, 0.55) 0%, rgba(255, 232, 184, 0.16) 45%, transparent 72%);
+  mix-blend-mode: soft-light;
+}
+
+.intro-seal-shimmer-clip {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(110px, calc(32 * var(--u)), 160px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 7;
+  pointer-events: none;
+}
+
+.intro-seal-shimmer {
+  width: 55%;
+  height: 140%;
+  transform: translateY(-20%) rotate(25deg);
+  opacity: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 248, 224, 0.72) 50%, transparent 100%);
+  mix-blend-mode: screen;
+}
+
+.intro-sparkles-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.intro-sparkle {
+  position: absolute;
+  transform: translate(-50%, -50%) scale(0.7);
+  opacity: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.intro-bloom {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, #ffffff 0%, #fff8ea 55%, #f8e5bf 100%);
+}
+
+/* Interactive Cover Button & Pulsing Hint with Safe-Area Clearance */
+.intro-cover-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: max(62px, calc(env(safe-area-inset-bottom) + 52px));
+}
+
+@media (max-height: 620px) {
+  .intro-cover-hit {
+    padding-bottom: max(20px, calc(env(safe-area-inset-bottom) + 14px));
+  }
+}
+
+.intro-tap-hint {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: rgba(251, 244, 230, 0.88);
+  border: 1px solid rgba(184, 137, 60, 0.45);
+  color: #7d5720;
+  font-family: var(--font-serif);
+  font-size: clamp(15px, calc(4.2 * var(--u)), 18px);
+  font-style: italic;
+  letter-spacing: 0.06em;
+  box-shadow: 0 8px 24px rgba(82, 54, 18, 0.14);
+  animation: introPulseHint 2.4s ease-in-out infinite;
+}
+
+.intro-tap-ring {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #c79541;
+  box-shadow: 0 0 0 0 rgba(199, 149, 65, 0.65);
+  animation: introRingPing 2.2s ease-out infinite;
+}
+
+@keyframes introPulseHint {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translateY(-2px) scale(1.025);
+    opacity: 1;
+  }
+}
+
+@keyframes introRingPing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(199, 149, 65, 0.65);
+  }
+  75% {
+    box-shadow: 0 0 0 10px rgba(199, 149, 65, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(199, 149, 65, 0);
+  }
+}
+
+.intro-skip-btn {
+  position: absolute;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  right: max(14px, env(safe-area-inset-right), clamp(14px, 4vw, 22px));
+  z-index: 20;
+  min-height: 40px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(169, 124, 46, 0.42);
+  background: rgba(251, 245, 234, 0.86);
+  backdrop-filter: blur(6px);
+  color: #7b5620;
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.intro-skip-btn:hover {
+  background: rgba(251, 245, 234, 0.96);
+  transform: translateY(-1px);
+}
+
+/* Desktop Widescreen (>= 1025px): horizontal stationery flatlay envelope */
+@media (min-width: 1025px) {
+  .intro-flap-card {
+    transform-origin: 50% 13.8%;
+  }
+
+  .intro-cover-hit {
+    padding-bottom: max(36px, 4.5vh);
+  }
+
+  .intro-tap-hint {
+    padding: 12px 30px;
+    font-size: 18px;
+    letter-spacing: 0.08em;
+    background: rgba(252, 246, 235, 0.92);
+    box-shadow: 0 10px 30px rgba(82, 54, 18, 0.16);
+  }
+
+  .intro-skip-btn {
+    bottom: 28px;
+    right: 36px;
+    padding: 10px 24px;
+    font-size: 1rem;
+  }
+
+  .intro-seal-shimmer-clip {
+    width: clamp(120px, 11vw, 170px);
+  }
+}

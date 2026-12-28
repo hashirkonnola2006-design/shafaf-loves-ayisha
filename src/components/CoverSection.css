@@ -1,0 +1,130 @@
+.cover-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding:
+    max(80px, calc(env(safe-area-inset-top) + 64px))
+    max(24px, env(safe-area-inset-right))
+    max(48px, calc(env(safe-area-inset-bottom) + 32px))
+    max(24px, env(safe-area-inset-left));
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.cover-babys-breath {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(190px, 50vw, 310px);
+  height: auto;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 8px 18px rgba(18, 2, 5, 0.42));
+  will-change: transform;
+}
+
+.cover-center {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: -4svh;
+}
+
+.cover-center .monogram-lockup {
+  font-size: clamp(46px, 11vw, 72px);
+  color: var(--ivory-ink);
+  gap: clamp(16px, 3vw, 24px);
+}
+
+.cover-center .monogram-pipe {
+  height: 0.92em;
+  background-color: rgba(243, 236, 228, 0.85);
+}
+
+.cover-subtitle {
+  margin-top: clamp(22px, 3.8svh, 36px);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(13px, 3.2vw, 17px);
+  letter-spacing: 0.28em;
+  padding-left: 0.28em;
+  color: rgba(243, 236, 228, 0.92);
+  text-transform: uppercase;
+}
+
+.cover-divider {
+  display: block;
+  width: clamp(32px, 8vw, 48px);
+  height: 1px;
+  margin-top: clamp(22px, 3.6svh, 34px);
+  background-color: rgba(243, 236, 228, 0.72);
+}
+
+/* Minimal Tap to Open trigger (no pill button box) */
+.cover-tap-btn {
+  position: absolute;
+  bottom: max(42px, calc(env(safe-area-inset-bottom) + 32px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 140px;
+  min-height: 48px;
+  padding: 8px 16px;
+  border: 0;
+  background: transparent;
+  color: rgba(243, 236, 228, 0.92);
+  cursor: pointer;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.cover-tap-btn:hover {
+  transform: translateX(-50%) translateY(-2px);
+  opacity: 1;
+}
+
+.cover-chevron {
+  animation: coverChevronFloat 2.4s ease-in-out infinite;
+}
+
+.cover-tap-label {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(17px, 4.2vw, 21px);
+  letter-spacing: 0.05em;
+}
+
+@keyframes coverChevronFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover-chevron {
+    animation: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .cover-babys-breath {
+    width: clamp(260px, 26vw, 440px);
+  }
+}

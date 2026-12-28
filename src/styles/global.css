@@ -1,0 +1,375 @@
+:root {
+  --velvet-deep: #24060b;
+  --velvet-base: #3b0b13;
+  --velvet-mid: #49101b;
+  --ivory-paper: #f3ece4;
+  --ivory-paper-warm: #eae0d4;
+  --burgundy-ink: #47111b;
+  --burgundy-ink-deep: #2d070e;
+  --burgundy-muted: rgba(71, 17, 27, 0.74);
+  --burgundy-hairline: rgba(71, 17, 27, 0.42);
+  --ivory-ink: #f3ece4;
+  --ivory-muted: rgba(243, 236, 228, 0.82);
+  --ivory-hairline: rgba(243, 236, 228, 0.48);
+
+  --font-serif: 'Cormorant Garamond', 'Noto Serif Malayalam', Georgia, serif;
+  --font-arabic-calligraphy: 'Aref Ruqaa', 'Amiri', serif;
+  --font-arabic-naskh: 'Amiri', serif;
+
+  --vh-full: 100vh;
+}
+
+@supports (height: 100dvh) {
+  :root {
+    --vh-full: 100dvh;
+  }
+}
+
+@supports (height: 100svh) {
+  :root {
+    --vh-full: 100svh;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  width: 100%;
+  overflow-x: clip;
+  font-size: 16px;
+  scroll-behavior: smooth;
+  background-color: var(--velvet-base);
+  color: var(--burgundy-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  width: 100%;
+  overflow-x: clip;
+  font-family: var(--font-serif);
+  min-height: var(--vh-full);
+  line-height: 1.5;
+  background-color: var(--velvet-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.invitation-main {
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+}
+
+/* ==========================================================================
+   Shared Physical Surfaces (Deep Burgundy Velvet & Textured Ivory Cotton Paper)
+   ========================================================================== */
+.velvet-surface {
+  position: relative;
+  width: 100%;
+  background-color: var(--velvet-base);
+  background-image:
+    radial-gradient(ellipse at 50% 24%, rgba(92, 22, 34, 0.36) 0%, rgba(42, 6, 12, 0.72) 100%),
+    url('/assets/velvet-burgundy-fold.webp');
+  background-size: cover, cover;
+  background-position: center top, center top;
+  background-repeat: no-repeat;
+  color: var(--ivory-ink);
+}
+
+.velvet-fold-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url('/assets/velvet-burgundy-fold.webp');
+  background-size: cover;
+  background-position: center bottom;
+  opacity: 0.94;
+}
+
+.ivory-surface {
+  position: relative;
+  width: 100%;
+  background-color: var(--ivory-paper);
+  background-image: url('/assets/ivory-paper-fine.webp');
+  background-size: 420px 420px;
+  background-repeat: repeat;
+  color: var(--burgundy-ink);
+}
+
+/* Hairline section boundary on adjacent ivory stationery pages */
+.ivory-surface + .ivory-surface::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(86vw, 960px);
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(71, 17, 27, 0.14) 20%,
+    rgba(71, 17, 27, 0.14) 80%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* Shared S | A Monogram Lockup */
+.monogram-lockup {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  user-select: none;
+}
+
+.monogram-pipe {
+  display: inline-block;
+  width: 1px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Transparent Adaptive Header Overlay (S | A left, thin 3-line menu right)
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding:
+    max(18px, calc(env(safe-area-inset-top) + 10px))
+    clamp(20px, 5vw, 48px)
+    12px;
+  background: transparent;
+  pointer-events: none;
+  transition: color 0.3s ease;
+}
+
+.site-header--burgundy {
+  color: var(--ivory-ink);
+}
+
+.site-header--ivory {
+  color: var(--burgundy-ink);
+}
+
+.site-monogram {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(19px, 4.4vw, 24px);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: currentColor;
+  text-decoration: none;
+  padding: 6px 4px;
+  min-height: 44px;
+  transition: opacity 0.2s ease;
+}
+
+.site-monogram:hover {
+  opacity: 0.78;
+}
+
+.site-monogram-bar {
+  display: inline-block;
+  width: 1px;
+  height: 0.92em;
+  background-color: currentColor;
+  opacity: 0.78;
+}
+
+.site-menu-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 5.5px;
+  width: 44px;
+  height: 44px;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  color: currentColor;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.site-menu-btn:hover {
+  opacity: 0.72;
+}
+
+.site-menu-line {
+  display: block;
+  width: 22px;
+  height: 1.25px;
+  background-color: currentColor;
+  border-radius: 1px;
+}
+
+/* Editorial Overlay Menu Drawer */
+.site-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(24, 4, 8, 0.42);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.site-drawer {
+  width: min(86vw, 340px);
+  height: 100%;
+  background-color: var(--ivory-paper);
+  background-image: url('/assets/ivory-paper-fine.webp');
+  background-size: 360px 360px;
+  color: var(--burgundy-ink);
+  padding:
+    max(24px, calc(env(safe-area-inset-top) + 14px))
+    28px
+    max(28px, calc(env(safe-area-inset-bottom) + 18px));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+  box-shadow: -14px 0 36px rgba(24, 4, 8, 0.28);
+}
+
+.site-drawer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(71, 17, 27, 0.16);
+}
+
+.site-drawer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-serif);
+  font-size: 21px;
+  letter-spacing: 0.05em;
+  color: var(--burgundy-ink);
+}
+
+.site-drawer-close {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: var(--burgundy-ink);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.site-drawer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-block: 20px;
+}
+
+.site-drawer-link {
+  display: block;
+  padding: 9px 0;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: var(--burgundy-ink);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(71, 17, 27, 0.07);
+  transition: padding-left 0.2s ease, opacity 0.2s ease;
+}
+
+.site-drawer-link:hover {
+  padding-left: 6px;
+  opacity: 0.78;
+}
+
+.site-drawer-utilities {
+  padding-top: 18px;
+  border-top: 1px solid rgba(71, 17, 27, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.site-drawer-util-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 16px;
+  border: 1px solid rgba(71, 17, 27, 0.32);
+  background: transparent;
+  color: var(--burgundy-ink);
+  font-family: var(--font-serif);
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.site-drawer-util-btn:hover {
+  background-color: var(--burgundy-ink);
+  color: var(--ivory-ink);
+}
+
+/* Status Toast */
+.hud-toast {
+  position: fixed;
+  bottom: max(22px, calc(env(safe-area-inset-bottom) + 12px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 90;
+  background: var(--burgundy-ink);
+  color: var(--ivory-ink);
+  padding: 10px 22px;
+  border-radius: 2px;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  box-shadow: 0 10px 24px rgba(24, 4, 8, 0.28);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
